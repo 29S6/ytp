@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Quản lý Youtube Premium</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="YT Premium">
+<meta name="theme-color" content="#cfeafa">
+<meta name="robots" content="noindex">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Lucian UX/UI Prompt #008 #015 #018 #039 #097 #426 #435 #436 #438 #480 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/ -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Patrick+Hand&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#fafafa; --surface:#fff; --ink:#000; --ink-2:#424242; --mute:#8a8a8a; --line:#e8e8e8; --line-2:#d9d9d9; --soft:#f5f5f5;
+  --red:#ff3040; --orange:#c25e00; --green:#00875a; --ease:cubic-bezier(.2,.8,.2,1); --spring:cubic-bezier(.34,1.45,.64,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+[hidden]{display:none!important}
+svg{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.side{position:fixed;inset:0 auto 0 0;z-index:6;width:76px;display:flex;flex-direction:column;align-items:center;padding:18px 0}
+.mark{width:34px;height:34px;border-radius:10px;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px}
+.mid{margin:auto 0;display:flex;flex-direction:column;gap:6px}
+.nav{position:relative;display:grid;place-items:center;width:56px;height:52px;border-radius:12px;color:#b8b8b8;transition:background-color .15s,color .15s,transform .4s var(--spring)}
+.nav:hover{background:#f0f0f0}
+.nav:active{transform:scale(.9)}
+.nav[aria-current="page"]{color:var(--ink)}
+.nav[aria-current="page"] svg{stroke-width:2.5}
+.nav.add{background:#f0f0f0;color:var(--mute)}
+.nav.add:hover{color:var(--ink)}
+.nav i{position:absolute;right:9px;top:7px;min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:var(--red);color:#fff;font:700 10.5px/17px system-ui;text-align:center;font-style:normal}
+
+main{max-width:1112px;margin:0 auto;padding:0 92px 40px}
+.head{display:flex;align-items:center;justify-content:center;height:60px;font-weight:700}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.banner{margin:0;padding:12px 20px;border-bottom:1px solid var(--line);color:var(--red)}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin:0;padding:18px 8px 14px;list-style:none}
+.stats li{display:flex;flex-direction:column;align-items:center;min-width:0}
+.stats small{font-size:13px;color:var(--mute);text-align:center}
+.num{display:flex;height:28px;font-size:20px;line-height:28px;font-weight:700;font-variant-numeric:tabular-nums}
+.num i{font-style:normal}
+.col{display:block;height:28px;overflow:hidden}
+.col span{display:flex;flex-direction:column;transform:translateY(calc(var(--d,0) * -28px));transition:transform 1.3s cubic-bezier(.25,1.12,.4,1)}
+.col b{display:block;height:28px;font-weight:inherit;text-align:center}
+
+.tabwrap{padding:0 16px}
+.tabs{position:relative;display:flex;padding:5px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.line{position:absolute;left:0;top:5px;bottom:5px;width:var(--w,80px);border-radius:999px;background:var(--ink);transform:translateX(var(--x,5px));box-shadow:0 8px 16px -10px rgba(0,0,0,.3);transition:transform .5s var(--spring),width .5s var(--spring)}
+.tab{position:relative;z-index:1;flex:1 0 auto;height:42px;padding:0 16px;border-radius:999px;font-size:14px;font-weight:680;color:var(--ink-2);white-space:nowrap;transition:color .35s var(--ease)}
+.tab[aria-selected="true"]{color:#fff}
+
+.tools{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.search{position:relative;flex:1;min-width:200px}
+.search svg{position:absolute;left:14px;top:11px;width:18px;height:18px;color:var(--mute)}
+.search input{width:100%;height:40px;padding:0 14px 0 40px;border:1px solid var(--line);border-radius:14px;background:var(--bg);font-size:16px}
+.chip{height:40px;padding:0 16px;border:1px solid var(--line-2);border-radius:12px;font-weight:600;white-space:nowrap;transition:transform .4s var(--spring)}
+.chip:active{transform:scale(.95)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+
+.sec{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;padding:18px 16px 10px}
+.sec h2{margin:0;font-size:15px;overflow-wrap:anywhere}
+.slots{display:flex;align-items:center;gap:4px;font-size:13px;color:var(--mute);white-space:nowrap}
+.slots i{width:8px;height:8px;border-radius:50%;background:var(--line-2)}
+.slots i.on{background:var(--ink)}
+.slots span{margin-left:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px;margin:0;padding:0 16px 6px;list-style:none}
+#board>.grid:last-child{padding-bottom:16px}
+.card{--k:#666;position:relative;display:flex;flex-direction:column;min-width:0;background:#fff;border:1px solid var(--line-2);border-radius:20px;overflow:hidden;box-shadow:0 14px 28px -22px rgba(0,0,0,.35);animation:in .4s var(--ease) backwards}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.card.ok{--k:#0f7b46}
+.card.soon{--k:#b85700}
+.card.over{--k:#d11f3f}
+.band{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:40px;padding:8px 14px;background:var(--k);color:#fff;font-size:13px;font-weight:700}
+.qty{flex:none;padding:2px 10px;border-radius:999px;background:#fff;color:#000;font-size:12px;font-weight:800;white-space:nowrap}
+.cbody{display:flex;gap:12px;flex:1;padding:14px}
+.cbody .post{align-items:stretch}
+.price{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 10px;margin-top:10px}
+
+.ava{position:relative;width:40px;height:40px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--a,#777);color:#fff;font-weight:700;font-size:16px}
+.ava em{position:absolute;right:-4px;bottom:-4px;min-width:20px;height:20px;padding:0 4px;border:2px solid #fff;border-radius:999px;background:var(--ink);color:#fff;font:700 11px/16px system-ui;font-style:normal;text-align:center}
+.post{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+.name{display:block;max-width:100%;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+.meta{max-width:100%;color:#666;font-size:14px;overflow-wrap:anywhere}
+.amount{font-size:22px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.amount span{font-weight:400;color:#666;font-size:14px}
+.due{font-size:14px;color:var(--ink-2)}
+.card .due{margin-top:4px;color:var(--k,var(--ink-2))}
+.rows .soon .due{color:var(--orange)} .rows .over .due{color:var(--red)}
+.memo{margin-top:6px;color:var(--ink-2);font-size:14px;overflow-wrap:anywhere}
+
+.acts{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:8px;padding:0 14px 14px}
+.act{display:flex;align-items:center;justify-content:center;gap:7px;height:44px;border-radius:13px;font-size:14px;font-weight:700;white-space:nowrap;transition:transform .45s var(--spring),background-color .35s var(--ease),color .35s var(--ease)}
+.act:active{transform:scale(.92)}
+.act svg{width:18px;height:18px;stroke-width:2;transition:transform .5s var(--spring)}
+.act[data-act="renew"]{background:#000;color:#fff}
+.act[data-act="renew"]:hover{background:#2b2b2b}
+.act[data-act="remind"]{background:#0a66d6;color:#fff}
+.act[data-act="remind"]:hover{background:#0856b4}
+.act[data-act="edit"]{background:#e9e9ec;color:#000}
+.act[data-act="edit"]:hover{background:#dcdce0}
+.act.is-copied,.act.is-copied:hover{background:#0f7b46!important}
+.act.is-copied svg{transform:scale(1.15)}
+.empty{padding:56px 20px;text-align:center;color:var(--mute)}
+.grid:has(.skel){border:0}
+.skel{height:170px;margin:12px;border-radius:14px;background:linear-gradient(100deg,#f6f6f6 40%,#ececec 50%,#f6f6f6 60%) 0 0/300% 100%;animation:shine 1.2s linear infinite}
+@keyframes shine{from{background-position:100% 0}to{background-position:0 0}}
+
+.narrow{max-width:620px;margin:0 auto}
+.rows{margin:0;padding:0;list-style:none}
+.rows li{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding:14px 20px;border-bottom:1px solid var(--line)}
+.rows li:last-child{border:0}
+.rows .who{flex:1;min-width:140px}
+.rows li.empty{justify-content:center}
+.who strong{display:block;font-weight:600;overflow-wrap:anywhere}
+.rows .btns{display:flex;gap:8px;margin-left:auto}
+.btn{height:36px;padding:0 16px;border:1px solid var(--line-2);border-radius:10px;font-weight:600;font-size:14px;white-space:nowrap;transition:transform .4s var(--spring)}
+.btn:active{transform:scale(.95)}
+.btn.main{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.wide{width:100%;height:44px}
+#cfgForm{padding:4px 20px 20px}
+.group{padding:16px 0;border-bottom:1px solid var(--line)}
+.group h3{margin:0 0 10px;font-size:15px}
+.hint{margin:-4px 0 12px;font-size:13px;color:var(--mute)}
+.fld{display:block;min-width:0;margin-bottom:12px;font-size:13px;font-weight:600}
+.fld input,.fld select{display:block;width:100%;min-width:0;height:44px;margin-top:6px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-size:16px;font-weight:400}
+.famrow{display:grid;grid-template-columns:minmax(0,1fr) 100px 110px 40px;gap:8px;align-items:end}
+.famrow button{height:44px;margin-bottom:12px;display:grid;place-items:center;color:var(--red)}
+.err{min-height:20px;margin:4px 0;font-size:13px;color:var(--red)}
+
+dialog{width:min(480px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;border:1px solid var(--line);border-radius:20px;color:var(--ink);background:#fff;box-shadow:0 24px 60px -20px rgba(0,0,0,.25)}
+dialog[open]{animation:pop .3s var(--ease)}
+@keyframes pop{from{opacity:0;transform:scale(.95)}}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+.dh{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;height:54px;padding:0 20px;border-bottom:1px solid var(--line);background:#fff}
+.dh button{min-width:44px;text-align:left}
+#form{padding:16px 20px 20px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.check{display:flex;align-items:center;gap:9px;font-size:14px}
+.check input{width:18px;height:18px;accent-color:#000}
+.sum{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px}
+.sum span{color:var(--mute);font-size:13px}
+.sum b{font-size:18px;font-variant-numeric:tabular-nums}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:8px}
+
+.packs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:6px}
+.packs button{height:42px;border:1px solid var(--line-2);border-radius:12px;font-size:14px;font-weight:600;white-space:nowrap}
+.packs button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+#rForm{padding:16px 20px 20px}
+.rwho{margin-bottom:14px}
+.rwho strong{display:block;font-size:17px;overflow-wrap:anywhere}
+.rwho span{color:var(--mute);font-size:14px}
+
+.rows li.month{justify-content:space-between;background:var(--bg);font-weight:700;font-size:14px}
+.pay{margin-left:auto;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.pay .btn{display:block;margin:6px 0 0 auto;height:32px}
+.sub{color:var(--mute);font-size:13px}
+
+.ux{--ux-page:#fff;--ux-surface:#fff;--ux-surface-2:#f4f4f5;--ux-surface-3:#e4e4e7;--ux-ink:#000;--ux-ink-2:#424242;--ux-ink-3:#77747f;--ux-line:rgba(0,0,0,.09);--ux-line-2:rgba(0,0,0,.17);
+  --ux-accent:#000;--ux-accent-ink:#fff;--ux-mint:#0f7b46;--ux-danger:#d11f3f;--ux-shadow-strong:rgba(0,0,0,.25);--ux-grad:#000;--ux-ease:var(--ease);--ux-spring:var(--spring)}
+.ux,.ux *,.ux *::before,.ux *::after{box-sizing:border-box}
+.ux button{cursor:pointer}
+.charts{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;padding:16px;border-bottom:1px solid var(--line)}
+#v-history{max-width:760px}
+.u097{position:relative;width:340px;height:430px;display:flex;flex-direction:column;padding:20px 18px 16px;border-radius:30px;background:var(--ux-surface);box-shadow:0 0 0 1px var(--ux-line),0 30px 60px -36px var(--ux-shadow-strong);overflow:hidden}
+.u097-h small{display:block;font-size:12.5px;font-weight:700;color:var(--ux-ink-3)}
+.u097-h b{display:block;margin-top:2px;font-size:19px;font-weight:850;letter-spacing:-.04em}
+.u097-dn{position:relative;width:216px;height:216px;margin:8px auto 0}
+.u097-dn svg{width:216px;height:216px;overflow:visible;transform:rotate(-90deg)}
+.u097-trk{fill:none;stroke:var(--ux-surface-2);stroke-width:26}
+.u097-sg{fill:none;stroke-width:26;pointer-events:stroke;cursor:pointer;transition:transform .45s var(--ux-spring),stroke-width .45s var(--ux-spring),opacity .25s}
+.u097.has .u097-sg:not(.on){opacity:.38}
+.u097-sg.on{stroke-width:34}
+.u097-c{position:absolute;inset:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none}
+.u097-c small{font-size:12px;font-weight:750;color:var(--ux-ink-3)}
+.u097-c b{margin-top:2px;font-size:21px;font-weight:850;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.u097-c span{margin-top:2px;font-size:12px;font-weight:800;color:var(--ux-ink-2);font-variant-numeric:tabular-nums}
+.u097-c.sw>*{animation:u097-sw .32s var(--ux-ease)}
+@keyframes u097-sw{from{opacity:0;transform:translateY(5px)}}
+.u097-lg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:auto}
+.u097-it{display:flex;align-items:center;gap:8px;height:40px;padding:0 10px;border:0;border-radius:13px;background:var(--ux-surface-2);font-size:12.5px;font-weight:750;color:var(--ux-ink);text-align:left;transition:background-color .2s,opacity .25s,transform .3s var(--ux-spring)}
+.u097-it:hover,.u097-it.on{background:var(--ux-surface-3)}
+.u097-it:active{transform:scale(.96)}
+.u097-it i{width:12px;height:12px;flex:none;border-radius:4px;background:var(--c);box-shadow:inset 0 0 0 2px var(--c);transition:background-color .25s}
+.u097-it span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.u097-it small{font-size:11.5px;font-weight:750;color:var(--ux-ink-3);font-variant-numeric:tabular-nums}
+.u097-it[aria-pressed="false"]{opacity:.5}
+.u097-it[aria-pressed="false"] i{background:transparent}
+.u097-it[aria-pressed="false"] span{text-decoration:line-through}
+.u097-it:focus-visible{outline:2px solid var(--ux-accent);outline-offset:1px}
+.u097{width:340px;max-width:100%}.u097-lg{grid-template-columns:minmax(0,1fr)}
+.u015-grp{position:relative;display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.u015-frame{position:absolute;left:0;right:0;top:0;height:0;border-radius:18px;pointer-events:none;box-shadow:0 0 0 2px #000,0 18px 36px -20px rgba(0,0,0,.5);transition:top .55s var(--spring),height .55s var(--spring)}
+.u015-opt{display:flex;align-items:center;gap:14px;width:100%;padding:12px 16px;border-radius:18px;text-align:left;box-shadow:0 0 0 1px var(--line);transition:transform .4s var(--spring)}
+.u015-opt:active{transform:scale(.98)}
+.u015-dot{position:relative;width:24px;height:24px;flex:none;border-radius:50%;box-shadow:inset 0 0 0 2px var(--line-2)}
+.u015-dot::after{content:"";position:absolute;inset:5px;border-radius:50%;background:#000;transform:scale(0);transition:transform .45s var(--spring)}
+.u015-opt[aria-checked="true"] .u015-dot{box-shadow:inset 0 0 0 2px #000}
+.u015-opt[aria-checked="true"] .u015-dot::after{transform:scale(1)}
+.u015-txt{flex:1;min-width:0}
+.u015-txt b{display:block;font-size:16px;font-weight:720}
+.u015-txt small{display:block;font-size:13px;color:var(--mute);font-weight:400}
+.u015-price{font-size:16px;font-weight:760;color:var(--mute);font-variant-numeric:tabular-nums;transition:color .35s var(--ease)}
+.u015-opt[aria-checked="true"] .u015-price{color:#000}
+
+.money{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;padding:16px 8px;text-align:center;border-bottom:1px solid var(--line)}
+.money dt{color:var(--mute);font-size:13px}
+.money dd{margin:0;font-size:19px;font-weight:700;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.plus{color:var(--green)} .minus{color:var(--red)}
+.cap{margin:0;padding:14px 20px 0;font-size:15px}
+.fams td small{display:block;color:var(--mute);font-size:12px}
+.note.flat{padding:4px 20px 6px;border:0}
+.note{margin:0;padding:10px 20px 14px;color:var(--mute);font-size:13px;border-bottom:1px solid var(--line)}
+.fams{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.fams th,.fams td{padding:8px 6px;text-align:right;border-bottom:1px solid var(--line)}
+.fams th{color:var(--mute);font-size:12.5px;font-weight:400}
+.fams th:first-child,.fams td:first-child{text-align:left;padding-left:20px;overflow-wrap:anywhere}
+.fams th:last-child,.fams td:last-child{padding-right:20px}
+
+.step{display:flex;align-items:center;justify-content:space-between;height:50px;margin-top:6px;padding:5px;border-radius:999px;border:1px solid var(--line)}
+.step.shake{animation:no .42s var(--ease)}
+@keyframes no{20%{transform:translateX(-6px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+.step button{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--soft);transition:transform .4s var(--spring),opacity .3s}
+.step button:active{transform:scale(.86)}
+.step button.pl{background:var(--ink);color:#fff}
+.step button[aria-disabled="true"]{opacity:.3}
+.roll{height:32px;overflow:hidden;font-size:20px;font-weight:700;line-height:32px;font-variant-numeric:tabular-nums}
+.roll span{display:block;text-align:center}
+.roll.up span{animation:up .55s var(--spring)} .roll.down span{animation:down .55s var(--spring)}
+@keyframes up{from{transform:translateY(32px)}} @keyframes down{from{transform:translateY(-32px)}}
+
+.save{position:relative;width:110px;height:44px;border-radius:22px;background:var(--ink);color:#fff;font-weight:600;transition:width .46s cubic-bezier(.65,0,.35,1),background-color .35s var(--ease)}
+.save span{transition:opacity .22s}
+.save i,.save svg{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;opacity:0;transform:scale(.4);transition:opacity .2s,transform .4s var(--spring)}
+.save i{border-radius:50%;border:2.5px solid rgba(255,255,255,.28);border-top-color:#fff;animation:spin .75s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+.save[data-s="busy"],.save[data-s="ok"]{width:44px}
+.save[data-s="busy"] span,.save[data-s="ok"] span{opacity:0}
+.save[data-s="busy"] i,.save[data-s="ok"] svg{opacity:1;transform:none}
+.save svg path{stroke-dasharray:20;stroke-dashoffset:20;transition:stroke-dashoffset .38s var(--ease) .12s}
+.save[data-s="ok"] svg path{stroke-dashoffset:0}
+
+#ask,#slot{width:min(300px,calc(100vw - 32px));text-align:center}
+.msg{padding:22px 22px 18px}
+.msg h3{margin:0;font-size:17px;overflow-wrap:anywhere}
+.msg p{margin:6px 0 0;font-size:14px;color:var(--mute)}
+.menu{display:flex;flex-direction:column}
+.menu button{height:50px;border-top:1px solid var(--line);font-weight:600}
+.menu button:hover{background:var(--bg)}
+.menu button:not(.strong){font-weight:400}
+#askOk{color:var(--red)}
+#ask.calm #askOk{color:var(--ink)}
+.msg .ava{width:56px;height:56px;margin:0 auto 12px;font-size:22px}
+.kv{margin:16px 0 0;text-align:left;border:1px solid var(--line);border-radius:14px;font-size:14px}
+.kv div{display:flex;justify-content:space-between;gap:12px;padding:9px 14px}
+.kv div+div{border-top:1px solid var(--line)}
+.kv dt{color:var(--mute)}
+.kv dd{margin:0;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+
+.ic{width:56px;height:56px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--red)}
+.ic svg{width:34px;height:34px;overflow:visible;stroke-width:1.9}
+.ic .lid{transform-box:view-box;transform-origin:6px 9.5px}
+.ic .bd{transform-box:view-box;transform-origin:16px 27px}
+.ic .doc{opacity:0}
+.ic .doc path{fill:#fff;stroke-width:1.5}
+#ask.is-del .lid{animation:lid 1.25s cubic-bezier(.3,1.3,.5,1)}
+#ask.is-del .doc{animation:doc 1.25s cubic-bezier(.5,0,.6,1)}
+#ask.is-del .bd{animation:bd 1.25s ease-out}
+@keyframes lid{0%{transform:none}22%,58%{transform:rotate(-38deg)}74%{transform:rotate(7deg)}86%,100%{transform:none}}
+@keyframes doc{0%,14%{opacity:0;transform:translateY(-14px) rotate(-8deg)}26%{opacity:1;transform:translateY(-12px) rotate(-4deg)}52%{opacity:1;transform:translateY(9px)}60%,100%{opacity:1;transform:translateY(14px)}}
+@keyframes bd{0%,72%{transform:none}80%{transform:scale(1.07,.9)}90%{transform:scale(.97,1.04)}100%{transform:none}}
+#ask.calm .ic{display:none}
+
+.toasts{position:fixed;left:50%;bottom:24px;z-index:20;width:min(340px,calc(100vw - 24px));height:0;translate:-50% 0}
+.toast{position:absolute;left:0;right:0;bottom:0;height:54px;display:flex;align-items:center;gap:11px;padding:0 14px;border-radius:16px;overflow:hidden;background:#fff;
+  box-shadow:0 0 0 1px var(--line-2),0 14px 30px -14px rgba(0,0,0,.25);transform:translateY(var(--y,0)) scale(var(--s,1));transform-origin:50% 100%;
+  transition:transform .62s cubic-bezier(.3,1.42,.52,1);animation:rise .5s cubic-bezier(.3,1.42,.52,1)}
+@keyframes rise{from{opacity:0;transform:translateY(84px) scale(.9)}}
+.toast em{width:22px;height:22px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--c,var(--ink));color:#fff;font:800 12px/1 system-ui}
+.toast b{font-size:14px;font-weight:600;line-height:1.3}
+.toast u{position:absolute;left:16px;right:16px;bottom:0;height:2px;background:var(--c,var(--ink));transform-origin:0 50%;animation:bar 4.5s linear forwards}
+.toast.bad{--c:var(--red)}
+@keyframes bar{to{transform:scaleX(0)}}
+
+@media (max-width:760px){
+  body{background:#fff}
+  .side{inset:auto 0 0 0;width:auto;flex-direction:row;padding:4px 8px calc(4px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#fff}
+  .mark{display:none}
+  .mid{margin:0;flex:1;flex-direction:row;justify-content:space-around;gap:0}
+  .nav{flex:1;max-width:56px}
+  main{padding:0 0 calc(70px + env(safe-area-inset-bottom))}
+  .head{height:52px}
+  .panel{border:0;border-radius:0}
+  .stats{padding-top:6px}
+  .search{flex-basis:100%}
+  .famrow{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 40px}
+  .famrow .fld:first-child{grid-column:1/-1}
+  .money dd{font-size:16px}
+  .fams{font-size:13px}
+  .fams th:first-child,.fams td:first-child{padding-left:12px}
+  .fams th:last-child,.fams td:last-child{padding-right:12px}
+  .chip{flex:1}
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .grid{padding-left:10px;padding-right:10px}
+  .tabwrap{padding:0 10px}
+  .charts{padding:10px}
+  .toasts{bottom:84px}
+  #edit,#renew{width:100%;max-width:100%;margin:auto 0 0;max-height:92dvh;border-radius:22px 22px 0 0}
+  #edit[open],#renew[open]{animation:sheet .4s var(--ease)}
+}
+@keyframes sheet{from{transform:translateY(100%)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}
+
+:root{--field:#f3f3f5;--r:12px;--h:48px}
+.fld{font-size:13px;font-weight:600;color:var(--ink-2)}
+.fld input,.fld select,.search input,.step{height:var(--h);border:1.5px solid transparent;border-radius:var(--r);background-color:var(--field);color:var(--ink);font-size:16px;transition:border-color .15s,background-color .15s}
+.fld input,.fld select{margin-top:6px;padding:0 14px;font-weight:500;outline:0;appearance:none;-webkit-appearance:none}
+.fld select{padding-right:36px;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+.fld input[type=date]{display:block;min-width:0;line-height:44px}
+.fld input:focus,.fld select:focus,.search input:focus{border-color:var(--ink);background-color:#fff;outline:0}
+.fld input::placeholder,.search input::placeholder{color:#8a8a8a;font-weight:400}
+.search input{outline:0}
+.search svg{top:15px}
+.step{padding:4px;margin-top:6px}
+.step button{width:37px;height:37px;border-radius:9px;background:#fff;color:var(--ink)}
+.step button.pl{background:var(--ink);color:#fff}
+.chip{height:var(--h);border:0;border-radius:var(--r);background:var(--field)}
+.chip[aria-pressed="true"]{background:var(--ink)}
+.packs button{height:44px;border:0;border-radius:var(--r);background:var(--field)}
+.packs button[aria-pressed="true"]{background:var(--ink)}
+.tabs{box-shadow:none;background:var(--field)}
+.sum{border:0;border-radius:var(--r);background:var(--field)}
+.check input{accent-color:var(--ink)}
+.btn{border:0;border-radius:var(--r);background:var(--field)}
+.btn.main{background:var(--ink)}
+.btn.wide{height:var(--h)}
+.btn.wide:not(.main){background:var(--field);color:var(--ink)}
+.act{border-radius:var(--r)}
+.act[data-act="remind"],.act[data-act="edit"]{background:var(--field);color:var(--ink)}
+.act[data-act="remind"]:hover,.act[data-act="edit"]:hover{background:#e6e6ea}
+.save{border-radius:var(--r);height:var(--h)}
+.save[data-s="busy"],.save[data-s="ok"]{width:var(--h)}
+.u015-opt{border-radius:var(--r)}
+.u015-frame{border-radius:var(--r)}
+.famrow button{height:var(--h);border-radius:var(--r);background:#fdecee}
+.famrow{grid-template-columns:minmax(0,1fr) 120px 120px var(--h)}
+@media (max-width:760px){.famrow{grid-template-columns:minmax(0,1fr) minmax(0,1fr) var(--h)}#form>div.two:first-of-type{grid-template-columns:1fr;gap:0}}
+#pin{width:100%;max-width:none;height:100%;height:100dvh;max-height:none;margin:0;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);border:0;border-radius:0;background:#fff;color:#000;text-align:center;overflow:auto}
+#pin[open]{display:flex;animation:none}
+html:has(#pin[open]){overflow:hidden}
+#pin::backdrop{background:#fff}
+.lock{outline:none;margin:auto;width:min(300px,100%);padding:20px 0;display:flex;flex-direction:column;align-items:center}
+.lock .logo{width:64px;height:64px;border-radius:20px;background:#000;display:grid;place-items:center}
+.lock .logo svg{width:30px;height:30px;fill:#fff}
+.lock h2{margin:18px 0 4px;font-size:18px;letter-spacing:-.02em}
+.lock .hint{margin:0;font-size:14px;color:#666}
+.dots{display:flex;gap:16px;margin:26px 0 10px}
+.dots i{width:13px;height:13px;border-radius:50%;background:#f3f3f5;box-shadow:inset 0 0 0 1px #c9c9ce;transition:background-color .2s}
+.dots i.on{background:#000;box-shadow:none;animation:dotpop .42s cubic-bezier(.34,1.9,.5,1)}
+@keyframes dotpop{0%{transform:scale(.4)}55%{transform:scale(1.45)}100%{transform:scale(1)}}
+.dots.bad i{background:#c4183a;box-shadow:none}
+.dots.bad{animation:shake .5s cubic-bezier(.36,.07,.19,.97)}
+@keyframes shake{12%,52%{transform:translateX(-9px)}32%,72%{transform:translateX(9px)}88%{transform:translateX(-3px)}}
+#pinErr{min-height:36px;margin:0 0 8px;font-size:13px;font-weight:600;color:#c4183a}
+#pinErr.wait{color:#666}
+.pad{display:grid;grid-template-columns:repeat(3,76px);grid-auto-rows:76px;gap:14px 24px;transition:opacity .3s}
+.pad.busy{opacity:.35;pointer-events:none}
+.pad button{display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:#f3f3f5;color:#000;font-family:inherit;font-size:30px;font-weight:500;line-height:1;font-variant-numeric:tabular-nums;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background-color .2s,transform .35s cubic-bezier(.34,1.8,.5,1)}
+.pad button:hover{background:#e9e9ec}
+.pad button:active{background:#000;color:#fff;transform:scale(.9);transition-duration:.05s}
+.pad button:focus-visible{outline:2px solid #000;outline-offset:2px}
+.pad .del{grid-column:3;background:none}
+.pad .del svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pad .del:active{color:#fff}
+.pad .zero{grid-column:2;grid-row:4}
+.pad .del{grid-row:4}
+@media (max-height:640px){.lock .logo{display:none}.pad{grid-template-columns:repeat(3,64px);grid-auto-rows:64px;gap:10px 22px}.dots{margin-top:16px}}
+@media (prefers-reduced-motion:reduce){.dots,.dots i,.pad button{animation:none!important;transition:none!important}}
+.card,.rows li{--k:#52525b;--bg:#f6f6f7;--bd:#e6e6e9}
+.card.ok,.rows li.ok{--k:#0f7b46;--bg:#f1f9f4;--bd:#d3eadd}
+.card.soon,.rows li.soon{--k:#a85000;--bg:#fff6ec;--bd:#f6dfc4}
+.card.over,.rows li.over{--k:#c4183a;--bg:#fef1f3;--bd:#f7d2d9}
+.card{gap:12px;padding:14px;background:var(--bg);border:1px solid var(--bd);border-radius:18px;box-shadow:none}
+.ava{background:var(--k,#52525b)}
+.chead{display:flex;align-items:center;gap:12px}
+.cbody{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 12px;flex:1;padding:0}
+.cbody .amount,.cbody .sub{display:block}
+.cbody .sub{font-size:13px;color:var(--ink-2)}
+.status{margin-left:auto;text-align:right}
+.status b{display:block;font-size:15px;color:var(--k)}
+.qty{align-self:flex-start;background:#fff;border:1px solid var(--bd);color:var(--ink)}
+.memo{margin:0;font-size:13px}
+.acts{grid-template-columns:repeat(3,minmax(0,1fr));padding:0}
+.card .act{height:40px;border-radius:12px;background:#fff;color:#000;border:1px solid var(--bd)}
+.card .act:hover{background:#fafafa}
+.card .act[data-act="renew"]{background:#000;border-color:#000;color:#fff}
+.card .act[data-act="renew"]:hover{background:#2b2b2b}
+.sheetlink{display:flex;align-items:center;justify-content:center;margin-top:10px;text-decoration:none;color:inherit}
+#pinChange{margin-top:8px;padding:8px 20px 24px;border-top:1px solid var(--line)}
+#pinChange .cap{padding-left:0;padding-right:0}
+#pinChange .btn{margin-top:4px}
+:root{--grain:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27120%27%20height%3D%27120%27%20viewBox%3D%270%200%20120%20120%27%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M2%20-8Q-62.6%2061.7%20-134%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271.8%27%20stroke-opacity%3D%270.5770000000000001%27%20stroke-dasharray%3D%2759.9%201.4%2030%201.1%27%2F%3E%3Cpath%20d%3D%27M8%20-8Q-59.5%2060.3%20-128%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272.1%27%20stroke-opacity%3D%270.649%27%20stroke-dasharray%3D%2757.6%202.5%2028.8%202%27%2F%3E%3Cpath%20d%3D%27M14%20-8Q-52%2061%20-122%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272.7%27%20stroke-opacity%3D%270.401%27%20stroke-dasharray%3D%2761.1%201.3%2030.6%201%27%2F%3E%3Cpath%20d%3D%27M20%20-8Q-43.7%2062.2%20-116%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272%27%20stroke-opacity%3D%270.693%27%20stroke-dasharray%3D%2771.6%203.1%2035.8%202.5%27%2F%3E%3Cpath%20d%3D%27M26%20-8Q-40.7%2060.6%20-110%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%273.1%27%20stroke-opacity%3D%270.34%27%20stroke-dasharray%3D%2746.8%202.1%2023.4%201.7%27%2F%3E%3Cpath%20d%3D%27M32%20-8Q-32.1%2062%20-104%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272.4%27%20stroke-opacity%3D%270.597%27%20stroke-dasharray%3D%2764.1%201.3%2032.1%201%27%2F%3E%3Cpath%20d%3D%27M38%20-8Q-28.6%2060.7%20-98%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272.2%27%20stroke-opacity%3D%270.325%27%20stroke-dasharray%3D%2766.1%202.3%2033%201.8%27%2F%3E%3Cpath%20d%3D%27M44%20-8Q-25.2%2059.4%20-92%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272.3%27%20stroke-opacity%3D%270.591%27%20stroke-dasharray%3D%2777.5%200.8%2038.8%200.7%27%2F%3E%3Cpath%20d%3D%27M50%20-8Q-20.6%2058.7%20-86%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271.9%27%20stroke-opacity%3D%270.494%27%20stroke-dasharray%3D%2776.1%201.5%2038.1%201.2%27%2F%3E%3Cpath%20d%3D%27M56%20-8Q-12.6%2059.7%20-80%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271.8%27%20stroke-opacity%3D%270.547%27%20stroke-dasharray%3D%2743.8%202.9%2021.9%202.3%27%2F%3E%3Cpath%20d%3D%27M62%20-8Q-2.4%2061.8%20-74%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272.9%27%20stroke-opacity%3D%270.662%27%20stroke-dasharray%3D%2774%203.4%2037%202.7%27%2F%3E%3Cpath%20d%3D%27M68%20-8Q0.9%2060.4%20-68%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271.4%27%20stroke-opacity%3D%270.593%27%20stroke-dasharray%3D%2776.2%203.2%2038.1%202.6%27%2F%3E%3Cpath%20d%3D%27M74%20-8Q2.3%2058.2%20-62%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271.5%27%20stroke-opacity%3D%270.311%27%20stroke-dasharray%3D%2745.4%201%2022.7%200.8%27%2F%3E%3Cpath%20d%3D%27M80%20-8Q15.9%2062%20-56%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271.4%27%20stroke-opacity%3D%270.522%27%20stroke-dasharray%3D%2749.6%201.1%2024.8%200.9%27%2F%3E%3Cpath%20d%3D%27M86%20-8Q15.7%2058.9%20-50%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271.8%27%20stroke-opacity%3D%270.5539999999999999%27%20stroke-dasharray%3D%2762.8%203.5%2031.4%202.8%27%2F%3E%3Cpath%20d%3D%27M92%20-8Q26.4%2061.2%20-44%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272.2%27%20stroke-opacity%3D%270.5529999999999999%27%20stroke-dasharray%3D%2759.8%201.9%2029.9%201.5%27%2F%3E%3Cpath%20d%3D%27M98%20-8Q32.7%2061.4%20-38%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271.5%27%20stroke-opacity%3D%270.354%27%20stroke-dasharray%3D%2788.7%201.2%2044.4%200.9%27%2F%3E%3Cpath%20d%3D%27M104%20-8Q32.7%2058.3%20-32%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%273.1%27%20stroke-opacity%3D%270.479%27%20stroke-dasharray%3D%2750.5%202.4%2025.3%201.9%27%2F%3E%3Cpath%20d%3D%27M110%20-8Q40%2059%20-26%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271.7%27%20stroke-opacity%3D%270.285%27%20stroke-dasharray%3D%2772.3%202.3%2036.2%201.8%27%2F%3E%3Cpath%20d%3D%27M116%20-8Q44.3%2058.1%20-20%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272.3%27%20stroke-opacity%3D%270.6970000000000001%27%20stroke-dasharray%3D%2760.7%201.6%2030.3%201.3%27%2F%3E%3Cpath%20d%3D%27M122%20-8Q57.4%2061.7%20-14%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271.8%27%20stroke-opacity%3D%270.5770000000000001%27%20stroke-dasharray%3D%2759.9%201.4%2030%201.1%27%2F%3E%3Cpath%20d%3D%27M128%20-8Q60.5%2060.3%20-8%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272.1%27%20stroke-opacity%3D%270.649%27%20stroke-dasharray%3D%2757.6%202.5%2028.8%202%27%2F%3E%3Cpath%20d%3D%27M134%20-8Q68%2061%20-2%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272.7%27%20stroke-opacity%3D%270.401%27%20stroke-dasharray%3D%2761.1%201.3%2030.6%201%27%2F%3E%3Cpath%20d%3D%27M140%20-8Q76.3%2062.2%204%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272%27%20stroke-opacity%3D%270.693%27%20stroke-dasharray%3D%2771.6%203.1%2035.8%202.5%27%2F%3E%3Cpath%20d%3D%27M146%20-8Q79.3%2060.6%2010%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%273.1%27%20stroke-opacity%3D%270.34%27%20stroke-dasharray%3D%2746.8%202.1%2023.4%201.7%27%2F%3E%3Cpath%20d%3D%27M152%20-8Q87.9%2062%2016%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272.4%27%20stroke-opacity%3D%270.597%27%20stroke-dasharray%3D%2764.1%201.3%2032.1%201%27%2F%3E%3Cpath%20d%3D%27M158%20-8Q91.4%2060.7%2022%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272.2%27%20stroke-opacity%3D%270.325%27%20stroke-dasharray%3D%2766.1%202.3%2033%201.8%27%2F%3E%3Cpath%20d%3D%27M164%20-8Q94.8%2059.4%2028%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272.3%27%20stroke-opacity%3D%270.591%27%20stroke-dasharray%3D%2777.5%200.8%2038.8%200.7%27%2F%3E%3Cpath%20d%3D%27M170%20-8Q99.4%2058.7%2034%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271.9%27%20stroke-opacity%3D%270.494%27%20stroke-dasharray%3D%2776.1%201.5%2038.1%201.2%27%2F%3E%3Cpath%20d%3D%27M176%20-8Q107.4%2059.7%2040%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271.8%27%20stroke-opacity%3D%270.547%27%20stroke-dasharray%3D%2743.8%202.9%2021.9%202.3%27%2F%3E%3Cpath%20d%3D%27M182%20-8Q117.6%2061.8%2046%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272.9%27%20stroke-opacity%3D%270.662%27%20stroke-dasharray%3D%2774%203.4%2037%202.7%27%2F%3E%3Cpath%20d%3D%27M188%20-8Q120.9%2060.4%2052%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271.4%27%20stroke-opacity%3D%270.593%27%20stroke-dasharray%3D%2776.2%203.2%2038.1%202.6%27%2F%3E%3Cpath%20d%3D%27M194%20-8Q122.3%2058.2%2058%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271.5%27%20stroke-opacity%3D%270.311%27%20stroke-dasharray%3D%2745.4%201%2022.7%200.8%27%2F%3E%3Cpath%20d%3D%27M200%20-8Q135.9%2062%2064%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271.4%27%20stroke-opacity%3D%270.522%27%20stroke-dasharray%3D%2749.6%201.1%2024.8%200.9%27%2F%3E%3Cpath%20d%3D%27M206%20-8Q135.7%2058.9%2070%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271.8%27%20stroke-opacity%3D%270.5539999999999999%27%20stroke-dasharray%3D%2762.8%203.5%2031.4%202.8%27%2F%3E%3Cpath%20d%3D%27M212%20-8Q146.4%2061.2%2076%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272.2%27%20stroke-opacity%3D%270.5529999999999999%27%20stroke-dasharray%3D%2759.8%201.9%2029.9%201.5%27%2F%3E%3Cpath%20d%3D%27M218%20-8Q152.7%2061.4%2082%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271.5%27%20stroke-opacity%3D%270.354%27%20stroke-dasharray%3D%2788.7%201.2%2044.4%200.9%27%2F%3E%3Cpath%20d%3D%27M224%20-8Q152.7%2058.3%2088%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%273.1%27%20stroke-opacity%3D%270.479%27%20stroke-dasharray%3D%2750.5%202.4%2025.3%201.9%27%2F%3E%3Cpath%20d%3D%27M230%20-8Q160%2059%2094%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271.7%27%20stroke-opacity%3D%270.285%27%20stroke-dasharray%3D%2772.3%202.3%2036.2%201.8%27%2F%3E%3Cpath%20d%3D%27M236%20-8Q164.3%2058.1%20100%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272.3%27%20stroke-opacity%3D%270.6970000000000001%27%20stroke-dasharray%3D%2760.7%201.6%2030.3%201.3%27%2F%3E%3Cpath%20d%3D%27M242%20-8Q177.4%2061.7%20106%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271.8%27%20stroke-opacity%3D%270.5770000000000001%27%20stroke-dasharray%3D%2759.9%201.4%2030%201.1%27%2F%3E%3Cpath%20d%3D%27M248%20-8Q180.5%2060.3%20112%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272.1%27%20stroke-opacity%3D%270.649%27%20stroke-dasharray%3D%2757.6%202.5%2028.8%202%27%2F%3E%3Cpath%20d%3D%27M254%20-8Q188%2061%20118%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272.7%27%20stroke-opacity%3D%270.401%27%20stroke-dasharray%3D%2761.1%201.3%2030.6%201%27%2F%3E%3C%2Fsvg%3E");--grain-deep:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27120%27%20height%3D%27120%27%20viewBox%3D%270%200%20120%20120%27%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M2%20-8Q-66.8%2059.6%20-134%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271%27%20stroke-opacity%3D%270.081%27%20stroke-dasharray%3D%2744.6%201.4%2022.3%201.1%27%2F%3E%3Cpath%20d%3D%27M8%20-8Q-57.7%2061.2%20-128%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272.3%27%20stroke-opacity%3D%270.22%27%20stroke-dasharray%3D%2761.8%203.1%2030.9%202.5%27%2F%3E%3Cpath%20d%3D%27M14%20-8Q-52.6%2060.7%20-122%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272.3%27%20stroke-opacity%3D%270.22399999999999998%27%20stroke-dasharray%3D%2768.6%201.7%2034.3%201.4%27%2F%3E%3Cpath%20d%3D%27M20%20-8Q-48%2060%20-116%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271.6%27%20stroke-opacity%3D%270.16899999999999998%27%20stroke-dasharray%3D%2768.4%202.7%2034.2%202.2%27%2F%3E%3Cpath%20d%3D%27M26%20-8Q-40%2061%20-110%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271.9%27%20stroke-opacity%3D%270.19399999999999998%27%20stroke-dasharray%3D%2784.2%203.1%2042.1%202.5%27%2F%3E%3Cpath%20d%3D%27M32%20-8Q-36.1%2059.9%20-104%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272.4%27%20stroke-opacity%3D%270.159%27%20stroke-dasharray%3D%2787.9%203.4%2043.9%202.7%27%2F%3E%3Cpath%20d%3D%27M38%20-8Q-31.4%2059.3%20-98%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271.5%27%20stroke-opacity%3D%270.094%27%20stroke-dasharray%3D%2784.1%202.7%2042.1%202.2%27%2F%3E%3Cpath%20d%3D%27M44%20-8Q-21.5%2061.3%20-92%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272%27%20stroke-opacity%3D%270.252%27%20stroke-dasharray%3D%2750.4%201.4%2025.2%201.1%27%2F%3E%3Cpath%20d%3D%27M50%20-8Q-14.3%2061.8%20-86%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272.1%27%20stroke-opacity%3D%270.099%27%20stroke-dasharray%3D%2780%202.5%2040%202%27%2F%3E%3Cpath%20d%3D%27M56%20-8Q-12.5%2059.7%20-80%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272%27%20stroke-opacity%3D%270.17600000000000002%27%20stroke-dasharray%3D%2783.6%202.3%2041.8%201.8%27%2F%3E%3Cpath%20d%3D%27M62%20-8Q-4.4%2060.8%20-74%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272.2%27%20stroke-opacity%3D%270.129%27%20stroke-dasharray%3D%2761.7%201.8%2030.9%201.5%27%2F%3E%3Cpath%20d%3D%27M68%20-8Q-2.4%2058.8%20-68%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271.3%27%20stroke-opacity%3D%270.18600000000000003%27%20stroke-dasharray%3D%2784.9%203%2042.5%202.4%27%2F%3E%3Cpath%20d%3D%27M74%20-8Q9.3%2061.7%20-62%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271.5%27%20stroke-opacity%3D%270.203%27%20stroke-dasharray%3D%2745.8%201.6%2022.9%201.3%27%2F%3E%3Cpath%20d%3D%27M80%20-8Q8.8%2058.4%20-56%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272.3%27%20stroke-opacity%3D%270.08%27%20stroke-dasharray%3D%2759.9%200.8%2029.9%200.6%27%2F%3E%3Cpath%20d%3D%27M86%20-8Q15.1%2058.6%20-50%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272%27%20stroke-opacity%3D%270.242%27%20stroke-dasharray%3D%2750.6%203.4%2025.3%202.7%27%2F%3E%3Cpath%20d%3D%27M92%20-8Q20.6%2058.3%20-44%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272%27%20stroke-opacity%3D%270.11199999999999999%27%20stroke-dasharray%3D%2771.3%200.8%2035.7%200.6%27%2F%3E%3Cpath%20d%3D%27M98%20-8Q32.2%2061.1%20-38%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272.1%27%20stroke-opacity%3D%270.18600000000000003%27%20stroke-dasharray%3D%2746.4%201.7%2023.2%201.3%27%2F%3E%3Cpath%20d%3D%27M104%20-8Q36.4%2060.2%20-32%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272%27%20stroke-opacity%3D%270.252%27%20stroke-dasharray%3D%2769.4%202.9%2034.7%202.3%27%2F%3E%3Cpath%20d%3D%27M110%20-8Q42.9%2060.4%20-26%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272%27%20stroke-opacity%3D%270.212%27%20stroke-dasharray%3D%2745%200.9%2022.5%200.7%27%2F%3E%3Cpath%20d%3D%27M116%20-8Q48.7%2060.4%20-20%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271.9%27%20stroke-opacity%3D%270.12%27%20stroke-dasharray%3D%2752.5%201.4%2026.3%201.1%27%2F%3E%3Cpath%20d%3D%27M122%20-8Q53.2%2059.6%20-14%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271%27%20stroke-opacity%3D%270.081%27%20stroke-dasharray%3D%2744.6%201.4%2022.3%201.1%27%2F%3E%3Cpath%20d%3D%27M128%20-8Q62.3%2061.2%20-8%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272.3%27%20stroke-opacity%3D%270.22%27%20stroke-dasharray%3D%2761.8%203.1%2030.9%202.5%27%2F%3E%3Cpath%20d%3D%27M134%20-8Q67.4%2060.7%20-2%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272.3%27%20stroke-opacity%3D%270.22399999999999998%27%20stroke-dasharray%3D%2768.6%201.7%2034.3%201.4%27%2F%3E%3Cpath%20d%3D%27M140%20-8Q72%2060%204%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271.6%27%20stroke-opacity%3D%270.16899999999999998%27%20stroke-dasharray%3D%2768.4%202.7%2034.2%202.2%27%2F%3E%3Cpath%20d%3D%27M146%20-8Q80%2061%2010%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271.9%27%20stroke-opacity%3D%270.19399999999999998%27%20stroke-dasharray%3D%2784.2%203.1%2042.1%202.5%27%2F%3E%3Cpath%20d%3D%27M152%20-8Q83.9%2059.9%2016%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272.4%27%20stroke-opacity%3D%270.159%27%20stroke-dasharray%3D%2787.9%203.4%2043.9%202.7%27%2F%3E%3Cpath%20d%3D%27M158%20-8Q88.6%2059.3%2022%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271.5%27%20stroke-opacity%3D%270.094%27%20stroke-dasharray%3D%2784.1%202.7%2042.1%202.2%27%2F%3E%3Cpath%20d%3D%27M164%20-8Q98.5%2061.3%2028%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272%27%20stroke-opacity%3D%270.252%27%20stroke-dasharray%3D%2750.4%201.4%2025.2%201.1%27%2F%3E%3Cpath%20d%3D%27M170%20-8Q105.7%2061.8%2034%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272.1%27%20stroke-opacity%3D%270.099%27%20stroke-dasharray%3D%2780%202.5%2040%202%27%2F%3E%3Cpath%20d%3D%27M176%20-8Q107.5%2059.7%2040%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272%27%20stroke-opacity%3D%270.17600000000000002%27%20stroke-dasharray%3D%2783.6%202.3%2041.8%201.8%27%2F%3E%3Cpath%20d%3D%27M182%20-8Q115.6%2060.8%2046%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272.2%27%20stroke-opacity%3D%270.129%27%20stroke-dasharray%3D%2761.7%201.8%2030.9%201.5%27%2F%3E%3Cpath%20d%3D%27M188%20-8Q117.6%2058.8%2052%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271.3%27%20stroke-opacity%3D%270.18600000000000003%27%20stroke-dasharray%3D%2784.9%203%2042.5%202.4%27%2F%3E%3Cpath%20d%3D%27M194%20-8Q129.3%2061.7%2058%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271.5%27%20stroke-opacity%3D%270.203%27%20stroke-dasharray%3D%2745.8%201.6%2022.9%201.3%27%2F%3E%3Cpath%20d%3D%27M200%20-8Q128.8%2058.4%2064%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272.3%27%20stroke-opacity%3D%270.08%27%20stroke-dasharray%3D%2759.9%200.8%2029.9%200.6%27%2F%3E%3Cpath%20d%3D%27M206%20-8Q135.1%2058.6%2070%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272%27%20stroke-opacity%3D%270.242%27%20stroke-dasharray%3D%2750.6%203.4%2025.3%202.7%27%2F%3E%3Cpath%20d%3D%27M212%20-8Q140.6%2058.3%2076%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272%27%20stroke-opacity%3D%270.11199999999999999%27%20stroke-dasharray%3D%2771.3%200.8%2035.7%200.6%27%2F%3E%3Cpath%20d%3D%27M218%20-8Q152.2%2061.1%2082%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272.1%27%20stroke-opacity%3D%270.18600000000000003%27%20stroke-dasharray%3D%2746.4%201.7%2023.2%201.3%27%2F%3E%3Cpath%20d%3D%27M224%20-8Q156.4%2060.2%2088%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272%27%20stroke-opacity%3D%270.252%27%20stroke-dasharray%3D%2769.4%202.9%2034.7%202.3%27%2F%3E%3Cpath%20d%3D%27M230%20-8Q162.9%2060.4%2094%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272%27%20stroke-opacity%3D%270.212%27%20stroke-dasharray%3D%2745%200.9%2022.5%200.7%27%2F%3E%3Cpath%20d%3D%27M236%20-8Q168.7%2060.4%20100%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271.9%27%20stroke-opacity%3D%270.12%27%20stroke-dasharray%3D%2752.5%201.4%2026.3%201.1%27%2F%3E%3Cpath%20d%3D%27M242%20-8Q173.2%2059.6%20106%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271%27%20stroke-opacity%3D%270.081%27%20stroke-dasharray%3D%2744.6%201.4%2022.3%201.1%27%2F%3E%3Cpath%20d%3D%27M248%20-8Q182.3%2061.2%20112%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272.3%27%20stroke-opacity%3D%270.22%27%20stroke-dasharray%3D%2761.8%203.1%2030.9%202.5%27%2F%3E%3Cpath%20d%3D%27M254%20-8Q187.4%2060.7%20118%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272.3%27%20stroke-opacity%3D%270.22399999999999998%27%20stroke-dasharray%3D%2768.6%201.7%2034.3%201.4%27%2F%3E%3C%2Fsvg%3E");--sea:#1673ad;--sea-dark:#0f5a8a;--sea-soft:#d5eefa;--sketch:16px 21px 15px 20px/20px 15px 21px 16px;
+  --ink:#123a5c;--ink-2:#2c5474;--mute:#54778f;--line:#c3e1f2;--line-2:#9fcde8;--soft:#e2f3fc;--field:#e4f4fd;--bg:#f4fbff;--surface:#fffef9;--r:14px}
+body{background:#cfeafa url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27240%27%20height%3D%27240%27%20viewBox%3D%270%200%20240%20240%27%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M0%20-8Q-129.9%20119.1%20-256%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273%27%20stroke-opacity%3D%270.39899999999999997%27%20stroke-dasharray%3D%2750.5%202.8%2025.3%202.2%27%2F%3E%3Cpath%20d%3D%27M8%20-8Q-117.8%20121.1%20-248%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.6%27%20stroke-opacity%3D%270.24600000000000002%27%20stroke-dasharray%3D%2777.8%202.2%2038.9%201.8%27%2F%3E%3Cpath%20d%3D%27M16%20-8Q-109.2%20121.4%20-240%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.1%27%20stroke-opacity%3D%270.325%27%20stroke-dasharray%3D%2752.1%201.8%2026.1%201.4%27%2F%3E%3Cpath%20d%3D%27M24%20-8Q-107.9%20118%20-232%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.1%27%20stroke-opacity%3D%270.341%27%20stroke-dasharray%3D%2774.2%202%2037.1%201.6%27%2F%3E%3Cpath%20d%3D%27M32%20-8Q-99.3%20118.3%20-224%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.8%27%20stroke-opacity%3D%270.37%27%20stroke-dasharray%3D%2765.7%203.3%2032.8%202.6%27%2F%3E%3Cpath%20d%3D%27M40%20-8Q-87.3%20120.3%20-216%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.1%27%20stroke-opacity%3D%270.327%27%20stroke-dasharray%3D%2785.6%203.2%2042.8%202.6%27%2F%3E%3Cpath%20d%3D%27M48%20-8Q-77%20121.5%20-208%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.1%27%20stroke-opacity%3D%270.247%27%20stroke-dasharray%3D%2756.6%201.2%2028.3%200.9%27%2F%3E%3Cpath%20d%3D%27M56%20-8Q-73.8%20119.1%20-200%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273.9%27%20stroke-opacity%3D%270.271%27%20stroke-dasharray%3D%2786.9%202.3%2043.4%201.8%27%2F%3E%3Cpath%20d%3D%27M64%20-8Q-67.9%20118.1%20-192%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.2%27%20stroke-opacity%3D%270.38799999999999996%27%20stroke-dasharray%3D%2753.7%202.3%2026.8%201.8%27%2F%3E%3Cpath%20d%3D%27M72%20-8Q-58.7%20118.6%20-184%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.5%27%20stroke-opacity%3D%270.27%27%20stroke-dasharray%3D%2785.4%200.9%2042.7%200.7%27%2F%3E%3Cpath%20d%3D%27M80%20-8Q-46.6%20120.7%20-176%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.1%27%20stroke-opacity%3D%270.249%27%20stroke-dasharray%3D%2786.2%202.2%2043.1%201.7%27%2F%3E%3Cpath%20d%3D%27M88%20-8Q-41.9%20119%20-168%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273.5%27%20stroke-opacity%3D%270.265%27%20stroke-dasharray%3D%2758.2%201.9%2029.1%201.5%27%2F%3E%3Cpath%20d%3D%27M96%20-8Q-31%20120.5%20-160%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274%27%20stroke-opacity%3D%270.298%27%20stroke-dasharray%3D%2751.7%203.2%2025.8%202.6%27%2F%3E%3Cpath%20d%3D%27M104%20-8Q-22.8%20120.6%20-152%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.4%27%20stroke-opacity%3D%270.384%27%20stroke-dasharray%3D%2771.7%202.2%2035.9%201.7%27%2F%3E%3Cpath%20d%3D%27M112%20-8Q-12.1%20121.9%20-144%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.5%27%20stroke-opacity%3D%270.33899999999999997%27%20stroke-dasharray%3D%2759.8%202.7%2029.9%202.2%27%2F%3E%3Cpath%20d%3D%27M120%20-8Q-9.3%20119.3%20-136%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273.8%27%20stroke-opacity%3D%270.313%27%20stroke-dasharray%3D%2756.5%201.8%2028.3%201.5%27%2F%3E%3Cpath%20d%3D%27M128%20-8Q-3.4%20118.3%20-128%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.4%27%20stroke-opacity%3D%270.38799999999999996%27%20stroke-dasharray%3D%2781%201%2040.5%200.8%27%2F%3E%3Cpath%20d%3D%27M136%20-8Q4.3%20118.1%20-120%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.2%27%20stroke-opacity%3D%270.2%27%20stroke-dasharray%3D%2789.8%201.4%2044.9%201.1%27%2F%3E%3Cpath%20d%3D%27M144%20-8Q15.6%20119.8%20-112%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.9%27%20stroke-opacity%3D%270.198%27%20stroke-dasharray%3D%2769.6%201.1%2034.8%200.9%27%2F%3E%3Cpath%20d%3D%27M152%20-8Q27.4%20121.7%20-104%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.8%27%20stroke-opacity%3D%270.39%27%20stroke-dasharray%3D%2784.3%203.2%2042.1%202.6%27%2F%3E%3Cpath%20d%3D%27M160%20-8Q27.7%20117.8%20-96%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.3%27%20stroke-opacity%3D%270.23199999999999998%27%20stroke-dasharray%3D%2752.4%201%2026.2%200.8%27%2F%3E%3Cpath%20d%3D%27M168%20-8Q37.6%20118.8%20-88%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273%27%20stroke-opacity%3D%270.32%27%20stroke-dasharray%3D%2777.1%202.1%2038.5%201.7%27%2F%3E%3Cpath%20d%3D%27M176%20-8Q51.4%20121.7%20-80%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.1%27%20stroke-opacity%3D%270.222%27%20stroke-dasharray%3D%2751.8%201.8%2025.9%201.4%27%2F%3E%3Cpath%20d%3D%27M184%20-8Q55.9%20120%20-72%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.7%27%20stroke-opacity%3D%270.191%27%20stroke-dasharray%3D%2740.1%203.3%2020.1%202.6%27%2F%3E%3Cpath%20d%3D%27M192%20-8Q59.8%20117.9%20-64%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.9%27%20stroke-opacity%3D%270.4%27%20stroke-dasharray%3D%2785%201.3%2042.5%201%27%2F%3E%3Cpath%20d%3D%27M200%20-8Q73.6%20120.8%20-56%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.9%27%20stroke-opacity%3D%270.307%27%20stroke-dasharray%3D%2753.3%201.4%2026.7%201.1%27%2F%3E%3Cpath%20d%3D%27M208%20-8Q76.1%20118%20-48%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273.6%27%20stroke-opacity%3D%270.307%27%20stroke-dasharray%3D%2778.5%202.7%2039.2%202.1%27%2F%3E%3Cpath%20d%3D%27M216%20-8Q83.9%20117.9%20-40%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.1%27%20stroke-opacity%3D%270.29%27%20stroke-dasharray%3D%2745.5%203.3%2022.8%202.6%27%2F%3E%3Cpath%20d%3D%27M224%20-8Q99.5%20121.7%20-32%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273.4%27%20stroke-opacity%3D%270.33899999999999997%27%20stroke-dasharray%3D%2741.9%203.2%2020.9%202.5%27%2F%3E%3Cpath%20d%3D%27M232%20-8Q108%20122%20-24%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.6%27%20stroke-opacity%3D%270.418%27%20stroke-dasharray%3D%2778.2%201.9%2039.1%201.5%27%2F%3E%3Cpath%20d%3D%27M240%20-8Q110.1%20119.1%20-16%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273%27%20stroke-opacity%3D%270.39899999999999997%27%20stroke-dasharray%3D%2750.5%202.8%2025.3%202.2%27%2F%3E%3Cpath%20d%3D%27M248%20-8Q122.2%20121.1%20-8%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.6%27%20stroke-opacity%3D%270.24600000000000002%27%20stroke-dasharray%3D%2777.8%202.2%2038.9%201.8%27%2F%3E%3Cpath%20d%3D%27M256%20-8Q130.8%20121.4%200%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.1%27%20stroke-opacity%3D%270.325%27%20stroke-dasharray%3D%2752.1%201.8%2026.1%201.4%27%2F%3E%3Cpath%20d%3D%27M264%20-8Q132.1%20118%208%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.1%27%20stroke-opacity%3D%270.341%27%20stroke-dasharray%3D%2774.2%202%2037.1%201.6%27%2F%3E%3Cpath%20d%3D%27M272%20-8Q140.7%20118.3%2016%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.8%27%20stroke-opacity%3D%270.37%27%20stroke-dasharray%3D%2765.7%203.3%2032.8%202.6%27%2F%3E%3Cpath%20d%3D%27M280%20-8Q152.7%20120.3%2024%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.1%27%20stroke-opacity%3D%270.327%27%20stroke-dasharray%3D%2785.6%203.2%2042.8%202.6%27%2F%3E%3Cpath%20d%3D%27M288%20-8Q163%20121.5%2032%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.1%27%20stroke-opacity%3D%270.247%27%20stroke-dasharray%3D%2756.6%201.2%2028.3%200.9%27%2F%3E%3Cpath%20d%3D%27M296%20-8Q166.2%20119.1%2040%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273.9%27%20stroke-opacity%3D%270.271%27%20stroke-dasharray%3D%2786.9%202.3%2043.4%201.8%27%2F%3E%3Cpath%20d%3D%27M304%20-8Q172.1%20118.1%2048%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.2%27%20stroke-opacity%3D%270.38799999999999996%27%20stroke-dasharray%3D%2753.7%202.3%2026.8%201.8%27%2F%3E%3Cpath%20d%3D%27M312%20-8Q181.3%20118.6%2056%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.5%27%20stroke-opacity%3D%270.27%27%20stroke-dasharray%3D%2785.4%200.9%2042.7%200.7%27%2F%3E%3Cpath%20d%3D%27M320%20-8Q193.4%20120.7%2064%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.1%27%20stroke-opacity%3D%270.249%27%20stroke-dasharray%3D%2786.2%202.2%2043.1%201.7%27%2F%3E%3Cpath%20d%3D%27M328%20-8Q198.1%20119%2072%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273.5%27%20stroke-opacity%3D%270.265%27%20stroke-dasharray%3D%2758.2%201.9%2029.1%201.5%27%2F%3E%3Cpath%20d%3D%27M336%20-8Q209%20120.5%2080%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274%27%20stroke-opacity%3D%270.298%27%20stroke-dasharray%3D%2751.7%203.2%2025.8%202.6%27%2F%3E%3Cpath%20d%3D%27M344%20-8Q217.2%20120.6%2088%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.4%27%20stroke-opacity%3D%270.384%27%20stroke-dasharray%3D%2771.7%202.2%2035.9%201.7%27%2F%3E%3Cpath%20d%3D%27M352%20-8Q227.9%20121.9%2096%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.5%27%20stroke-opacity%3D%270.33899999999999997%27%20stroke-dasharray%3D%2759.8%202.7%2029.9%202.2%27%2F%3E%3Cpath%20d%3D%27M360%20-8Q230.7%20119.3%20104%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273.8%27%20stroke-opacity%3D%270.313%27%20stroke-dasharray%3D%2756.5%201.8%2028.3%201.5%27%2F%3E%3Cpath%20d%3D%27M368%20-8Q236.6%20118.3%20112%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.4%27%20stroke-opacity%3D%270.38799999999999996%27%20stroke-dasharray%3D%2781%201%2040.5%200.8%27%2F%3E%3Cpath%20d%3D%27M376%20-8Q244.3%20118.1%20120%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.2%27%20stroke-opacity%3D%270.2%27%20stroke-dasharray%3D%2789.8%201.4%2044.9%201.1%27%2F%3E%3Cpath%20d%3D%27M384%20-8Q255.6%20119.8%20128%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.9%27%20stroke-opacity%3D%270.198%27%20stroke-dasharray%3D%2769.6%201.1%2034.8%200.9%27%2F%3E%3Cpath%20d%3D%27M392%20-8Q267.4%20121.7%20136%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.8%27%20stroke-opacity%3D%270.39%27%20stroke-dasharray%3D%2784.3%203.2%2042.1%202.6%27%2F%3E%3Cpath%20d%3D%27M400%20-8Q267.7%20117.8%20144%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.3%27%20stroke-opacity%3D%270.23199999999999998%27%20stroke-dasharray%3D%2752.4%201%2026.2%200.8%27%2F%3E%3Cpath%20d%3D%27M408%20-8Q277.6%20118.8%20152%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273%27%20stroke-opacity%3D%270.32%27%20stroke-dasharray%3D%2777.1%202.1%2038.5%201.7%27%2F%3E%3Cpath%20d%3D%27M416%20-8Q291.4%20121.7%20160%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.1%27%20stroke-opacity%3D%270.222%27%20stroke-dasharray%3D%2751.8%201.8%2025.9%201.4%27%2F%3E%3Cpath%20d%3D%27M424%20-8Q295.9%20120%20168%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.7%27%20stroke-opacity%3D%270.191%27%20stroke-dasharray%3D%2740.1%203.3%2020.1%202.6%27%2F%3E%3Cpath%20d%3D%27M432%20-8Q299.8%20117.9%20176%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.9%27%20stroke-opacity%3D%270.4%27%20stroke-dasharray%3D%2785%201.3%2042.5%201%27%2F%3E%3Cpath%20d%3D%27M440%20-8Q313.6%20120.8%20184%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.9%27%20stroke-opacity%3D%270.307%27%20stroke-dasharray%3D%2753.3%201.4%2026.7%201.1%27%2F%3E%3Cpath%20d%3D%27M448%20-8Q316.1%20118%20192%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273.6%27%20stroke-opacity%3D%270.307%27%20stroke-dasharray%3D%2778.5%202.7%2039.2%202.1%27%2F%3E%3Cpath%20d%3D%27M456%20-8Q323.9%20117.9%20200%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.1%27%20stroke-opacity%3D%270.29%27%20stroke-dasharray%3D%2745.5%203.3%2022.8%202.6%27%2F%3E%3Cpath%20d%3D%27M464%20-8Q339.5%20121.7%20208%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273.4%27%20stroke-opacity%3D%270.33899999999999997%27%20stroke-dasharray%3D%2741.9%203.2%2020.9%202.5%27%2F%3E%3Cpath%20d%3D%27M472%20-8Q348%20122%20216%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.6%27%20stroke-opacity%3D%270.418%27%20stroke-dasharray%3D%2778.2%201.9%2039.1%201.5%27%2F%3E%3Cpath%20d%3D%27M480%20-8Q350.1%20119.1%20224%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273%27%20stroke-opacity%3D%270.39899999999999997%27%20stroke-dasharray%3D%2750.5%202.8%2025.3%202.2%27%2F%3E%3Cpath%20d%3D%27M488%20-8Q362.2%20121.1%20232%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.6%27%20stroke-opacity%3D%270.24600000000000002%27%20stroke-dasharray%3D%2777.8%202.2%2038.9%201.8%27%2F%3E%3Cpath%20d%3D%27M496%20-8Q370.8%20121.4%20240%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.1%27%20stroke-opacity%3D%270.325%27%20stroke-dasharray%3D%2752.1%201.8%2026.1%201.4%27%2F%3E%3Cg%20stroke-opacity%3D%27.55%27%3E%3Cg%20transform%3D%27translate(34%2056)%20scale(1%201)%27%20stroke%3D%27%231f7fbd%27%20stroke-width%3D%272.4%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M0%200c8-11%2024-11%2032%200c-8%2011-24%2011-32%200z%27%2F%3E%3Cpath%20d%3D%27M31%200l11-9v18z%27%2F%3E%3Ccircle%20cx%3D%279%27%20cy%3D%27-2%27%20r%3D%271.6%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate(204%20170)%20scale(-0.75%200.75)%27%20stroke%3D%27%231f8f93%27%20stroke-width%3D%272.4%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M0%200c8-11%2024-11%2032%200c-8%2011-24%2011-32%200z%27%2F%3E%3Cpath%20d%3D%27M31%200l11-9v18z%27%2F%3E%3Ccircle%20cx%3D%279%27%20cy%3D%27-2%27%20r%3D%271.6%27%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2792%27%20cy%3D%2740%27%20r%3D%275%27%20stroke%3D%27%233d9fd6%27%20stroke-width%3D%271.8%27%20stroke-opacity%3D%27.6%27%2F%3E%3Ccircle%20cx%3D%27104%27%20cy%3D%2726%27%20r%3D%273%27%20stroke%3D%27%233d9fd6%27%20stroke-width%3D%271.8%27%20stroke-opacity%3D%27.6%27%2F%3E%3Ccircle%20cx%3D%27150%27%20cy%3D%27196%27%20r%3D%276%27%20stroke%3D%27%233d9fd6%27%20stroke-width%3D%271.8%27%20stroke-opacity%3D%27.6%27%2F%3E%3Ccircle%20cx%3D%27138%27%20cy%3D%27212%27%20r%3D%273%27%20stroke%3D%27%233d9fd6%27%20stroke-width%3D%271.8%27%20stroke-opacity%3D%27.6%27%2F%3E%3Cpath%20d%3D%27M14%20150q10-9%2020%200t20%200t20%200%27%20stroke%3D%27%232a8cc8%27%20stroke-width%3D%272.4%27%20stroke-opacity%3D%27.45%27%2F%3E%3Cg%20transform%3D%27translate(130%20-52)%27%3E%3Cpath%20d%3D%27M14%20150q10-9%2020%200t20%200t20%200%27%20stroke%3D%27%232a8cc8%27%20stroke-width%3D%272.4%27%20stroke-opacity%3D%27.45%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");font-family:Nunito,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.ux{--ux-surface:#fffef9;--ux-surface-2:#e4f4fd;--ux-surface-3:#c3e1f2;--ux-ink:#123a5c;--ux-ink-2:#2c5474;--ux-ink-3:#54778f;--ux-line:rgba(22,115,173,.2);--ux-line-2:rgba(22,115,173,.4);--ux-accent:#1673ad;--ux-grad:#1673ad;--ux-shadow-strong:rgba(15,90,138,.25)}
+.head,.sec h2,.cap,.lock h2,#pinChange .cap{font-family:"Patrick Hand",Nunito,sans-serif;font-size:21px;font-weight:400;letter-spacing:.01em}
+main{padding-top:4px}
+.panel{background:var(--surface);border:2.5px solid #5aaede;border-radius:30px 36px 28px 34px/34px 28px 36px 30px;box-shadow:5px 6px 0 rgba(90,174,222,.35)}
+.side .mark,.lock .logo{background:var(--sea) var(--grain-deep);border:2px solid var(--sea-dark);border-radius:var(--sketch)}
+.nav{color:#7fb2d0}
+.nav:hover,.nav.add{background:var(--sea-soft)}
+.nav[aria-current="page"],.nav.add:hover{color:var(--sea-dark)}
+.tabs{border-radius:999px;border:2px solid var(--line-2)}
+.line,.btn.main,.save,.chip[aria-pressed="true"],.packs button[aria-pressed="true"],.step button.pl,.card .act[data-act="renew"]{background:var(--sea) var(--grain-deep);color:#fff}
+.btn.main,.save,.card .act[data-act="renew"]{border:2px solid var(--sea-dark)}
+.card .act[data-act="renew"]:hover{background-color:var(--sea-dark);border-color:var(--sea-dark)}
+.tab[aria-selected="true"]{color:#fff}
+.fld input,.fld select,.search input,.step,.chip,.sum,.btn:not(.main),.packs button{border-radius:var(--sketch);border:2px solid var(--line-2)}
+.fld input:focus,.fld select:focus,.search input:focus{border-color:var(--sea)}
+.card,.rows li{--bg:#cfe6f4;--bd:#6f9fbd;--k:#3f6f8f}
+.card.ok,.rows li.ok{--k:#0a7568;--bg:#b4e6de;--bd:#2fa595}
+.card.soon,.rows li.soon{--k:#9a4d00;--bg:#ffd9a3;--bd:#e8962f}
+.card.over,.rows li.over{--k:#b3213f;--bg:#ffc4cc;--bd:#e4667c}
+.card,.rows li:not(.empty):not(.month){background:var(--bg) var(--grain)}
+.card{border:2.5px solid var(--bd);border-radius:22px 28px 20px 26px/26px 20px 28px 22px}
+.card::after{content:"";position:absolute;inset:3px 2px 2px 4px;border:1.5px solid var(--bd);border-radius:26px 19px 27px 21px/19px 27px 21px 26px;opacity:.55;pointer-events:none}
+.card .ava,.rows .ava{background:var(--k) var(--grain-deep);border:2px solid #fff;box-shadow:0 0 0 2px var(--k)}
+.card .name,.amount{color:var(--ink)}
+.card .sub,.card .meta{color:#24485f}
+.card .act{border:2px solid var(--bd);border-radius:var(--sketch);background:var(--surface);color:var(--ink);position:relative;z-index:1}
+.qty{background:var(--surface);border:2px solid var(--bd)}
+.slots i{width:10px;height:10px;background:var(--line-2)}
+.slots i.on{background:var(--sea)}
+.u015-frame{box-shadow:0 0 0 2.5px var(--sea),0 18px 36px -20px rgba(15,90,138,.5)}
+.u015-dot::after{background:var(--sea)}
+.u015-opt[aria-checked="true"] .u015-dot{box-shadow:inset 0 0 0 2px var(--sea)}
+.u015-opt[aria-checked="true"] .u015-price{color:var(--sea-dark)}
+dialog{background:var(--surface);border:2.5px solid #5aaede}
+.dh{background:var(--surface)}
+dialog::backdrop{background:rgba(12,58,90,.6)}
+.toast{background:var(--surface)}
+#pin{background:#cfeafa url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27240%27%20height%3D%27240%27%20viewBox%3D%270%200%20240%20240%27%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M0%20-8Q-129.9%20119.1%20-256%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273%27%20stroke-opacity%3D%270.39899999999999997%27%20stroke-dasharray%3D%2750.5%202.8%2025.3%202.2%27%2F%3E%3Cpath%20d%3D%27M8%20-8Q-117.8%20121.1%20-248%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.6%27%20stroke-opacity%3D%270.24600000000000002%27%20stroke-dasharray%3D%2777.8%202.2%2038.9%201.8%27%2F%3E%3Cpath%20d%3D%27M16%20-8Q-109.2%20121.4%20-240%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.1%27%20stroke-opacity%3D%270.325%27%20stroke-dasharray%3D%2752.1%201.8%2026.1%201.4%27%2F%3E%3Cpath%20d%3D%27M24%20-8Q-107.9%20118%20-232%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.1%27%20stroke-opacity%3D%270.341%27%20stroke-dasharray%3D%2774.2%202%2037.1%201.6%27%2F%3E%3Cpath%20d%3D%27M32%20-8Q-99.3%20118.3%20-224%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.8%27%20stroke-opacity%3D%270.37%27%20stroke-dasharray%3D%2765.7%203.3%2032.8%202.6%27%2F%3E%3Cpath%20d%3D%27M40%20-8Q-87.3%20120.3%20-216%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.1%27%20stroke-opacity%3D%270.327%27%20stroke-dasharray%3D%2785.6%203.2%2042.8%202.6%27%2F%3E%3Cpath%20d%3D%27M48%20-8Q-77%20121.5%20-208%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.1%27%20stroke-opacity%3D%270.247%27%20stroke-dasharray%3D%2756.6%201.2%2028.3%200.9%27%2F%3E%3Cpath%20d%3D%27M56%20-8Q-73.8%20119.1%20-200%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273.9%27%20stroke-opacity%3D%270.271%27%20stroke-dasharray%3D%2786.9%202.3%2043.4%201.8%27%2F%3E%3Cpath%20d%3D%27M64%20-8Q-67.9%20118.1%20-192%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.2%27%20stroke-opacity%3D%270.38799999999999996%27%20stroke-dasharray%3D%2753.7%202.3%2026.8%201.8%27%2F%3E%3Cpath%20d%3D%27M72%20-8Q-58.7%20118.6%20-184%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.5%27%20stroke-opacity%3D%270.27%27%20stroke-dasharray%3D%2785.4%200.9%2042.7%200.7%27%2F%3E%3Cpath%20d%3D%27M80%20-8Q-46.6%20120.7%20-176%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.1%27%20stroke-opacity%3D%270.249%27%20stroke-dasharray%3D%2786.2%202.2%2043.1%201.7%27%2F%3E%3Cpath%20d%3D%27M88%20-8Q-41.9%20119%20-168%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273.5%27%20stroke-opacity%3D%270.265%27%20stroke-dasharray%3D%2758.2%201.9%2029.1%201.5%27%2F%3E%3Cpath%20d%3D%27M96%20-8Q-31%20120.5%20-160%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274%27%20stroke-opacity%3D%270.298%27%20stroke-dasharray%3D%2751.7%203.2%2025.8%202.6%27%2F%3E%3Cpath%20d%3D%27M104%20-8Q-22.8%20120.6%20-152%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.4%27%20stroke-opacity%3D%270.384%27%20stroke-dasharray%3D%2771.7%202.2%2035.9%201.7%27%2F%3E%3Cpath%20d%3D%27M112%20-8Q-12.1%20121.9%20-144%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.5%27%20stroke-opacity%3D%270.33899999999999997%27%20stroke-dasharray%3D%2759.8%202.7%2029.9%202.2%27%2F%3E%3Cpath%20d%3D%27M120%20-8Q-9.3%20119.3%20-136%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273.8%27%20stroke-opacity%3D%270.313%27%20stroke-dasharray%3D%2756.5%201.8%2028.3%201.5%27%2F%3E%3Cpath%20d%3D%27M128%20-8Q-3.4%20118.3%20-128%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.4%27%20stroke-opacity%3D%270.38799999999999996%27%20stroke-dasharray%3D%2781%201%2040.5%200.8%27%2F%3E%3Cpath%20d%3D%27M136%20-8Q4.3%20118.1%20-120%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.2%27%20stroke-opacity%3D%270.2%27%20stroke-dasharray%3D%2789.8%201.4%2044.9%201.1%27%2F%3E%3Cpath%20d%3D%27M144%20-8Q15.6%20119.8%20-112%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.9%27%20stroke-opacity%3D%270.198%27%20stroke-dasharray%3D%2769.6%201.1%2034.8%200.9%27%2F%3E%3Cpath%20d%3D%27M152%20-8Q27.4%20121.7%20-104%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.8%27%20stroke-opacity%3D%270.39%27%20stroke-dasharray%3D%2784.3%203.2%2042.1%202.6%27%2F%3E%3Cpath%20d%3D%27M160%20-8Q27.7%20117.8%20-96%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.3%27%20stroke-opacity%3D%270.23199999999999998%27%20stroke-dasharray%3D%2752.4%201%2026.2%200.8%27%2F%3E%3Cpath%20d%3D%27M168%20-8Q37.6%20118.8%20-88%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273%27%20stroke-opacity%3D%270.32%27%20stroke-dasharray%3D%2777.1%202.1%2038.5%201.7%27%2F%3E%3Cpath%20d%3D%27M176%20-8Q51.4%20121.7%20-80%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.1%27%20stroke-opacity%3D%270.222%27%20stroke-dasharray%3D%2751.8%201.8%2025.9%201.4%27%2F%3E%3Cpath%20d%3D%27M184%20-8Q55.9%20120%20-72%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.7%27%20stroke-opacity%3D%270.191%27%20stroke-dasharray%3D%2740.1%203.3%2020.1%202.6%27%2F%3E%3Cpath%20d%3D%27M192%20-8Q59.8%20117.9%20-64%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.9%27%20stroke-opacity%3D%270.4%27%20stroke-dasharray%3D%2785%201.3%2042.5%201%27%2F%3E%3Cpath%20d%3D%27M200%20-8Q73.6%20120.8%20-56%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.9%27%20stroke-opacity%3D%270.307%27%20stroke-dasharray%3D%2753.3%201.4%2026.7%201.1%27%2F%3E%3Cpath%20d%3D%27M208%20-8Q76.1%20118%20-48%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273.6%27%20stroke-opacity%3D%270.307%27%20stroke-dasharray%3D%2778.5%202.7%2039.2%202.1%27%2F%3E%3Cpath%20d%3D%27M216%20-8Q83.9%20117.9%20-40%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.1%27%20stroke-opacity%3D%270.29%27%20stroke-dasharray%3D%2745.5%203.3%2022.8%202.6%27%2F%3E%3Cpath%20d%3D%27M224%20-8Q99.5%20121.7%20-32%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273.4%27%20stroke-opacity%3D%270.33899999999999997%27%20stroke-dasharray%3D%2741.9%203.2%2020.9%202.5%27%2F%3E%3Cpath%20d%3D%27M232%20-8Q108%20122%20-24%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.6%27%20stroke-opacity%3D%270.418%27%20stroke-dasharray%3D%2778.2%201.9%2039.1%201.5%27%2F%3E%3Cpath%20d%3D%27M240%20-8Q110.1%20119.1%20-16%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273%27%20stroke-opacity%3D%270.39899999999999997%27%20stroke-dasharray%3D%2750.5%202.8%2025.3%202.2%27%2F%3E%3Cpath%20d%3D%27M248%20-8Q122.2%20121.1%20-8%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.6%27%20stroke-opacity%3D%270.24600000000000002%27%20stroke-dasharray%3D%2777.8%202.2%2038.9%201.8%27%2F%3E%3Cpath%20d%3D%27M256%20-8Q130.8%20121.4%200%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.1%27%20stroke-opacity%3D%270.325%27%20stroke-dasharray%3D%2752.1%201.8%2026.1%201.4%27%2F%3E%3Cpath%20d%3D%27M264%20-8Q132.1%20118%208%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.1%27%20stroke-opacity%3D%270.341%27%20stroke-dasharray%3D%2774.2%202%2037.1%201.6%27%2F%3E%3Cpath%20d%3D%27M272%20-8Q140.7%20118.3%2016%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.8%27%20stroke-opacity%3D%270.37%27%20stroke-dasharray%3D%2765.7%203.3%2032.8%202.6%27%2F%3E%3Cpath%20d%3D%27M280%20-8Q152.7%20120.3%2024%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.1%27%20stroke-opacity%3D%270.327%27%20stroke-dasharray%3D%2785.6%203.2%2042.8%202.6%27%2F%3E%3Cpath%20d%3D%27M288%20-8Q163%20121.5%2032%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.1%27%20stroke-opacity%3D%270.247%27%20stroke-dasharray%3D%2756.6%201.2%2028.3%200.9%27%2F%3E%3Cpath%20d%3D%27M296%20-8Q166.2%20119.1%2040%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273.9%27%20stroke-opacity%3D%270.271%27%20stroke-dasharray%3D%2786.9%202.3%2043.4%201.8%27%2F%3E%3Cpath%20d%3D%27M304%20-8Q172.1%20118.1%2048%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.2%27%20stroke-opacity%3D%270.38799999999999996%27%20stroke-dasharray%3D%2753.7%202.3%2026.8%201.8%27%2F%3E%3Cpath%20d%3D%27M312%20-8Q181.3%20118.6%2056%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.5%27%20stroke-opacity%3D%270.27%27%20stroke-dasharray%3D%2785.4%200.9%2042.7%200.7%27%2F%3E%3Cpath%20d%3D%27M320%20-8Q193.4%20120.7%2064%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.1%27%20stroke-opacity%3D%270.249%27%20stroke-dasharray%3D%2786.2%202.2%2043.1%201.7%27%2F%3E%3Cpath%20d%3D%27M328%20-8Q198.1%20119%2072%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273.5%27%20stroke-opacity%3D%270.265%27%20stroke-dasharray%3D%2758.2%201.9%2029.1%201.5%27%2F%3E%3Cpath%20d%3D%27M336%20-8Q209%20120.5%2080%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274%27%20stroke-opacity%3D%270.298%27%20stroke-dasharray%3D%2751.7%203.2%2025.8%202.6%27%2F%3E%3Cpath%20d%3D%27M344%20-8Q217.2%20120.6%2088%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.4%27%20stroke-opacity%3D%270.384%27%20stroke-dasharray%3D%2771.7%202.2%2035.9%201.7%27%2F%3E%3Cpath%20d%3D%27M352%20-8Q227.9%20121.9%2096%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.5%27%20stroke-opacity%3D%270.33899999999999997%27%20stroke-dasharray%3D%2759.8%202.7%2029.9%202.2%27%2F%3E%3Cpath%20d%3D%27M360%20-8Q230.7%20119.3%20104%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273.8%27%20stroke-opacity%3D%270.313%27%20stroke-dasharray%3D%2756.5%201.8%2028.3%201.5%27%2F%3E%3Cpath%20d%3D%27M368%20-8Q236.6%20118.3%20112%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.4%27%20stroke-opacity%3D%270.38799999999999996%27%20stroke-dasharray%3D%2781%201%2040.5%200.8%27%2F%3E%3Cpath%20d%3D%27M376%20-8Q244.3%20118.1%20120%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.2%27%20stroke-opacity%3D%270.2%27%20stroke-dasharray%3D%2789.8%201.4%2044.9%201.1%27%2F%3E%3Cpath%20d%3D%27M384%20-8Q255.6%20119.8%20128%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.9%27%20stroke-opacity%3D%270.198%27%20stroke-dasharray%3D%2769.6%201.1%2034.8%200.9%27%2F%3E%3Cpath%20d%3D%27M392%20-8Q267.4%20121.7%20136%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.8%27%20stroke-opacity%3D%270.39%27%20stroke-dasharray%3D%2784.3%203.2%2042.1%202.6%27%2F%3E%3Cpath%20d%3D%27M400%20-8Q267.7%20117.8%20144%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.3%27%20stroke-opacity%3D%270.23199999999999998%27%20stroke-dasharray%3D%2752.4%201%2026.2%200.8%27%2F%3E%3Cpath%20d%3D%27M408%20-8Q277.6%20118.8%20152%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273%27%20stroke-opacity%3D%270.32%27%20stroke-dasharray%3D%2777.1%202.1%2038.5%201.7%27%2F%3E%3Cpath%20d%3D%27M416%20-8Q291.4%20121.7%20160%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.1%27%20stroke-opacity%3D%270.222%27%20stroke-dasharray%3D%2751.8%201.8%2025.9%201.4%27%2F%3E%3Cpath%20d%3D%27M424%20-8Q295.9%20120%20168%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.7%27%20stroke-opacity%3D%270.191%27%20stroke-dasharray%3D%2740.1%203.3%2020.1%202.6%27%2F%3E%3Cpath%20d%3D%27M432%20-8Q299.8%20117.9%20176%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.9%27%20stroke-opacity%3D%270.4%27%20stroke-dasharray%3D%2785%201.3%2042.5%201%27%2F%3E%3Cpath%20d%3D%27M440%20-8Q313.6%20120.8%20184%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.9%27%20stroke-opacity%3D%270.307%27%20stroke-dasharray%3D%2753.3%201.4%2026.7%201.1%27%2F%3E%3Cpath%20d%3D%27M448%20-8Q316.1%20118%20192%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273.6%27%20stroke-opacity%3D%270.307%27%20stroke-dasharray%3D%2778.5%202.7%2039.2%202.1%27%2F%3E%3Cpath%20d%3D%27M456%20-8Q323.9%20117.9%20200%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.1%27%20stroke-opacity%3D%270.29%27%20stroke-dasharray%3D%2745.5%203.3%2022.8%202.6%27%2F%3E%3Cpath%20d%3D%27M464%20-8Q339.5%20121.7%20208%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273.4%27%20stroke-opacity%3D%270.33899999999999997%27%20stroke-dasharray%3D%2741.9%203.2%2020.9%202.5%27%2F%3E%3Cpath%20d%3D%27M472%20-8Q348%20122%20216%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.6%27%20stroke-opacity%3D%270.418%27%20stroke-dasharray%3D%2778.2%201.9%2039.1%201.5%27%2F%3E%3Cpath%20d%3D%27M480%20-8Q350.1%20119.1%20224%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273%27%20stroke-opacity%3D%270.39899999999999997%27%20stroke-dasharray%3D%2750.5%202.8%2025.3%202.2%27%2F%3E%3Cpath%20d%3D%27M488%20-8Q362.2%20121.1%20232%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.6%27%20stroke-opacity%3D%270.24600000000000002%27%20stroke-dasharray%3D%2777.8%202.2%2038.9%201.8%27%2F%3E%3Cpath%20d%3D%27M496%20-8Q370.8%20121.4%20240%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.1%27%20stroke-opacity%3D%270.325%27%20stroke-dasharray%3D%2752.1%201.8%2026.1%201.4%27%2F%3E%3Cg%20stroke-opacity%3D%27.55%27%3E%3Cg%20transform%3D%27translate(34%2056)%20scale(1%201)%27%20stroke%3D%27%231f7fbd%27%20stroke-width%3D%272.4%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M0%200c8-11%2024-11%2032%200c-8%2011-24%2011-32%200z%27%2F%3E%3Cpath%20d%3D%27M31%200l11-9v18z%27%2F%3E%3Ccircle%20cx%3D%279%27%20cy%3D%27-2%27%20r%3D%271.6%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate(204%20170)%20scale(-0.75%200.75)%27%20stroke%3D%27%231f8f93%27%20stroke-width%3D%272.4%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M0%200c8-11%2024-11%2032%200c-8%2011-24%2011-32%200z%27%2F%3E%3Cpath%20d%3D%27M31%200l11-9v18z%27%2F%3E%3Ccircle%20cx%3D%279%27%20cy%3D%27-2%27%20r%3D%271.6%27%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2792%27%20cy%3D%2740%27%20r%3D%275%27%20stroke%3D%27%233d9fd6%27%20stroke-width%3D%271.8%27%20stroke-opacity%3D%27.6%27%2F%3E%3Ccircle%20cx%3D%27104%27%20cy%3D%2726%27%20r%3D%273%27%20stroke%3D%27%233d9fd6%27%20stroke-width%3D%271.8%27%20stroke-opacity%3D%27.6%27%2F%3E%3Ccircle%20cx%3D%27150%27%20cy%3D%27196%27%20r%3D%276%27%20stroke%3D%27%233d9fd6%27%20stroke-width%3D%271.8%27%20stroke-opacity%3D%27.6%27%2F%3E%3Ccircle%20cx%3D%27138%27%20cy%3D%27212%27%20r%3D%273%27%20stroke%3D%27%233d9fd6%27%20stroke-width%3D%271.8%27%20stroke-opacity%3D%27.6%27%2F%3E%3Cpath%20d%3D%27M14%20150q10-9%2020%200t20%200t20%200%27%20stroke%3D%27%232a8cc8%27%20stroke-width%3D%272.4%27%20stroke-opacity%3D%27.45%27%2F%3E%3Cg%20transform%3D%27translate(130%20-52)%27%3E%3Cpath%20d%3D%27M14%20150q10-9%2020%200t20%200t20%200%27%20stroke%3D%27%232a8cc8%27%20stroke-width%3D%272.4%27%20stroke-opacity%3D%27.45%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");color:var(--ink);border:0}
+#pin::backdrop{background:#cfeafa}
+.lock{width:min(320px,calc(100% - 20px));padding:22px 10px;background:var(--surface);border:2.5px solid #5aaede;border-radius:30px 36px 28px 34px/34px 28px 36px 30px;box-shadow:5px 6px 0 rgba(90,174,222,.35)}
+.lock .hint{color:var(--mute)}
+.lock .logo svg{stroke:#fff}
+.head{text-shadow:0 0 6px #fff,0 0 3px #fff}
+@media (min-width:761px){.side{background:var(--surface);border-right:2.5px solid #5aaede}}
+.dots i{background:var(--field);box-shadow:inset 0 0 0 2px var(--line-2)}
+.dots i.on{background:var(--sea);box-shadow:0 0 0 2px var(--sea-dark)}
+.pad{grid-template-columns:repeat(3,72px);grid-auto-rows:72px;gap:12px 20px}
+.pad button{color:var(--ink);background:#a9dcf5 var(--grain);border:2px solid #4ea3d3;border-radius:50% 46% 52% 48%/48% 52% 46% 50%}
+.pad button:hover{background-color:#93d1f1}
+.pad button:active{background:var(--sea) var(--grain-deep);color:#fff}
+.pad button:focus-visible{outline-color:var(--sea)}
+.pad .del,.pad .del:hover{background:none;border-color:transparent}
+@media (max-width:760px){
+  body{background:#cfeafa url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27240%27%20height%3D%27240%27%20viewBox%3D%270%200%20240%20240%27%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M0%20-8Q-129.9%20119.1%20-256%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273%27%20stroke-opacity%3D%270.39899999999999997%27%20stroke-dasharray%3D%2750.5%202.8%2025.3%202.2%27%2F%3E%3Cpath%20d%3D%27M8%20-8Q-117.8%20121.1%20-248%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.6%27%20stroke-opacity%3D%270.24600000000000002%27%20stroke-dasharray%3D%2777.8%202.2%2038.9%201.8%27%2F%3E%3Cpath%20d%3D%27M16%20-8Q-109.2%20121.4%20-240%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.1%27%20stroke-opacity%3D%270.325%27%20stroke-dasharray%3D%2752.1%201.8%2026.1%201.4%27%2F%3E%3Cpath%20d%3D%27M24%20-8Q-107.9%20118%20-232%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.1%27%20stroke-opacity%3D%270.341%27%20stroke-dasharray%3D%2774.2%202%2037.1%201.6%27%2F%3E%3Cpath%20d%3D%27M32%20-8Q-99.3%20118.3%20-224%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.8%27%20stroke-opacity%3D%270.37%27%20stroke-dasharray%3D%2765.7%203.3%2032.8%202.6%27%2F%3E%3Cpath%20d%3D%27M40%20-8Q-87.3%20120.3%20-216%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.1%27%20stroke-opacity%3D%270.327%27%20stroke-dasharray%3D%2785.6%203.2%2042.8%202.6%27%2F%3E%3Cpath%20d%3D%27M48%20-8Q-77%20121.5%20-208%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.1%27%20stroke-opacity%3D%270.247%27%20stroke-dasharray%3D%2756.6%201.2%2028.3%200.9%27%2F%3E%3Cpath%20d%3D%27M56%20-8Q-73.8%20119.1%20-200%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273.9%27%20stroke-opacity%3D%270.271%27%20stroke-dasharray%3D%2786.9%202.3%2043.4%201.8%27%2F%3E%3Cpath%20d%3D%27M64%20-8Q-67.9%20118.1%20-192%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.2%27%20stroke-opacity%3D%270.38799999999999996%27%20stroke-dasharray%3D%2753.7%202.3%2026.8%201.8%27%2F%3E%3Cpath%20d%3D%27M72%20-8Q-58.7%20118.6%20-184%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.5%27%20stroke-opacity%3D%270.27%27%20stroke-dasharray%3D%2785.4%200.9%2042.7%200.7%27%2F%3E%3Cpath%20d%3D%27M80%20-8Q-46.6%20120.7%20-176%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.1%27%20stroke-opacity%3D%270.249%27%20stroke-dasharray%3D%2786.2%202.2%2043.1%201.7%27%2F%3E%3Cpath%20d%3D%27M88%20-8Q-41.9%20119%20-168%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273.5%27%20stroke-opacity%3D%270.265%27%20stroke-dasharray%3D%2758.2%201.9%2029.1%201.5%27%2F%3E%3Cpath%20d%3D%27M96%20-8Q-31%20120.5%20-160%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274%27%20stroke-opacity%3D%270.298%27%20stroke-dasharray%3D%2751.7%203.2%2025.8%202.6%27%2F%3E%3Cpath%20d%3D%27M104%20-8Q-22.8%20120.6%20-152%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.4%27%20stroke-opacity%3D%270.384%27%20stroke-dasharray%3D%2771.7%202.2%2035.9%201.7%27%2F%3E%3Cpath%20d%3D%27M112%20-8Q-12.1%20121.9%20-144%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.5%27%20stroke-opacity%3D%270.33899999999999997%27%20stroke-dasharray%3D%2759.8%202.7%2029.9%202.2%27%2F%3E%3Cpath%20d%3D%27M120%20-8Q-9.3%20119.3%20-136%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273.8%27%20stroke-opacity%3D%270.313%27%20stroke-dasharray%3D%2756.5%201.8%2028.3%201.5%27%2F%3E%3Cpath%20d%3D%27M128%20-8Q-3.4%20118.3%20-128%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.4%27%20stroke-opacity%3D%270.38799999999999996%27%20stroke-dasharray%3D%2781%201%2040.5%200.8%27%2F%3E%3Cpath%20d%3D%27M136%20-8Q4.3%20118.1%20-120%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.2%27%20stroke-opacity%3D%270.2%27%20stroke-dasharray%3D%2789.8%201.4%2044.9%201.1%27%2F%3E%3Cpath%20d%3D%27M144%20-8Q15.6%20119.8%20-112%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.9%27%20stroke-opacity%3D%270.198%27%20stroke-dasharray%3D%2769.6%201.1%2034.8%200.9%27%2F%3E%3Cpath%20d%3D%27M152%20-8Q27.4%20121.7%20-104%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.8%27%20stroke-opacity%3D%270.39%27%20stroke-dasharray%3D%2784.3%203.2%2042.1%202.6%27%2F%3E%3Cpath%20d%3D%27M160%20-8Q27.7%20117.8%20-96%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.3%27%20stroke-opacity%3D%270.23199999999999998%27%20stroke-dasharray%3D%2752.4%201%2026.2%200.8%27%2F%3E%3Cpath%20d%3D%27M168%20-8Q37.6%20118.8%20-88%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273%27%20stroke-opacity%3D%270.32%27%20stroke-dasharray%3D%2777.1%202.1%2038.5%201.7%27%2F%3E%3Cpath%20d%3D%27M176%20-8Q51.4%20121.7%20-80%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.1%27%20stroke-opacity%3D%270.222%27%20stroke-dasharray%3D%2751.8%201.8%2025.9%201.4%27%2F%3E%3Cpath%20d%3D%27M184%20-8Q55.9%20120%20-72%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.7%27%20stroke-opacity%3D%270.191%27%20stroke-dasharray%3D%2740.1%203.3%2020.1%202.6%27%2F%3E%3Cpath%20d%3D%27M192%20-8Q59.8%20117.9%20-64%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.9%27%20stroke-opacity%3D%270.4%27%20stroke-dasharray%3D%2785%201.3%2042.5%201%27%2F%3E%3Cpath%20d%3D%27M200%20-8Q73.6%20120.8%20-56%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.9%27%20stroke-opacity%3D%270.307%27%20stroke-dasharray%3D%2753.3%201.4%2026.7%201.1%27%2F%3E%3Cpath%20d%3D%27M208%20-8Q76.1%20118%20-48%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273.6%27%20stroke-opacity%3D%270.307%27%20stroke-dasharray%3D%2778.5%202.7%2039.2%202.1%27%2F%3E%3Cpath%20d%3D%27M216%20-8Q83.9%20117.9%20-40%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.1%27%20stroke-opacity%3D%270.29%27%20stroke-dasharray%3D%2745.5%203.3%2022.8%202.6%27%2F%3E%3Cpath%20d%3D%27M224%20-8Q99.5%20121.7%20-32%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273.4%27%20stroke-opacity%3D%270.33899999999999997%27%20stroke-dasharray%3D%2741.9%203.2%2020.9%202.5%27%2F%3E%3Cpath%20d%3D%27M232%20-8Q108%20122%20-24%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.6%27%20stroke-opacity%3D%270.418%27%20stroke-dasharray%3D%2778.2%201.9%2039.1%201.5%27%2F%3E%3Cpath%20d%3D%27M240%20-8Q110.1%20119.1%20-16%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273%27%20stroke-opacity%3D%270.39899999999999997%27%20stroke-dasharray%3D%2750.5%202.8%2025.3%202.2%27%2F%3E%3Cpath%20d%3D%27M248%20-8Q122.2%20121.1%20-8%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.6%27%20stroke-opacity%3D%270.24600000000000002%27%20stroke-dasharray%3D%2777.8%202.2%2038.9%201.8%27%2F%3E%3Cpath%20d%3D%27M256%20-8Q130.8%20121.4%200%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.1%27%20stroke-opacity%3D%270.325%27%20stroke-dasharray%3D%2752.1%201.8%2026.1%201.4%27%2F%3E%3Cpath%20d%3D%27M264%20-8Q132.1%20118%208%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.1%27%20stroke-opacity%3D%270.341%27%20stroke-dasharray%3D%2774.2%202%2037.1%201.6%27%2F%3E%3Cpath%20d%3D%27M272%20-8Q140.7%20118.3%2016%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.8%27%20stroke-opacity%3D%270.37%27%20stroke-dasharray%3D%2765.7%203.3%2032.8%202.6%27%2F%3E%3Cpath%20d%3D%27M280%20-8Q152.7%20120.3%2024%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.1%27%20stroke-opacity%3D%270.327%27%20stroke-dasharray%3D%2785.6%203.2%2042.8%202.6%27%2F%3E%3Cpath%20d%3D%27M288%20-8Q163%20121.5%2032%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.1%27%20stroke-opacity%3D%270.247%27%20stroke-dasharray%3D%2756.6%201.2%2028.3%200.9%27%2F%3E%3Cpath%20d%3D%27M296%20-8Q166.2%20119.1%2040%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273.9%27%20stroke-opacity%3D%270.271%27%20stroke-dasharray%3D%2786.9%202.3%2043.4%201.8%27%2F%3E%3Cpath%20d%3D%27M304%20-8Q172.1%20118.1%2048%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.2%27%20stroke-opacity%3D%270.38799999999999996%27%20stroke-dasharray%3D%2753.7%202.3%2026.8%201.8%27%2F%3E%3Cpath%20d%3D%27M312%20-8Q181.3%20118.6%2056%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.5%27%20stroke-opacity%3D%270.27%27%20stroke-dasharray%3D%2785.4%200.9%2042.7%200.7%27%2F%3E%3Cpath%20d%3D%27M320%20-8Q193.4%20120.7%2064%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.1%27%20stroke-opacity%3D%270.249%27%20stroke-dasharray%3D%2786.2%202.2%2043.1%201.7%27%2F%3E%3Cpath%20d%3D%27M328%20-8Q198.1%20119%2072%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273.5%27%20stroke-opacity%3D%270.265%27%20stroke-dasharray%3D%2758.2%201.9%2029.1%201.5%27%2F%3E%3Cpath%20d%3D%27M336%20-8Q209%20120.5%2080%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274%27%20stroke-opacity%3D%270.298%27%20stroke-dasharray%3D%2751.7%203.2%2025.8%202.6%27%2F%3E%3Cpath%20d%3D%27M344%20-8Q217.2%20120.6%2088%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.4%27%20stroke-opacity%3D%270.384%27%20stroke-dasharray%3D%2771.7%202.2%2035.9%201.7%27%2F%3E%3Cpath%20d%3D%27M352%20-8Q227.9%20121.9%2096%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.5%27%20stroke-opacity%3D%270.33899999999999997%27%20stroke-dasharray%3D%2759.8%202.7%2029.9%202.2%27%2F%3E%3Cpath%20d%3D%27M360%20-8Q230.7%20119.3%20104%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273.8%27%20stroke-opacity%3D%270.313%27%20stroke-dasharray%3D%2756.5%201.8%2028.3%201.5%27%2F%3E%3Cpath%20d%3D%27M368%20-8Q236.6%20118.3%20112%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.4%27%20stroke-opacity%3D%270.38799999999999996%27%20stroke-dasharray%3D%2781%201%2040.5%200.8%27%2F%3E%3Cpath%20d%3D%27M376%20-8Q244.3%20118.1%20120%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.2%27%20stroke-opacity%3D%270.2%27%20stroke-dasharray%3D%2789.8%201.4%2044.9%201.1%27%2F%3E%3Cpath%20d%3D%27M384%20-8Q255.6%20119.8%20128%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.9%27%20stroke-opacity%3D%270.198%27%20stroke-dasharray%3D%2769.6%201.1%2034.8%200.9%27%2F%3E%3Cpath%20d%3D%27M392%20-8Q267.4%20121.7%20136%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.8%27%20stroke-opacity%3D%270.39%27%20stroke-dasharray%3D%2784.3%203.2%2042.1%202.6%27%2F%3E%3Cpath%20d%3D%27M400%20-8Q267.7%20117.8%20144%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.3%27%20stroke-opacity%3D%270.23199999999999998%27%20stroke-dasharray%3D%2752.4%201%2026.2%200.8%27%2F%3E%3Cpath%20d%3D%27M408%20-8Q277.6%20118.8%20152%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273%27%20stroke-opacity%3D%270.32%27%20stroke-dasharray%3D%2777.1%202.1%2038.5%201.7%27%2F%3E%3Cpath%20d%3D%27M416%20-8Q291.4%20121.7%20160%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.1%27%20stroke-opacity%3D%270.222%27%20stroke-dasharray%3D%2751.8%201.8%2025.9%201.4%27%2F%3E%3Cpath%20d%3D%27M424%20-8Q295.9%20120%20168%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.7%27%20stroke-opacity%3D%270.191%27%20stroke-dasharray%3D%2740.1%203.3%2020.1%202.6%27%2F%3E%3Cpath%20d%3D%27M432%20-8Q299.8%20117.9%20176%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.9%27%20stroke-opacity%3D%270.4%27%20stroke-dasharray%3D%2785%201.3%2042.5%201%27%2F%3E%3Cpath%20d%3D%27M440%20-8Q313.6%20120.8%20184%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.9%27%20stroke-opacity%3D%270.307%27%20stroke-dasharray%3D%2753.3%201.4%2026.7%201.1%27%2F%3E%3Cpath%20d%3D%27M448%20-8Q316.1%20118%20192%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273.6%27%20stroke-opacity%3D%270.307%27%20stroke-dasharray%3D%2778.5%202.7%2039.2%202.1%27%2F%3E%3Cpath%20d%3D%27M456%20-8Q323.9%20117.9%20200%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.1%27%20stroke-opacity%3D%270.29%27%20stroke-dasharray%3D%2745.5%203.3%2022.8%202.6%27%2F%3E%3Cpath%20d%3D%27M464%20-8Q339.5%20121.7%20208%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273.4%27%20stroke-opacity%3D%270.33899999999999997%27%20stroke-dasharray%3D%2741.9%203.2%2020.9%202.5%27%2F%3E%3Cpath%20d%3D%27M472%20-8Q348%20122%20216%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.6%27%20stroke-opacity%3D%270.418%27%20stroke-dasharray%3D%2778.2%201.9%2039.1%201.5%27%2F%3E%3Cpath%20d%3D%27M480%20-8Q350.1%20119.1%20224%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273%27%20stroke-opacity%3D%270.39899999999999997%27%20stroke-dasharray%3D%2750.5%202.8%2025.3%202.2%27%2F%3E%3Cpath%20d%3D%27M488%20-8Q362.2%20121.1%20232%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.6%27%20stroke-opacity%3D%270.24600000000000002%27%20stroke-dasharray%3D%2777.8%202.2%2038.9%201.8%27%2F%3E%3Cpath%20d%3D%27M496%20-8Q370.8%20121.4%20240%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.1%27%20stroke-opacity%3D%270.325%27%20stroke-dasharray%3D%2752.1%201.8%2026.1%201.4%27%2F%3E%3Cg%20stroke-opacity%3D%27.55%27%3E%3Cg%20transform%3D%27translate(34%2056)%20scale(1%201)%27%20stroke%3D%27%231f7fbd%27%20stroke-width%3D%272.4%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M0%200c8-11%2024-11%2032%200c-8%2011-24%2011-32%200z%27%2F%3E%3Cpath%20d%3D%27M31%200l11-9v18z%27%2F%3E%3Ccircle%20cx%3D%279%27%20cy%3D%27-2%27%20r%3D%271.6%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate(204%20170)%20scale(-0.75%200.75)%27%20stroke%3D%27%231f8f93%27%20stroke-width%3D%272.4%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M0%200c8-11%2024-11%2032%200c-8%2011-24%2011-32%200z%27%2F%3E%3Cpath%20d%3D%27M31%200l11-9v18z%27%2F%3E%3Ccircle%20cx%3D%279%27%20cy%3D%27-2%27%20r%3D%271.6%27%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2792%27%20cy%3D%2740%27%20r%3D%275%27%20stroke%3D%27%233d9fd6%27%20stroke-width%3D%271.8%27%20stroke-opacity%3D%27.6%27%2F%3E%3Ccircle%20cx%3D%27104%27%20cy%3D%2726%27%20r%3D%273%27%20stroke%3D%27%233d9fd6%27%20stroke-width%3D%271.8%27%20stroke-opacity%3D%27.6%27%2F%3E%3Ccircle%20cx%3D%27150%27%20cy%3D%27196%27%20r%3D%276%27%20stroke%3D%27%233d9fd6%27%20stroke-width%3D%271.8%27%20stroke-opacity%3D%27.6%27%2F%3E%3Ccircle%20cx%3D%27138%27%20cy%3D%27212%27%20r%3D%273%27%20stroke%3D%27%233d9fd6%27%20stroke-width%3D%271.8%27%20stroke-opacity%3D%27.6%27%2F%3E%3Cpath%20d%3D%27M14%20150q10-9%2020%200t20%200t20%200%27%20stroke%3D%27%232a8cc8%27%20stroke-width%3D%272.4%27%20stroke-opacity%3D%27.45%27%2F%3E%3Cg%20transform%3D%27translate(130%20-52)%27%3E%3Cpath%20d%3D%27M14%20150q10-9%2020%200t20%200t20%200%27%20stroke%3D%27%232a8cc8%27%20stroke-width%3D%272.4%27%20stroke-opacity%3D%27.45%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
+  main{padding:8px 8px calc(78px + env(safe-area-inset-bottom))}
+  .panel{border:2.5px solid #5aaede;border-radius:24px 28px 22px 26px/26px 22px 28px 24px;box-shadow:none}
+  .side{background:var(--surface);border-top:2.5px solid #5aaede}
+}
+@media (max-height:700px){.pad{grid-template-columns:repeat(3,62px);grid-auto-rows:62px;gap:9px 20px}.lock .logo{display:none}.dots{margin-top:14px}}
+.side{background:var(--surface)}
+.mid{gap:8px}
+.nav{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:68px;height:60px;color:var(--ink-2);border:2px solid transparent;border-radius:var(--sketch)}
+.nav svg,.nav[aria-current="page"] svg{stroke-width:2.2}
+.nav::after{content:attr(aria-label);font-size:11px;font-weight:700;line-height:1.1;white-space:nowrap}
+.nav.add::after{content:"Thêm"}
+.nav:hover{background:var(--sea-soft)}
+.nav.add,.nav.add:hover{background:var(--sea-soft);border-color:var(--line-2);color:var(--sea-dark)}
+.nav[aria-current="page"],.nav[aria-current="page"]:hover{background:var(--sea) var(--grain-deep);border-color:var(--sea-dark);color:#fff}
+.nav i{right:12px;top:2px;border:2px solid #fff;line-height:14px;height:18px;min-width:18px}
+@media (max-width:760px){.side{padding:6px 6px calc(6px + env(safe-area-inset-bottom))}.mid{gap:4px;justify-content:space-between}.nav{max-width:72px;min-width:0;height:54px}main{padding-bottom:calc(88px + env(safe-area-inset-bottom))}.toasts{bottom:96px}}
+</style>
+</head>
+<body>
+<nav class="side" aria-label="Điều hướng">
+  <div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7.5v9l7-4.500z" fill="currentColor"/></svg></div>
+  <div class="mid">
+    <button class="nav" type="button" data-view="home" aria-label="Trang chủ"><svg viewBox="0 0 24 24"><path d="M3.5 10.5 12 3.5l8.500 7V20a1 1 0 0 1-1 1H15v-6H9v6H4.500a1 1 0 0 1-1-1z"/></svg></button>
+    <button class="nav" type="button" data-view="alerts" aria-label="Cần nhắc"><svg viewBox="0 0 24 24"><path d="M6 16V10a6 6 0 0 1 12 0v6l1.500 2h-15zM10 21h4"/></svg><i id="badge" hidden></i></button>
+    <button class="nav add" type="button" data-add aria-label="Thêm thành viên"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+    <button class="nav" type="button" data-view="history" aria-label="Thu chi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3 2"/></svg></button>
+    <button class="nav" type="button" data-view="settings" aria-label="Cài đặt"><svg viewBox="0 0 24 24"><path d="M4 8h16M4 16h11"/></svg></button>
+
+
+  </div>
+</nav>
+
+<main>
+  <div class="head" id="title">Quản lý Youtube Premium</div>
+  <div class="panel">
+  <div class="banner" id="banner" role="alert" hidden></div>
+
+  <section id="v-home">
+    <ul class="stats">
+      <li><span class="num" id="sAll"></span><small>slot đang dùng</small></li>
+      <li><span class="num" id="sDue"></span><small>cần thu</small></li>
+      <li><span class="num" id="sGot"></span><small>đã thu (gói còn hạn)</small></li>
+    </ul>
+    <div class="tabwrap"><div class="tabs" id="tabs" role="tablist" aria-label="Lọc theo fam"></div></div>
+    <div class="tools">
+      <label class="search"><span class="sr">Tìm kiếm</span><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.500-3.500"/></svg><input id="q" type="search" placeholder="Tìm tên, nguồn, ghi chú"></label>
+      <button class="chip" type="button" data-filter="due" aria-pressed="false">Cần thu</button>
+    </div>
+    <div id="board"><ul class="grid"><li class="skel"></li><li class="skel"></li><li class="skel"></li></ul></div>
+  </section>
+
+  <section id="v-alerts" class="narrow" hidden><ul class="rows" id="alerts"></ul></section>
+
+  <section id="v-history" class="narrow" hidden><div id="charts"></div><div id="profit"></div><ul class="rows" id="history"></ul></section>
+
+  <section id="v-settings" class="narrow" hidden>
+    <form id="cfgForm" autocomplete="off">
+      <div class="group">
+        <h3>Fam và giá</h3>
+        <p class="hint">Giá thu tính cho 1 slot, 1 tháng. Chi phí là số tiền YouTube trừ cho cả fam mỗi tháng, đã gồm thuế. Người giữ 2 slot được nhân đôi. Đổi tên fam thì thành viên đổi theo.</p>
+        <div id="fams"></div>
+        <button class="btn wide" type="button" id="famAdd">Thêm fam</button>
+      </div>
+      <div class="group">
+        <label class="fld">Báo sắp hết hạn trước (ngày)<input id="cSoonDays" type="number" min="1" max="60" required></label>
+      </div>
+      <div class="err" id="cfgErr" role="alert"></div>
+      <button class="btn main wide" type="submit" id="cfgSave">Lưu cài đặt</button>
+      <button class="btn wide" type="button" id="logout" style="margin-top:10px">Khoá web</button>
+      <a class="btn wide sheetlink" data-sheet target="_blank" rel="noopener">Mở Google Trang tính</a>
+    </form>
+    <form id="pinChange" autocomplete="off">
+      <h2 class="cap">Đổi mã PIN</h2>
+      <label class="fld">Mã hiện tại<input id="pOld" type="password" inputmode="numeric" maxlength="6" autocomplete="off" required></label>
+      <label class="fld">Mã mới (6 số)<input id="pNew" type="password" inputmode="numeric" maxlength="6" autocomplete="off" required></label>
+      <label class="fld">Nhập lại mã mới<input id="pAgain" type="password" inputmode="numeric" maxlength="6" autocomplete="off" required></label>
+      <div class="err" id="pErr" role="alert"></div>
+      <button class="btn main wide" type="submit" id="pSave">Đổi mã PIN</button>
+    </form>
+  </section>
+  </div>
+</main>
+
+<dialog id="edit" aria-labelledby="editTitle">
+  <div class="dh"><button type="button" id="btnCancel">Huỷ</button><b id="editTitle"></b><button type="button" id="btnDel" style="color:var(--ux-danger);text-align:right">Xoá</button></div>
+  <form id="form" autocomplete="off">
+    <label class="fld">Tên thành viên<input id="fName" required maxlength="60"></label>
+    <div class="two">
+      <label class="fld">Fam<select id="fFam"></select></label>
+      <label class="fld">Nguồn<input id="fSource" list="sources" maxlength="30" placeholder="Zalo, Facebook"></label>
+    </div>
+    <datalist id="sources"><option value="Zalo"><option value="Facebook"></datalist>
+    <div class="two">
+      <div class="fld">Số slot<div class="step" id="qtyStep" role="group" aria-label="Số slot"></div></div>
+      <div class="fld">Số tháng<div class="step" id="monStep" role="group" aria-label="Số tháng"></div></div>
+    </div>
+    <div class="fld">Chọn gói<div class="packs" id="editPacks" role="group" aria-label="Chọn gói"></div></div>
+    <div class="two">
+      <label class="fld">Ngày đăng ký<input id="fStart" type="date" required></label>
+      <label class="fld">Ngày hết hạn<input id="fExpiry" type="date" required></label>
+    </div>
+    <label class="fld">Số tiền (đ)<input id="fMoney" class="vnd" type="text" inputmode="numeric"></label>
+    <div class="sum"><span id="sumText"></span><b id="sumMoney"></b></div>
+    <label class="fld">Tài khoản YouTube<input id="fAccount" maxlength="120" placeholder="email hoặc tên kênh"></label>
+    <label class="fld">Ghi chú<input id="fNote" maxlength="200"></label>
+    <div class="err" id="err" role="alert"></div>
+    <div class="foot">
+      <label class="check" id="paidRow"><input type="checkbox" id="fPaid" checked>Đã nhận tiền</label>
+      <button class="save" type="submit" id="save" data-s="idle" style="margin-left:auto"><span>Lưu</span><i aria-hidden="true"></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5.500 12.500 4.500 4.500 8.500-9.500"/></svg></button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="renew" aria-labelledby="renewTitle">
+  <div class="dh"><button type="button" id="rCancel">Huỷ</button><b id="renewTitle">Gia hạn</b><span style="min-width:44px"></span></div>
+  <form id="rForm" autocomplete="off">
+    <div class="rwho"><strong id="rName"></strong><span id="rSub"></span></div>
+    <div class="fld">Chọn gói<div class="u015-grp" id="rPacks" role="radiogroup" aria-label="Chọn gói"></div></div>
+    <div class="two">
+      <label class="fld">Ngày hết hạn mới<input id="rExpiry" type="date" required></label>
+      <label class="fld">Số tiền thu (đ)<input id="rMoney" class="vnd" type="text" inputmode="numeric" required></label>
+    </div>
+    <div class="sum"><span id="rFrom"></span><b id="rTo"></b></div>
+    <div class="err" id="rErr" role="alert"></div>
+    <button class="btn main wide" type="submit" id="rOk"></button>
+  </form>
+</dialog>
+
+<dialog id="pin" aria-labelledby="pinTitle">
+  <div class="lock" tabindex="-1" autofocus>
+    <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.500z"/></svg></div>
+    <h2 id="pinTitle">Quản lý Youtube Premium</h2>
+    <p class="hint">Nhập mã PIN 6 số</p>
+    <div class="dots" id="pinDots" role="img" aria-label="Đã nhập 0 trên 6 số"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <p id="pinErr" role="alert"></p>
+    <div class="pad" id="pinPad">
+      <button type="button">1</button><button type="button">2</button><button type="button">3</button>
+      <button type="button">4</button><button type="button">5</button><button type="button">6</button>
+      <button type="button">7</button><button type="button">8</button><button type="button">9</button>
+      <button type="button" class="zero">0</button>
+      <button type="button" class="del" aria-label="Xoá số vừa nhập"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.500h10a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-6-6.500Z"/><path d="m11.500 9.500 5 5m0-5-5 5"/></svg></button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="ask" role="alertdialog" aria-labelledby="askTitle" aria-describedby="askText">
+  <div class="msg">
+  <div class="ic" aria-hidden="true"><svg viewBox="0 0 32 32"><defs><clipPath id="clip"><rect x="-10" y="-30" width="52" height="40.500"/></clipPath></defs>
+    <g clip-path="url(#clip)"><g class="doc"><path d="M12.500 -1.500h5l3 3v8h-8z"/><path d="M14.500 3.500h3.500M14.500 6h3.500"/></g></g>
+    <g class="lid"><path d="M5.500 9.500h21"/><path d="M12.500 9V7a1.500 1.500 0 0 1 1.500-1.500h4A1.500 1.500 0 0 1 19.500 7v2"/></g>
+    <g class="bd"><path d="M8 10.500l1.300 14.600a2.400 2.400 0 0 0 2.400 2.200h8.600a2.400 2.400 0 0 0 2.400-2.200L24 10.500"/><path d="M13.500 15v7.500M18.500 15v7.500"/></g></svg></div>
+  <h3 id="askTitle"></h3><p id="askText"></p>
+  </div>
+  <div class="menu"><button class="strong" type="button" id="askOk"></button><button type="button" id="askNo" autofocus>Huỷ</button></div>
+</dialog>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script>
+(function () {
+  var SEATS = 5;
+  var $ = function (id) { return document.getElementById(id); };
+  var all = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  var data = null, fam = '', filter = { due: false }, editing = null, moneyAuto = true, busy = false;
+
+  function icon(d) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + d + '</svg>'; }
+  var I = {
+    renew: icon('<path d="M20 12a8 8 0 1 1-2.300-5.600M20 4v4h-4"/>'),
+    send: icon('<path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/>'),
+    edit: icon('<path d="M4 20h4l10-10-4-4L4 16zM13.500 6.500l4 4"/>'),
+    trash: icon('<path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13"/>')
+  };
+
+  var API = 'https://script.google.com/macros/s/AKfycbzL4U4MAM15X5ubzhKWz1P0nhAQdPuOTAXE84oGflwswTqTUTEJSTbTlZiaLyNqI9zHzw/exec';
+  var pin = '', pinWait = null;
+  try { localStorage.removeItem('ytpPin'); } catch (e) {}
+  function savePin(v) { pin = v; }
+  var typed = '';
+  function paintDots() {
+    var dots = $('pinDots').children;
+    for (var i = 0; i < dots.length; i++) dots[i].classList.toggle('on', i < typed.length);
+    $('pinDots').setAttribute('aria-label', 'Đã nhập ' + typed.length + ' trên 6 số');
+  }
+  function lockState(message, busy) {
+    $('pinErr').textContent = message;
+    $('pinErr').classList.toggle('wait', !!busy);
+    $('pinPad').classList.toggle('busy', !!busy);
+  }
+  function askPin(message) {
+    if (!pinWait) pinWait = { promise: null, done: null };
+    if (!pinWait.promise) pinWait.promise = new Promise(function (resolve) {
+      pinWait.done = resolve;
+      typed = '';
+      paintDots();
+      lockState(message, false);
+      $('pinDots').classList.remove('bad');
+      if (!$('pin').open) { $('pin').showModal(); }
+      else if (message) { void $('pinDots').offsetWidth; $('pinDots').classList.add('bad'); }
+    });
+    return pinWait.promise;
+  }
+  function enter(digit) {
+    if (!pinWait || !pinWait.done || typed.length >= 6) return;
+    if (!typed) { $('pinDots').classList.remove('bad'); lockState('', false); }
+    typed += digit;
+    paintDots();
+    if (typed.length < 6) return;
+    var done = pinWait.done;
+    pinWait = null;
+    savePin(typed);
+    lockState('Đang kiểm tra…', true);
+    done();
+  }
+  function erase() { if (pinWait && typed) { typed = typed.slice(0, -1); paintDots(); } }
+  function unlock() { if ($('pin').open && !pinWait) $('pin').close(); }
+  function call(fn) {
+    var args = Array.prototype.slice.call(arguments, 1);
+    var again = function () { return call.apply(null, [fn].concat(args)); };
+    if (!pin) return askPin('').then(again);
+    return send(fn, args).then(function (result) {
+      unlock();
+      return result;
+    }, function (err) {
+      if (/PIN/.test(err.message)) {
+        savePin('');
+        return askPin(err.message.replace(/^Error: /, '')).then(again);
+      }
+      if (!data) {
+        savePin('');
+        return askPin(err.message).then(again);
+      }
+      unlock();
+      throw err;
+    });
+  }
+  function send(fn, args) {
+    if (API.indexOf('https://') !== 0) return Promise.reject(new Error('Chưa điền link /exec vào index.html.'));
+    return fetch(API, { method: 'POST', body: JSON.stringify({ pin: pin, fn: fn, args: args }) })
+      .then(function (r) { return r.json(); })
+      .catch(function () { throw new Error('Không kết nối được máy chủ. Thử lại.'); })
+      .then(function (res) {
+        if (!res.ok) throw new Error(res.error);
+        return res.data;
+      });
+  }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function first(s) { return esc(String(s).trim().charAt(0).toUpperCase() || '?'); }
+  function avatar(m) {
+    return '<span class="ava" aria-hidden="true">' + first(m.name) + '</span>';
+  }
+  function fmtDate(iso) { return iso ? iso.split('-').reverse().join('/') : '—'; }
+  function dong(n) { return Math.round(n || 0).toLocaleString('vi-VN') + 'đ'; }
+  function todayIso() {
+    var d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+    return d.toISOString().slice(0, 10);
+  }
+  function addMonthsIso(iso, n) {
+    var p = iso.split('-').map(Number), d = new Date(Date.UTC(p[0], p[1] - 1 + n, 1));
+    d.setUTCDate(Math.min(p[2], new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate()));
+    return d.toISOString().slice(0, 10);
+  }
+  var PACKS = [1, 3, 6, 12];
+  function packs(el, pick) {
+    el.innerHTML = PACKS.map(function (n) { return '<button type="button" data-n="' + n + '" aria-pressed="false">' + n + ' tháng</button>'; }).join('');
+    el.addEventListener('click', function (e) {
+      var b = e.target.closest('button');
+      if (b) pick(Number(b.dataset.n));
+    });
+  }
+  function markPack(el, n) {
+    Array.prototype.forEach.call(el.children, function (b) { b.setAttribute('aria-pressed', String(Number(b.dataset.n) === n)); });
+  }
+  function vnd(n) { return Math.round(Number(n) || 0).toLocaleString('vi-VN'); }
+  function unvnd(s) { return Number(String(s).replace(/\D/g, '')) || 0; }
+  document.addEventListener('input', function (e) {
+    if (e.target.classList.contains('vnd')) e.target.value = e.target.value.replace(/\D/g, '') ? vnd(unvnd(e.target.value)) : '';
+  }, true);
+  function running(m) { return m.daysLeft !== null && m.daysLeft >= 0; }
+  function keyOf(m) { return m.name + '|' + m.account; }
+  function state(m) {
+    if (m.daysLeft === null) return '';
+    return m.daysLeft < 0 ? 'over' : m.daysLeft <= data.soonDays ? 'soon' : 'ok';
+  }
+  function stateText(m) {
+    if (m.daysLeft === null) return 'Chưa đặt hạn';
+    if (m.daysLeft < 0) return 'Quá ' + (-m.daysLeft) + ' ngày';
+    return m.daysLeft === 0 ? 'Hết hạn hôm nay' : 'Còn ' + m.daysLeft + ' ngày';
+  }
+  function isDue(m) { return m.daysLeft !== null && m.daysLeft <= data.soonDays; }
+  function sum(list, k) { return list.reduce(function (s, m) { return s + m[k]; }, 0); }
+  function formula(m) {
+    var price = data.prices[m.fam] || 0;
+    var head = m.qty + ' slot × ' + (m.months || '—') + ' tháng';
+    return price * m.qty * m.months === m.money ? head + ' × ' + dong(price) : head + ' · giá riêng';
+  }
+
+  var DIGITS = '0123456789'.split('').map(function (d) { return '<b>' + d + '</b>'; }).join('');
+  function setNum(el, text) {
+    var shape = text.replace(/\d/g, '0');
+    if (el.dataset.shape !== shape) {
+      el.dataset.shape = shape;
+      el.innerHTML = shape.split('').map(function (c) {
+        return c === '0' ? '<span class="col" aria-hidden="true"><span>' + DIGITS + '</span></span>' : '<i aria-hidden="true">' + esc(c) + '</i>';
+      }).join('') + '<span class="sr"></span>';
+      void el.offsetWidth;
+    }
+    var digits = text.replace(/\D/g, '');
+    Array.prototype.forEach.call(el.querySelectorAll('.col > span'), function (c, i) { c.style.setProperty('--d', digits[i]); });
+    el.querySelector('.sr').textContent = text;
+  }
+
+  function moveLine() {
+    var t = $('tabs').querySelector('[aria-selected="true"]'), line = $('tabs').querySelector('.line');
+    if (!t || !line) return;
+    line.style.setProperty('--x', t.offsetLeft + 'px');
+    line.style.setProperty('--w', t.offsetWidth + 'px');
+  }
+  function renderTabs() {
+    var names = [''].concat(data.fams);
+    if ($('tabs').dataset.names !== names.join('|')) {
+      $('tabs').dataset.names = names.join('|');
+      $('tabs').innerHTML = names.map(function (f) {
+        return '<button class="tab" type="button" role="tab" data-fam="' + esc(f) + '">' + esc(f || 'Tất cả') + '</button>';
+      }).join('') + '<span class="line" aria-hidden="true"></span>';
+    }
+    all('.tab').forEach(function (t) {
+      var on = t.dataset.fam === fam;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+    });
+    moveLine();
+  }
+
+  function card(m, i) {
+    var name = esc(m.name), st = state(m);
+    var meta = [m.source, m.account].filter(Boolean).join(' · ');
+    var label = { ok: 'Đã đóng', soon: 'Sắp đến hạn', over: 'Quá hạn' }[st] || 'Chưa đặt hạn';
+    var days = m.daysLeft === null ? '' : stateText(m);
+    return '<li class="card ' + st + '" data-row="' + m.row + '" style="animation-delay:' + Math.min(i, 10) * 30 + 'ms">' +
+      '<div class="chead">' + avatar(m) + '<div class="post"><strong class="name">' + name + '</strong>' + (meta ? '<span class="meta">' + esc(meta) + '</span>' : '') + '</div>' +
+        (m.qty > 1 ? '<span class="qty">' + m.qty + ' slot</span>' : '') + '</div>' +
+      '<div class="cbody"><div><span class="amount">' + dong(m.money) + '</span><span class="sub">' + (m.months || '—') + ' tháng · hạn ' + fmtDate(m.expiry) + '</span></div>' +
+        '<div class="status"><b>' + label + '</b><span class="sub">' + days + '</span></div></div>' +
+      (m.note ? '<div class="memo">' + esc(m.note) + '</div>' : '') +
+      '<div class="acts">' +
+        '<button class="act" type="button" data-act="renew" aria-label="Gia hạn ' + name + '">' + I.renew + '<span>Gia hạn</span></button>' +
+        '<button class="act" type="button" data-act="remind" aria-label="Copy tin nhắc ' + name + '">' + I.send + '<span>Nhắc</span></button>' +
+        '<button class="act" type="button" data-act="edit" aria-label="Sửa ' + name + '">' + I.edit + '<span>Sửa</span></button>' +
+      '</div></li>';
+  }
+
+  function renderBoard() {
+    var q = $('q').value.trim().toLowerCase();
+    var inFam = data.members.filter(function (m) { return !fam || m.fam === fam; });
+    var list = inFam.filter(function (m) {
+      return (!filter.due || isDue(m)) &&
+        (m.name + ' ' + m.account + ' ' + m.note + ' ' + m.source).toLowerCase().indexOf(q) >= 0;
+    });
+
+    var groups = (fam ? [fam] : data.fams.concat(data.members.some(function (m) { return !m.fam; }) ? [''] : []));
+    var n = 0;
+    var html = groups.map(function (f) {
+      var cards = list.filter(function (m) { return m.fam === f; });
+      if (!cards.length && (q || filter.due)) return '';
+      var used = sum(data.members.filter(function (m) { return m.fam === f; }), 'qty');
+      var dots = '';
+      for (var i = 0; i < Math.max(SEATS, used); i++) dots += '<i class="' + (i < used ? 'on' : '') + '"></i>';
+      var room = used < SEATS ? 'còn ' + (SEATS - used) + ' chỗ' : used === SEATS ? 'đã đầy' : 'vượt ' + (used - SEATS);
+      return '<div class="sec"><h2>' + esc(f || 'Chưa xếp fam') + '</h2>' +
+        (f ? '<div class="slots" role="img" aria-label="' + used + ' trên ' + SEATS + ' slot">' + dots + '<span>' + used + '/' + SEATS + ' · ' + room + '</span></div>' : '') + '</div>' +
+        (cards.length ? '<ul class="grid">' + cards.map(function (m) { return card(m, n++); }).join('') + '</ul>' : '<div class="empty">Fam này chưa có ai.</div>');
+    }).join('');
+    $('board').innerHTML = html || '<div class="empty">Không có ai khớp.</div>';
+  }
+
+  function renderStats() {
+    var list = data.members.filter(function (m) { return !fam || m.fam === fam; });
+    var due = list.filter(isDue);
+    setNum($('sAll'), String(sum(list, 'qty')));
+    setNum($('sDue'), dong(sum(due, 'money')));
+    setNum($('sGot'), dong(sum(list.filter(running), 'money')));
+    var n = data.members.filter(isDue).length;
+    $('badge').textContent = n;
+    $('badge').hidden = !n;
+  }
+
+  function renderAlerts() {
+    var list = data.members.filter(isDue);
+    $('alerts').innerHTML = list.length ? list.map(function (m) {
+      return '<li class="' + state(m) + '" data-row="' + m.row + '">' + avatar(m) +
+        '<div class="who"><strong>' + esc(m.name) + '</strong><div class="due">' + stateText(m) + ' · ' + dong(m.money) + (m.qty > 1 ? ' · ' + m.qty + ' slot' : '') + '</div></div>' +
+        '<div class="btns"><button class="btn" type="button" data-act="remind">Nhắc</button><button class="btn main" type="button" data-act="renew">Gia hạn</button></div></li>';
+    }).join('') : '<li class="empty">Không ai sắp hết hạn.</li>';
+  }
+
+  function render() {
+    if (!data) return;
+    renderTabs(); renderStats(); renderBoard(); renderAlerts();
+    if (!$('v-history').hidden) renderProfit();
+  }
+
+  function show(v) {
+    ['home', 'alerts', 'history', 'settings'].forEach(function (n) { $('v-' + n).hidden = n !== v; });
+    $('title').textContent = { home: 'Quản lý Youtube Premium', alerts: 'Cần nhắc', history: 'Thu chi', settings: 'Cài đặt' }[v];
+    all('.nav[data-view]').forEach(function (b) {
+      if (b.dataset.view === v) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+    });
+    if (v === 'settings') fillSettings();
+    if (v === 'history') loadHistory();
+    if (v === 'home') moveLine();
+    window.scrollTo(0, 0);
+  }
+
+  function apply(d) {
+    data = d;
+    if (d.fams.indexOf(fam) < 0) fam = '';
+    all('[data-sheet]').forEach(function (a) { a.href = d.sheetUrl; });
+    $('banner').textContent = d.headerIssue;
+    $('banner').hidden = !d.headerIssue;
+    render();
+  }
+
+  function toast(msg, bad) {
+    var box = $('toasts'), t = document.createElement('div');
+    t.className = 'toast' + (bad ? ' bad' : '');
+    t.innerHTML = '<em aria-hidden="true">' + (bad ? '!' : '✓') + '</em><b></b><u aria-hidden="true"></u>';
+    t.querySelector('b').textContent = msg;
+    box.appendChild(t);
+    function layout() {
+      Array.prototype.slice.call(box.children).reverse().forEach(function (el, i) {
+        el.style.setProperty('--y', (-i * 11) + 'px');
+        el.style.setProperty('--s', 1 - i * .055);
+        el.style.visibility = i < 3 ? '' : 'hidden';
+      });
+    }
+    layout();
+    setTimeout(function () { t.remove(); layout(); }, 4500);
+  }
+
+  function ask(title, text, okLabel, calm) {
+    var d = $('ask');
+    $('askTitle').textContent = title;
+    $('askText').textContent = text;
+    $('askOk').textContent = okLabel;
+    d.classList.remove('is-del');
+    d.classList.toggle('calm', !!calm);
+    d.returnValue = '';
+    d.showModal();
+    return new Promise(function (resolve) {
+      d.addEventListener('close', function () { resolve(d.returnValue === 'ok'); }, { once: true });
+    });
+  }
+  $('askOk').addEventListener('click', function () {
+    var d = $('ask');
+    if (d.classList.contains('calm')) return d.close('ok');
+    if (d.classList.contains('is-del')) return;
+    d.classList.add('is-del');
+    setTimeout(function () { if (d.open) d.close('ok'); }, 1350);
+  });
+  $('askNo').addEventListener('click', function () { $('ask').close(); });
+
+  function stepper(el, label, max, changed) {
+    el.innerHTML = '<button type="button" class="mi" aria-label="Bớt ' + label + '">' + icon('<path d="M6 12h12"/>') + '</button>' +
+      '<div class="roll" aria-live="polite"><span>1</span></div>' +
+      '<button type="button" class="pl" aria-label="Thêm ' + label + '">' + icon('<path d="M12 6v12M6 12h12"/>') + '</button>';
+    var mi = el.querySelector('.mi'), pl = el.querySelector('.pl'), roll = el.querySelector('.roll'), value = 1;
+    function set(n, dir) {
+      value = n;
+      roll.className = 'roll';
+      roll.innerHTML = '<span>' + n + '</span>';
+      void roll.offsetWidth;
+      if (dir) roll.classList.add(dir > 0 ? 'up' : 'down');
+      mi.setAttribute('aria-disabled', String(n <= 1));
+      pl.setAttribute('aria-disabled', String(n >= max));
+    }
+    function bump(d) {
+      var n = value + d;
+      if (n < 1 || n > max) { el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); return; }
+      set(n, d);
+      changed();
+    }
+    mi.addEventListener('click', function () { bump(-1); });
+    pl.addEventListener('click', function () { bump(1); });
+    return { get: function () { return value; }, set: function (n) { set(n, 0); } };
+  }
+
+  function recalc() {
+    if (!data) return;
+    var price = data.prices[$('fFam').value] || 0, q = qty.get(), mo = mon.get();
+    if (moneyAuto) $('fMoney').value = vnd(price * q * mo);
+    var money = unvnd($('fMoney').value);
+    $('sumText').textContent = q + ' slot × ' + mo + ' tháng' + (money === price * q * mo ? ' × ' + dong(price) : ' · giá riêng');
+    $('sumMoney').textContent = dong(money);
+  }
+  var qty = stepper($('qtyStep'), 'slot', SEATS, recalc);
+  function autoExpiry() {
+    if ($('fStart').value) $('fExpiry').value = addMonthsIso($('fStart').value, mon.get());
+  }
+  function monthsChanged() { autoExpiry(); markPack($('editPacks'), mon.get()); recalc(); }
+  var mon = stepper($('monStep'), 'tháng', 120, monthsChanged);
+  packs($('editPacks'), function (n) { mon.set(n); monthsChanged(); });
+  $('fStart').addEventListener('change', autoExpiry);
+
+  function openEdit(m) {
+    if (!data) return;
+    editing = m;
+    $('form').reset();
+    $('editTitle').textContent = m ? 'Sửa thành viên' : 'Thêm thành viên';
+    var fams = data.fams.slice();
+    if (m && !m.fam) fams.unshift('');
+    $('fFam').innerHTML = fams.map(function (f) { return '<option>' + esc(f) + '</option>'; }).join('');
+    $('fFam').value = m ? m.fam : (fam || fams[0]);
+    $('fName').value = m ? m.name : '';
+    $('fAccount').value = m ? m.account : '';
+    $('fStart').value = m ? m.start : todayIso();
+    $('fNote').value = m ? m.note : '';
+    $('fSource').value = m ? m.source : '';
+    $('fMoney').value = vnd(m ? m.money : 0);
+    moneyAuto = !m || m.money === (data.prices[m.fam] || 0) * m.qty * m.months;
+    qty.set(m ? m.qty : 1);
+    mon.set(m ? (m.months || 1) : 1);
+    markPack($('editPacks'), mon.get());
+    if (m && m.expiry) $('fExpiry').value = m.expiry; else autoExpiry();
+    recalc();
+    $('paidRow').hidden = !!m;
+    $('btnDel').style.visibility = m ? '' : 'hidden';
+    $('err').textContent = '';
+    $('save').dataset.s = 'idle';
+    $('edit').showModal();
+  }
+  $('fFam').addEventListener('change', recalc);
+  $('fMoney').addEventListener('input', function () { moneyAuto = false; recalc(); });
+  $('btnCancel').addEventListener('click', function () { if (!busy) $('edit').close(); });
+  $('edit').addEventListener('click', function (e) { if (e.target === $('edit') && !busy) $('edit').close(); });
+  $('edit').addEventListener('cancel', function (e) { if (busy) e.preventDefault(); });
+
+  $('form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (busy) return;
+    busy = true;
+    $('err').textContent = '';
+    $('save').dataset.s = 'busy';
+    var isNew = !editing;
+    call('saveMember', {
+      row: editing ? editing.row : 0, key: editing ? keyOf(editing) : '',
+      fam: $('fFam').value, name: $('fName').value.trim(), account: $('fAccount').value.trim(),
+      start: $('fStart').value, expiry: $('fExpiry').value, months: mon.get(), qty: qty.get(), money: unvnd($('fMoney').value),
+      note: $('fNote').value.trim(), source: $('fSource').value.trim(), paid: $('fPaid').checked
+    }).then(function (d) {
+      $('save').dataset.s = 'ok';
+      apply(d);
+      setTimeout(function () { busy = false; $('edit').close(); toast(isNew ? 'Đã thêm thành viên' : 'Đã cập nhật'); }, 800);
+    }).catch(function (err) {
+      busy = false;
+      $('save').dataset.s = 'idle';
+      $('err').textContent = err.message;
+    });
+  });
+
+  function run(fn, m, done) {
+    if (busy) return;
+    busy = true;
+    call(fn, m.row, keyOf(m)).then(function (d) { apply(d); toast(done); })
+      .catch(function (err) { toast(err.message, true); })
+      .then(function () { busy = false; });
+  }
+  $('btnDel').addEventListener('click', function () {
+    var m = editing;
+    ask('Xoá ' + m.name + '?', 'Người này sẽ bị xoá khỏi trang tính. Lịch sử thu tiền vẫn giữ.', 'Xoá').then(function (yes) {
+      if (!yes) return;
+      $('edit').close();
+      run('deleteMember', m, 'Đã xoá ' + m.name);
+    });
+  });
+
+  function reminder(m) {
+    var tail = m.daysLeft === null ? 'chưa đặt hạn'
+      : m.daysLeft < 0 ? 'đã hết hạn ' + (-m.daysLeft) + ' ngày'
+      : 'còn ' + m.daysLeft + ' ngày';
+    return 'Chào ' + m.name + ', ' + (m.qty > 1 ? m.qty + ' slot' : 'slot') + ' YouTube Premium của bạn ' + tail +
+      ' (hết hạn ' + fmtDate(m.expiry) + ').\nGia hạn: ' + formula(m).replace(' · giá riêng', '') + ' = ' + dong(m.money) + '. Cảm ơn bạn.';
+  }
+  function copy(text) {
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      ta.remove();
+      if (ok) toast('Đã copy tin nhắn'); else prompt('Copy thủ công:', text);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { toast('Đã copy tin nhắn'); }, fallback);
+    } else fallback();
+  }
+  function copied(b) {
+    if (b.classList.contains('is-copied')) return;
+    var html = b.innerHTML;
+    b.classList.add('is-copied');
+    b.innerHTML = icon('<path d="M5.500 12.500l4.200 4.200L18.500 8"/>') + '<span>Đã copy</span>';
+    setTimeout(function () { b.classList.remove('is-copied'); b.innerHTML = html; }, 1800);
+  }
+  function onAct(e) {
+    var b = e.target.closest('button[data-act]');
+    if (!b) return;
+    var row = Number(b.closest('[data-row]').dataset.row);
+    var m = data.members.filter(function (x) { return x.row === row; })[0];
+    if (!m) return;
+    if (b.dataset.act === 'edit') return openEdit(m);
+    if (b.dataset.act === 'remind') {
+      if (b.classList.contains('act')) copied(b);
+      return copy(reminder(m));
+    }
+    openRenew(m);
+  }
+
+  var renewing = null, rMonths = 1;
+  function renewBase() {
+    var today = todayIso();
+    return renewing.expiry > today ? renewing.expiry : today;
+  }
+  function renewPick(n) {
+    rMonths = n;
+    $('rExpiry').value = addMonthsIso(renewBase(), n);
+    $('rMoney').value = vnd(planPrice(n));
+    checkPlan(n);
+    renewSum();
+  }
+  function renewSum() {
+    $('rFrom').textContent = 'Hạn cũ ' + fmtDate(renewing.expiry) + ' → hạn mới';
+    $('rTo').textContent = fmtDate($('rExpiry').value);
+    $('rOk').textContent = 'Đã thu ' + dong(unvnd($('rMoney').value)) + ', gia hạn';
+  }
+  function planPrice(n) {
+    return (data.prices[renewing.fam] || 0) * renewing.qty * n || (renewing.months ? Math.round(renewing.money / renewing.months * n) : 0);
+  }
+  function drawPlans() {
+    $('rPacks').innerHTML = '<span class="u015-frame" aria-hidden="true"></span>' + PACKS.map(function (n) {
+      return '<button class="u015-opt" type="button" role="radio" aria-checked="false" data-n="' + n + '"><span class="u015-dot" aria-hidden="true"></span>' +
+        '<span class="u015-txt"><b>' + n + ' tháng</b><small>đến ' + fmtDate(addMonthsIso(renewBase(), n)) + '</small></span>' +
+        '<span class="u015-price">' + dong(planPrice(n)) + '</span></button>';
+    }).join('');
+  }
+  function checkPlan(n) {
+    var opts = Array.prototype.slice.call($('rPacks').querySelectorAll('.u015-opt')), frame = $('rPacks').querySelector('.u015-frame'), hit = null;
+    opts.forEach(function (o, i) {
+      var on = Number(o.dataset.n) === n;
+      if (on) hit = o;
+      o.setAttribute('aria-checked', String(on));
+      o.tabIndex = on || (PACKS.indexOf(n) < 0 && !i) ? 0 : -1;
+    });
+    frame.style.top = (hit ? hit.offsetTop : 0) + 'px';
+    frame.style.height = (hit ? hit.offsetHeight : 0) + 'px';
+    frame.style.opacity = hit ? 1 : 0;
+  }
+  function openRenew(m) {
+    if (!m.expiry) { toast('Người này chưa có ngày hạn, bấm Sửa để thêm.', true); return; }
+    renewing = m;
+    $('rName').textContent = m.name;
+    $('rSub').textContent = m.fam + ' · ' + m.qty + ' slot · ' + stateText(m).toLowerCase() +
+      (m.daysLeft < 0 ? ' · gói mới tính từ hôm nay' : ' · gói mới nối tiếp hạn cũ');
+    $('rErr').textContent = '';
+    $('rOk').disabled = false;
+    $('rExpiry').min = addMonthsIso(renewBase(), 0);
+    drawPlans();
+    $('renew').showModal();
+    renewPick(m.months || 1);
+  }
+  $('rPacks').addEventListener('click', function (e) {
+    var b = e.target.closest('.u015-opt');
+    if (b) renewPick(Number(b.dataset.n));
+  });
+  $('rPacks').addEventListener('keydown', function (e) {
+    var d = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0;
+    var opts = Array.prototype.slice.call($('rPacks').querySelectorAll('.u015-opt')), i = opts.indexOf(document.activeElement);
+    if (!d || i < 0) return;
+    e.preventDefault();
+    var next = opts[(i + d + opts.length) % opts.length];
+    renewPick(Number(next.dataset.n)); next.focus();
+  });
+  $('rExpiry').addEventListener('change', function () { checkPlan(0); renewSum(); });
+  $('rMoney').addEventListener('input', renewSum);
+  $('rCancel').addEventListener('click', function () { if (!busy) $('renew').close(); });
+  $('renew').addEventListener('cancel', function (e) { if (busy) e.preventDefault(); });
+  $('rForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (busy) return;
+    busy = true;
+    $('rOk').disabled = true;
+    $('rErr').textContent = '';
+    var m = renewing;
+    call('renewMember', m.row, keyOf(m), { months: rMonths, expiry: $('rExpiry').value, money: unvnd($('rMoney').value) })
+      .then(function (d) { apply(d); $('renew').close(); toast('Đã gia hạn cho ' + m.name); })
+      .catch(function (err) { $('rErr').textContent = err.message; })
+      .then(function () { busy = false; $('rOk').disabled = false; });
+  });
+
+  ['board', 'alerts'].forEach(function (id) { $(id).addEventListener('click', onAct); });
+
+  var payments = [];
+  function signed(n) { return '<span class="' + (n < 0 ? 'minus' : 'plus') + '">' + (n < 0 ? '−' : '') + dong(Math.abs(n)) + '</span>'; }
+  function famCost(f) { return data.costs[f] || 0; }
+  function monthlyCost() { return data.fams.reduce(function (s, f) { return s + famCost(f); }, 0); }
+  function renderProfit() {
+    var cost = monthlyCost();
+    var emptyCost = 0, totalGot = 0, totalSpent = 0;
+    var blocks = data.fams.map(function (f) {
+      var all = data.members.filter(function (m) { return m.fam === f; });
+      var live = all.filter(function (m) { return running(m) && m.months; });
+      var seats = Math.max(SEATS, sum(all, 'qty')), slot = famCost(f) / seats;
+      var got = 0, spent = 0;
+      var rows = live.map(function (m) {
+        var c = Math.round(slot * m.qty * m.months);
+        got += m.money; spent += c;
+        return '<tr><td>' + esc(m.name) + '<small>' + m.months + ' tháng · ' + m.qty + ' slot</small></td><td>' + dong(m.money) + '</td><td>' + dong(c) + '</td><td>' + signed(m.money - c) + '</td></tr>';
+      }).join('');
+      var free = seats - sum(live, 'qty');
+      emptyCost += Math.round(slot * free);
+      totalGot += got; totalSpent += spent;
+      return '<h2 class="cap">' + esc(f) + '</h2><p class="note flat">1 slot tốn ' + dong(slot) + '/tháng' +
+        (free ? ' · ' + free + ' slot trống hoặc quá hạn: bạn đang chịu ' + dong(slot * free) + '/tháng' : ' · đủ người') + '</p>' +
+        '<table class="fams"><thead><tr><th>Gói</th><th>Đã thu</th><th>Chi</th><th>Lãi</th></tr></thead><tbody>' + rows +
+        '<tr><td><b>Cộng</b></td><td>' + dong(got) + '</td><td>' + dong(spent) + '</td><td>' + signed(got - spent) + '</td></tr></tbody></table>';
+    }).join('');
+
+    $('profit').innerHTML = '<h2 class="cap">Các gói đang chạy</h2><dl class="money">' +
+      '<div><dt>Đã thu</dt><dd>' + dong(totalGot) + '</dd></div>' +
+      '<div><dt>Chi cho các gói</dt><dd>' + dong(totalSpent) + '</dd></div>' +
+      '<div><dt>Lãi các gói</dt><dd>' + signed(totalGot - totalSpent) + '</dd></div></dl>' +
+      '<p class="note">Chi YouTube mỗi tháng (đã gồm thuế): <b>' + dong(cost) + '</b> cho ' + data.fams.length + ' fam.' +
+      (emptyCost ? ' Trong đó slot chưa có người đóng: <b>' + dong(emptyCost) + '</b>/tháng, chưa tính vào lãi các gói.' : '') + '</p>' + blocks;
+  }
+
+  function mountDonut(root, D) {
+  var svg = root.querySelector('svg'), center = root.querySelector('.u097-c'), cs = center.querySelector('small'), cb = center.querySelector('b'), cp = center.querySelector('span'), lg = root.querySelector('.u097-lg');
+  var rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var R = 80, C = 2 * Math.PI * R, GAP = 3;
+  var on = D.map(function () { return true; }), fr = D.map(function () { return 0; }), act = -1, tw = 0, shownTotal = 0, cnt = 0;
+  var segs = D.map(function (d, i) {
+    var c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    c.setAttribute('class', 'u097-sg'); c.setAttribute('cx', 108); c.setAttribute('cy', 108); c.setAttribute('r', R);
+    c.style.stroke = d[2];
+    c.addEventListener('pointerenter', function () { focus(i); });
+    c.addEventListener('click', function () { toggle(i); });
+    svg.appendChild(c);
+    return c;
+  });
+  var items = D.map(function (d, i) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'u097-it'; b.style.setProperty('--c', d[2]); b.setAttribute('aria-pressed', 'true');
+    b.innerHTML = '<i aria-hidden="true"></i><span></span><small></small>';
+    b.querySelector('span').textContent = d[0];
+    b.querySelector('small').textContent = Math.round(d[1] / 1000) + 'k';
+    b.setAttribute('aria-label', d[0] + ' ' + dong(d[1]) + ', đang tính');
+    b.addEventListener('pointerenter', function () { focus(i); });
+    b.addEventListener('focus', function () { focus(i); });
+    b.addEventListener('click', function () { toggle(i); });
+    lg.appendChild(b);
+    return b;
+  });
+  svg.addEventListener('pointerleave', function () { focus(-1); });
+  lg.addEventListener('pointerleave', function () { if (!lg.contains(document.activeElement)) focus(-1); });
+  lg.addEventListener('focusout', function (e) { if (!lg.contains(e.relatedTarget)) focus(-1); });
+  function total() { return D.reduce(function (s, d, i) { return s + (on[i] ? d[1] : 0); }, 0); }
+  function won(v) { return dong(v); }
+  function paint() {
+    var acc = 0;
+    segs.forEach(function (c, i) {
+      var len = fr[i] * C, vis = Math.max(0, len - GAP);
+      c.setAttribute('stroke-dasharray', vis.toFixed(2) + ' ' + C.toFixed(2));
+      c.setAttribute('stroke-dashoffset', (-acc - GAP / 2).toFixed(2));
+      var mid = (acc + len / 2) / C * Math.PI * 2;
+      c.style.transform = i === act && on[i] ? 'translate(' + (Math.cos(mid) * 7).toFixed(2) + 'px,' + (Math.sin(mid) * 7).toFixed(2) + 'px)' : '';
+      acc += len;
+    });
+  }
+  function morph(stagger) {
+    cancelAnimationFrame(tw);
+    var t = total(), to = D.map(function (d, i) { return on[i] ? d[1] / t : 0; }), from = fr.slice(), t0 = performance.now(), dur = rm ? 1 : stagger ? 1100 : 600;
+    (function f(n) {
+      if (!root.isConnected) return;
+      var k = Math.min(1, (n - t0) / dur);
+      fr = from.map(function (v, i) {
+        var kk = stagger ? Math.max(0, Math.min(1, (k - i * 0.1) / 0.6)) : k;
+        var e = kk < .5 ? 4 * kk * kk * kk : 1 - Math.pow(-2 * kk + 2, 3) / 2;
+        return v + (to[i] - v) * e;
+      });
+      paint();
+      if (k < 1) tw = requestAnimationFrame(f);
+    })(t0);
+  }
+  function rollTotal(to) {
+    var from = shownTotal, t0 = performance.now(), dur = rm ? 1 : 600, my = ++cnt;
+    (function f(n) {
+      if (!root.isConnected || my !== cnt || act >= 0) return;
+      var k = Math.min(1, (n - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      shownTotal = from + (to - from) * e; cb.textContent = won(shownTotal);
+      if (k < 1) requestAnimationFrame(f);
+    })(t0);
+  }
+  function label() {
+    center.classList.remove('sw'); void center.offsetWidth; center.classList.add('sw');
+    if (act >= 0 && on[act]) {
+      cs.textContent = D[act][0]; cb.textContent = won(D[act][1]);
+      cp.textContent = Math.round(D[act][1] / total() * 100) + '% tổng';
+    } else {
+      var n = on.filter(Boolean).length;
+      cs.textContent = n === D.length ? 'Mỗi tháng' : n + ' fam đang tính';
+      cb.textContent = won(shownTotal); cp.textContent = n === D.length ? D.length + ' fam' : 'trên ' + won(D.reduce(function (s, d) { return s + d[1]; }, 0));
+      rollTotal(total());
+    }
+  }
+  function focus(i) {
+    if (i === act) return;
+    act = i;
+    root.classList.toggle('has', i >= 0 && on[i]);
+    segs.forEach(function (c, k) { c.classList.toggle('on', k === i && on[k]); });
+    items.forEach(function (b, k) { b.classList.toggle('on', k === i); });
+    paint(); label();
+  }
+  function toggle(i) {
+    if (on[i] && on.filter(Boolean).length === 1) { items[i].animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-5px)' }, { transform: 'translateX(4px)' }, { transform: 'none' }], { duration: 300 }); return; }
+    on[i] = !on[i];
+    items[i].setAttribute('aria-pressed', String(on[i]));
+    items[i].setAttribute('aria-label', D[i][0] + ' ' + dong(D[i][1]) + ', ' + (on[i] ? 'đang tính' : 'đã bỏ'));
+    morph(false);
+    act = -2; focus(on[i] ? i : -1);
+  }
+  shownTotal = 0; label();
+  morph(!rm);
+  }
+  function renderCharts() {
+    var fams = data.fams.map(function (f, i) {
+      var sumFam = data.members.reduce(function (s, m) { return m.fam === f && m.months && !(m.daysLeft < 0) ? s + m.money / m.months : s; }, 0);
+      return [f, Math.round(sumFam), ['#0f5a8a', '#7fc6ea', '#2a9d96', '#bfe3f6', '#1673ad'][i % 5]];
+    }).filter(function (x) { return x[1] > 0; });
+    $('charts').innerHTML = '<div class="charts">' +
+      (fams.length ? '<div class="ux u097"><div class="u097-h"><small>Thu đều mỗi tháng</small><b>Fam nào mang về nhiều?</b></div><div class="u097-dn"><svg viewBox="0 0 216 216" aria-hidden="true"><circle class="u097-trk" cx="108" cy="108" r="80"/></svg>' +
+        '<div class="u097-c" aria-live="polite"><small></small><b></b><span></span></div></div><div class="u097-lg" role="group" aria-label="Fam"></div></div>' : '') + '</div>';
+    if (fams.length) mountDonut($('charts').querySelector('.u097'), fams);
+  }
+  function renderHistory() {
+    renderCharts();
+    var totals = {};
+    payments.forEach(function (p) { var k = p.date.slice(0, 7); totals[k] = (totals[k] || 0) + p.money; });
+    var month = '';
+    $('history').innerHTML = payments.length ? payments.map(function (p, i) {
+      var k = p.date.slice(0, 7), head = '';
+      if (k !== month) {
+        month = k;
+        head = '<li class="month"><span>Tháng ' + k.slice(5) + '/' + k.slice(0, 4) + '</span><span>Thu ' + dong(totals[k]) + '</span></li>';
+      }
+      return head + '<li><span class="ava" style="--a:' + color(p.name) + '" aria-hidden="true">' + first(p.name) + '</span>' +
+        '<div class="who"><strong>' + esc(p.name) + '</strong><div class="sub">' + esc(p.type) + ' ' + p.months + ' tháng · ' + fmtDate(p.date) + ' · ' + esc(p.fam) + '</div>' +
+        (p.oldExpiry ? '<div class="sub">Hạn ' + fmtDate(p.oldExpiry) + ' → ' + fmtDate(p.newExpiry) + '</div>' : '') + '</div>' +
+        '<div class="pay">' + dong(p.money) + (p.canUndo ? '<button class="btn" type="button" data-undo="' + i + '">Hoàn tác</button>' : '') + '</div></li>';
+    }).join('') : '<li class="empty">Chưa có khoản thu nào.</li>';
+  }
+  function loadHistory() {
+    if (!data) return;
+    renderProfit();
+    $('history').innerHTML = '<li class="empty">Đang tải…</li>';
+    call('getHistory').then(function (list) { payments = list; renderHistory(); })
+      .catch(function (err) { $('history').innerHTML = '<li class="empty">Lỗi: ' + esc(err.message) + '</li>'; });
+  }
+  $('history').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-undo]');
+    if (!b) return;
+    var p = payments[Number(b.dataset.undo)];
+    var text = 'Xoá khoản thu ' + dong(p.money) + (p.type === 'Gia hạn'
+      ? ' và trả hạn về ' + fmtDate(p.oldExpiry) + '.'
+      : '. Thành viên vẫn giữ nguyên.');
+    ask('Hoàn tác cho ' + p.name + '?', text, 'Hoàn tác', true).then(function (yes) {
+      if (!yes || busy) return;
+      busy = true;
+      call('undoPayment', p.row, p.at).then(function (d) { apply(d); toast('Đã hoàn tác'); })
+        .catch(function (err) { toast(err.message, true); })
+        .then(function () { busy = false; loadHistory(); });
+    });
+  });
+
+  $('pin').addEventListener('cancel', function (e) { e.preventDefault(); });
+  $('pin').addEventListener('close', function () { if (pinWait) $('pin').showModal(); });
+  $('pinPad').addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b) return;
+    if (b.classList.contains('del')) erase(); else enter(b.textContent);
+  });
+  $('pin').addEventListener('keydown', function (e) {
+    if (/^[0-9]$/.test(e.key)) { e.preventDefault(); enter(e.key); }
+    else if (e.key === 'Backspace') { e.preventDefault(); erase(); }
+  });
+  $('logout').addEventListener('click', function () {
+    savePin('');
+    data = null;
+    $('board').innerHTML = '';
+    ['fams', 'alerts', 'history', 'profit', 'charts'].forEach(function (id) { $(id).innerHTML = ''; });
+    all('.stats .num').forEach(function (n) { n.innerHTML = ''; n.dataset.shape = ''; });
+    $('badge').hidden = true;
+    show('home');
+    call('getData').then(apply);
+  });
+  $('pinChange').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var form = e.target, old = $('pOld').value, next = $('pNew').value, btn = $('pSave');
+    function fail(message) { $('pErr').textContent = message; }
+    if (!/^\d{6}$/.test(next)) return fail('Mã mới phải gồm đúng 6 chữ số.');
+    if (next !== $('pAgain').value) return fail('Hai lần nhập mã mới không giống nhau.');
+    fail('');
+    btn.disabled = true;
+    call('changePin', old, next).then(function () {
+      savePin(next);
+      form.reset();
+      toast('Đã đổi mã PIN');
+    }, function (err) {
+      fail(err.message.replace(/^Error: /, ''));
+    }).then(function () { btn.disabled = false; });
+  });
+
+  function addFam(old, price, cost) {
+    var row = document.createElement('div');
+    row.className = 'famrow';
+    row.dataset.old = old;
+    row.innerHTML = '<label class="fld">Tên fam<input class="fn" required maxlength="40"></label>' +
+      '<label class="fld">Giá thu / slot (đ)<input class="fp vnd" type="text" inputmode="numeric" required></label>' +
+      '<label class="fld">Chi / tháng (đ)<input class="fc vnd" type="text" inputmode="numeric" required></label>' +
+      '<button type="button" aria-label="Xoá fam">' + I.trash + '</button>';
+    row.querySelector('.fn').value = old;
+    row.querySelector('.fp').value = vnd(price);
+    row.querySelector('.fc').value = vnd(cost);
+    row.querySelector('button').addEventListener('click', function () { row.remove(); });
+    $('fams').appendChild(row);
+  }
+  function fillSettings() {
+    if (!data) return;
+    $('fams').innerHTML = '';
+    data.fams.forEach(function (f) { addFam(f, data.prices[f], data.costs[f]); });
+    $('cSoonDays').value = data.soonDays;
+    $('cfgErr').textContent = '';
+  }
+  $('famAdd').addEventListener('click', function () { addFam('', 0); });
+  $('cfgForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (busy || !data) return;
+    var renamed = {};
+    var fams = Array.prototype.map.call($('fams').children, function (row) {
+      var f = { old: row.dataset.old, name: row.querySelector('.fn').value.trim(), price: unvnd(row.querySelector('.fp').value), cost: unvnd(row.querySelector('.fc').value) };
+      if (f.old) renamed[f.old] = f.name;
+      return f;
+    });
+    var next = renamed[fam] || fam;
+    busy = true;
+    $('cfgErr').textContent = '';
+    $('cfgSave').disabled = true;
+    call('saveSettings', { soonDays: Number($('cSoonDays').value), fams: fams })
+      .then(function (d) { fam = next; apply(d); fillSettings(); toast('Đã lưu cài đặt'); })
+      .catch(function (err) { $('cfgErr').textContent = err.message; })
+      .then(function () { busy = false; $('cfgSave').disabled = false; });
+  });
+
+  all('[data-add]').forEach(function (b) { b.addEventListener('click', function () { openEdit(null); }); });
+  all('.nav[data-view]').forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.view); }); });
+  all('.chip').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var k = b.dataset.filter;
+      filter[k] = !filter[k];
+      b.setAttribute('aria-pressed', String(filter[k]));
+      if (data) renderBoard();
+    });
+  });
+  $('q').addEventListener('input', function () { if (data) renderBoard(); });
+  $('tabs').addEventListener('click', function (e) {
+    var b = e.target.closest('.tab');
+    if (!b) return;
+    fam = b.dataset.fam;
+    renderTabs(); renderStats(); renderBoard();
+  });
+  $('tabs').addEventListener('keydown', function (e) {
+    var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+    if (!d) return;
+    var tabs = all('.tab'), next = tabs[(tabs.indexOf(document.activeElement) + d + tabs.length) % tabs.length];
+    e.preventDefault(); next.click(); next.focus();
+  });
+  window.addEventListener('resize', moveLine);
+
+  show('home');
+  call('getData').then(apply).catch(function (err) {
+    $('board').innerHTML = '<div class="empty">Lỗi: ' + esc(err.message) + '</div>';
+  });
+})();
+</script>
+</body>
+</html>
