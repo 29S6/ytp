@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" href="icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<!-- Lucian UX/UI Prompt #008 #015 #018 #039 #097 #426 #435 #436 #438 #480 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/ -->
+<!-- Lucian UX/UI Prompt #008 #015 #018 #039 #426 #435 #436 #438 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/ -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Patrick+Hand&display=swap">
 <style>
 :root{
@@ -173,34 +173,6 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
   --ux-accent:#000;--ux-accent-ink:#fff;--ux-mint:#0f7b46;--ux-danger:#d11f3f;--ux-shadow-strong:rgba(0,0,0,.25);--ux-grad:#000;--ux-ease:var(--ease);--ux-spring:var(--spring)}
 .ux,.ux *,.ux *::before,.ux *::after{box-sizing:border-box}
 .ux button{cursor:pointer}
-.charts{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;padding:16px;border-bottom:1px solid var(--line)}
-#v-history{max-width:760px}
-.u097{position:relative;width:340px;height:430px;display:flex;flex-direction:column;padding:20px 18px 16px;border-radius:30px;background:var(--ux-surface);box-shadow:0 0 0 1px var(--ux-line),0 30px 60px -36px var(--ux-shadow-strong);overflow:hidden}
-.u097-h small{display:block;font-size:12.5px;font-weight:700;color:var(--ux-ink-3)}
-.u097-h b{display:block;margin-top:2px;font-size:19px;font-weight:850;letter-spacing:-.04em}
-.u097-dn{position:relative;width:216px;height:216px;margin:8px auto 0}
-.u097-dn svg{width:216px;height:216px;overflow:visible;transform:rotate(-90deg)}
-.u097-trk{fill:none;stroke:var(--ux-surface-2);stroke-width:26}
-.u097-sg{fill:none;stroke-width:26;pointer-events:stroke;cursor:pointer;transition:transform .45s var(--ux-spring),stroke-width .45s var(--ux-spring),opacity .25s}
-.u097.has .u097-sg:not(.on){opacity:.38}
-.u097-sg.on{stroke-width:34}
-.u097-c{position:absolute;inset:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none}
-.u097-c small{font-size:12px;font-weight:750;color:var(--ux-ink-3)}
-.u097-c b{margin-top:2px;font-size:21px;font-weight:850;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
-.u097-c span{margin-top:2px;font-size:12px;font-weight:800;color:var(--ux-ink-2);font-variant-numeric:tabular-nums}
-.u097-c.sw>*{animation:u097-sw .32s var(--ux-ease)}
-@keyframes u097-sw{from{opacity:0;transform:translateY(5px)}}
-.u097-lg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:auto}
-.u097-it{display:flex;align-items:center;gap:8px;height:40px;padding:0 10px;border:0;border-radius:13px;background:var(--ux-surface-2);font-size:12.5px;font-weight:750;color:var(--ux-ink);text-align:left;transition:background-color .2s,opacity .25s,transform .3s var(--ux-spring)}
-.u097-it:hover,.u097-it.on{background:var(--ux-surface-3)}
-.u097-it:active{transform:scale(.96)}
-.u097-it i{width:12px;height:12px;flex:none;border-radius:4px;background:var(--c);box-shadow:inset 0 0 0 2px var(--c);transition:background-color .25s}
-.u097-it span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.u097-it small{font-size:11.5px;font-weight:750;color:var(--ux-ink-3);font-variant-numeric:tabular-nums}
-.u097-it[aria-pressed="false"]{opacity:.5}
-.u097-it[aria-pressed="false"] i{background:transparent}
-.u097-it[aria-pressed="false"] span{text-decoration:line-through}
-.u097-it:focus-visible{outline:2px solid var(--ux-accent);outline-offset:1px}
 .u097{width:340px;max-width:100%}.u097-lg{grid-template-columns:minmax(0,1fr)}
 .u015-grp{position:relative;display:flex;flex-direction:column;gap:8px;margin-top:8px}
 .u015-frame{position:absolute;left:0;right:0;top:0;height:0;border-radius:18px;pointer-events:none;box-shadow:0 0 0 2px #000,0 18px 36px -20px rgba(0,0,0,.5);transition:top .55s var(--spring),height .55s var(--spring)}
@@ -216,19 +188,9 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 .u015-price{font-size:16px;font-weight:760;color:var(--mute);font-variant-numeric:tabular-nums;transition:color .35s var(--ease)}
 .u015-opt[aria-checked="true"] .u015-price{color:#000}
 
-.money{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;padding:16px 8px;text-align:center;border-bottom:1px solid var(--line)}
-.money dt{color:var(--mute);font-size:13px}
-.money dd{margin:0;font-size:19px;font-weight:700;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .plus{color:var(--green)} .minus{color:var(--red)}
 .cap{margin:0;padding:14px 20px 0;font-size:15px}
-.fams td small{display:block;color:var(--mute);font-size:12px}
-.note.flat{padding:4px 20px 6px;border:0}
-.note{margin:0;padding:10px 20px 14px;color:var(--mute);font-size:13px;border-bottom:1px solid var(--line)}
 .fams{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
-.fams th,.fams td{padding:8px 6px;text-align:right;border-bottom:1px solid var(--line)}
-.fams th{color:var(--mute);font-size:12.5px;font-weight:400}
-.fams th:first-child,.fams td:first-child{text-align:left;padding-left:20px;overflow-wrap:anywhere}
-.fams th:last-child,.fams td:last-child{padding-right:20px}
 
 .step{display:flex;align-items:center;justify-content:space-between;height:50px;margin-top:6px;padding:5px;border-radius:999px;border:1px solid var(--line)}
 .step.shake{animation:no .42s var(--ease)}
@@ -358,37 +320,6 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 .famrow button{height:var(--h);border-radius:var(--r);background:#fdecee}
 .famrow{grid-template-columns:minmax(0,1fr) 120px 120px var(--h)}
 @media (max-width:760px){.famrow{grid-template-columns:minmax(0,1fr) minmax(0,1fr) var(--h)}#form>div.two:first-of-type{grid-template-columns:1fr;gap:0}}
-#pin{width:100%;max-width:none;height:100%;height:100dvh;max-height:none;margin:0;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);border:0;border-radius:0;background:#fff;color:#000;text-align:center;overflow:auto}
-#pin[open]{display:flex;animation:none}
-html:has(#pin[open]){overflow:hidden}
-#pin::backdrop{background:#fff}
-.lock{outline:none;margin:auto;width:min(300px,100%);padding:20px 0;display:flex;flex-direction:column;align-items:center}
-.lock .logo{width:64px;height:64px;border-radius:20px;background:#000;display:grid;place-items:center}
-.lock .logo svg{width:30px;height:30px;fill:#fff}
-.lock h2{margin:18px 0 4px;font-size:18px;letter-spacing:-.02em}
-.lock .hint{margin:0;font-size:14px;color:#666}
-.dots{display:flex;gap:16px;margin:26px 0 10px}
-.dots i{width:13px;height:13px;border-radius:50%;background:#f3f3f5;box-shadow:inset 0 0 0 1px #c9c9ce;transition:background-color .2s}
-.dots i.on{background:#000;box-shadow:none;animation:dotpop .42s cubic-bezier(.34,1.9,.5,1)}
-@keyframes dotpop{0%{transform:scale(.4)}55%{transform:scale(1.45)}100%{transform:scale(1)}}
-.dots.bad i{background:#c4183a;box-shadow:none}
-.dots.bad{animation:shake .5s cubic-bezier(.36,.07,.19,.97)}
-@keyframes shake{12%,52%{transform:translateX(-9px)}32%,72%{transform:translateX(9px)}88%{transform:translateX(-3px)}}
-#pinErr{min-height:36px;margin:0 0 8px;font-size:13px;font-weight:600;color:#c4183a}
-#pinErr.wait{color:#666}
-.pad{display:grid;grid-template-columns:repeat(3,76px);grid-auto-rows:76px;gap:14px 24px;transition:opacity .3s}
-.pad.busy{opacity:.35;pointer-events:none}
-.pad button{display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:#f3f3f5;color:#000;font-family:inherit;font-size:30px;font-weight:500;line-height:1;font-variant-numeric:tabular-nums;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background-color .2s,transform .35s cubic-bezier(.34,1.8,.5,1)}
-.pad button:hover{background:#e9e9ec}
-.pad button:active{background:#000;color:#fff;transform:scale(.9);transition-duration:.05s}
-.pad button:focus-visible{outline:2px solid #000;outline-offset:2px}
-.pad .del{grid-column:3;background:none}
-.pad .del svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.pad .del:active{color:#fff}
-.pad .zero{grid-column:2;grid-row:4}
-.pad .del{grid-row:4}
-@media (max-height:640px){.lock .logo{display:none}.pad{grid-template-columns:repeat(3,64px);grid-auto-rows:64px;gap:10px 22px}.dots{margin-top:16px}}
-@media (prefers-reduced-motion:reduce){.dots,.dots i,.pad button{animation:none!important;transition:none!important}}
 .card,.rows li{--k:#52525b;--bg:#f6f6f7;--bd:#e6e6e9}
 .card.ok,.rows li.ok{--k:#0f7b46;--bg:#f1f9f4;--bd:#d3eadd}
 .card.soon,.rows li.soon{--k:#a85000;--bg:#fff6ec;--bd:#f6dfc4}
@@ -409,17 +340,14 @@ html:has(#pin[open]){overflow:hidden}
 .card .act[data-act="renew"]{background:#000;border-color:#000;color:#fff}
 .card .act[data-act="renew"]:hover{background:#2b2b2b}
 .sheetlink{display:flex;align-items:center;justify-content:center;margin-top:10px;text-decoration:none;color:inherit}
-#pinChange{margin-top:8px;padding:8px 20px 24px;border-top:1px solid var(--line)}
-#pinChange .cap{padding-left:0;padding-right:0}
-#pinChange .btn{margin-top:4px}
 :root{--grain:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27120%27%20height%3D%27120%27%20viewBox%3D%270%200%20120%20120%27%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M2%20-8Q-62.6%2061.7%20-134%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271.8%27%20stroke-opacity%3D%270.5770000000000001%27%20stroke-dasharray%3D%2759.9%201.4%2030%201.1%27%2F%3E%3Cpath%20d%3D%27M8%20-8Q-59.5%2060.3%20-128%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272.1%27%20stroke-opacity%3D%270.649%27%20stroke-dasharray%3D%2757.6%202.5%2028.8%202%27%2F%3E%3Cpath%20d%3D%27M14%20-8Q-52%2061%20-122%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272.7%27%20stroke-opacity%3D%270.401%27%20stroke-dasharray%3D%2761.1%201.3%2030.6%201%27%2F%3E%3Cpath%20d%3D%27M20%20-8Q-43.7%2062.2%20-116%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272%27%20stroke-opacity%3D%270.693%27%20stroke-dasharray%3D%2771.6%203.1%2035.8%202.5%27%2F%3E%3Cpath%20d%3D%27M26%20-8Q-40.7%2060.6%20-110%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%273.1%27%20stroke-opacity%3D%270.34%27%20stroke-dasharray%3D%2746.8%202.1%2023.4%201.7%27%2F%3E%3Cpath%20d%3D%27M32%20-8Q-32.1%2062%20-104%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272.4%27%20stroke-opacity%3D%270.597%27%20stroke-dasharray%3D%2764.1%201.3%2032.1%201%27%2F%3E%3Cpath%20d%3D%27M38%20-8Q-28.6%2060.7%20-98%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272.2%27%20stroke-opacity%3D%270.325%27%20stroke-dasharray%3D%2766.1%202.3%2033%201.8%27%2F%3E%3Cpath%20d%3D%27M44%20-8Q-25.2%2059.4%20-92%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272.3%27%20stroke-opacity%3D%270.591%27%20stroke-dasharray%3D%2777.5%200.8%2038.8%200.7%27%2F%3E%3Cpath%20d%3D%27M50%20-8Q-20.6%2058.7%20-86%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271.9%27%20stroke-opacity%3D%270.494%27%20stroke-dasharray%3D%2776.1%201.5%2038.1%201.2%27%2F%3E%3Cpath%20d%3D%27M56%20-8Q-12.6%2059.7%20-80%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271.8%27%20stroke-opacity%3D%270.547%27%20stroke-dasharray%3D%2743.8%202.9%2021.9%202.3%27%2F%3E%3Cpath%20d%3D%27M62%20-8Q-2.4%2061.8%20-74%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272.9%27%20stroke-opacity%3D%270.662%27%20stroke-dasharray%3D%2774%203.4%2037%202.7%27%2F%3E%3Cpath%20d%3D%27M68%20-8Q0.9%2060.4%20-68%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271.4%27%20stroke-opacity%3D%270.593%27%20stroke-dasharray%3D%2776.2%203.2%2038.1%202.6%27%2F%3E%3Cpath%20d%3D%27M74%20-8Q2.3%2058.2%20-62%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271.5%27%20stroke-opacity%3D%270.311%27%20stroke-dasharray%3D%2745.4%201%2022.7%200.8%27%2F%3E%3Cpath%20d%3D%27M80%20-8Q15.9%2062%20-56%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271.4%27%20stroke-opacity%3D%270.522%27%20stroke-dasharray%3D%2749.6%201.1%2024.8%200.9%27%2F%3E%3Cpath%20d%3D%27M86%20-8Q15.7%2058.9%20-50%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271.8%27%20stroke-opacity%3D%270.5539999999999999%27%20stroke-dasharray%3D%2762.8%203.5%2031.4%202.8%27%2F%3E%3Cpath%20d%3D%27M92%20-8Q26.4%2061.2%20-44%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272.2%27%20stroke-opacity%3D%270.5529999999999999%27%20stroke-dasharray%3D%2759.8%201.9%2029.9%201.5%27%2F%3E%3Cpath%20d%3D%27M98%20-8Q32.7%2061.4%20-38%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271.5%27%20stroke-opacity%3D%270.354%27%20stroke-dasharray%3D%2788.7%201.2%2044.4%200.9%27%2F%3E%3Cpath%20d%3D%27M104%20-8Q32.7%2058.3%20-32%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%273.1%27%20stroke-opacity%3D%270.479%27%20stroke-dasharray%3D%2750.5%202.4%2025.3%201.9%27%2F%3E%3Cpath%20d%3D%27M110%20-8Q40%2059%20-26%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271.7%27%20stroke-opacity%3D%270.285%27%20stroke-dasharray%3D%2772.3%202.3%2036.2%201.8%27%2F%3E%3Cpath%20d%3D%27M116%20-8Q44.3%2058.1%20-20%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272.3%27%20stroke-opacity%3D%270.6970000000000001%27%20stroke-dasharray%3D%2760.7%201.6%2030.3%201.3%27%2F%3E%3Cpath%20d%3D%27M122%20-8Q57.4%2061.7%20-14%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271.8%27%20stroke-opacity%3D%270.5770000000000001%27%20stroke-dasharray%3D%2759.9%201.4%2030%201.1%27%2F%3E%3Cpath%20d%3D%27M128%20-8Q60.5%2060.3%20-8%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272.1%27%20stroke-opacity%3D%270.649%27%20stroke-dasharray%3D%2757.6%202.5%2028.8%202%27%2F%3E%3Cpath%20d%3D%27M134%20-8Q68%2061%20-2%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272.7%27%20stroke-opacity%3D%270.401%27%20stroke-dasharray%3D%2761.1%201.3%2030.6%201%27%2F%3E%3Cpath%20d%3D%27M140%20-8Q76.3%2062.2%204%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272%27%20stroke-opacity%3D%270.693%27%20stroke-dasharray%3D%2771.6%203.1%2035.8%202.5%27%2F%3E%3Cpath%20d%3D%27M146%20-8Q79.3%2060.6%2010%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%273.1%27%20stroke-opacity%3D%270.34%27%20stroke-dasharray%3D%2746.8%202.1%2023.4%201.7%27%2F%3E%3Cpath%20d%3D%27M152%20-8Q87.9%2062%2016%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272.4%27%20stroke-opacity%3D%270.597%27%20stroke-dasharray%3D%2764.1%201.3%2032.1%201%27%2F%3E%3Cpath%20d%3D%27M158%20-8Q91.4%2060.7%2022%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272.2%27%20stroke-opacity%3D%270.325%27%20stroke-dasharray%3D%2766.1%202.3%2033%201.8%27%2F%3E%3Cpath%20d%3D%27M164%20-8Q94.8%2059.4%2028%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272.3%27%20stroke-opacity%3D%270.591%27%20stroke-dasharray%3D%2777.5%200.8%2038.8%200.7%27%2F%3E%3Cpath%20d%3D%27M170%20-8Q99.4%2058.7%2034%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271.9%27%20stroke-opacity%3D%270.494%27%20stroke-dasharray%3D%2776.1%201.5%2038.1%201.2%27%2F%3E%3Cpath%20d%3D%27M176%20-8Q107.4%2059.7%2040%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271.8%27%20stroke-opacity%3D%270.547%27%20stroke-dasharray%3D%2743.8%202.9%2021.9%202.3%27%2F%3E%3Cpath%20d%3D%27M182%20-8Q117.6%2061.8%2046%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272.9%27%20stroke-opacity%3D%270.662%27%20stroke-dasharray%3D%2774%203.4%2037%202.7%27%2F%3E%3Cpath%20d%3D%27M188%20-8Q120.9%2060.4%2052%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271.4%27%20stroke-opacity%3D%270.593%27%20stroke-dasharray%3D%2776.2%203.2%2038.1%202.6%27%2F%3E%3Cpath%20d%3D%27M194%20-8Q122.3%2058.2%2058%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271.5%27%20stroke-opacity%3D%270.311%27%20stroke-dasharray%3D%2745.4%201%2022.7%200.8%27%2F%3E%3Cpath%20d%3D%27M200%20-8Q135.9%2062%2064%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271.4%27%20stroke-opacity%3D%270.522%27%20stroke-dasharray%3D%2749.6%201.1%2024.8%200.9%27%2F%3E%3Cpath%20d%3D%27M206%20-8Q135.7%2058.9%2070%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271.8%27%20stroke-opacity%3D%270.5539999999999999%27%20stroke-dasharray%3D%2762.8%203.5%2031.4%202.8%27%2F%3E%3Cpath%20d%3D%27M212%20-8Q146.4%2061.2%2076%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272.2%27%20stroke-opacity%3D%270.5529999999999999%27%20stroke-dasharray%3D%2759.8%201.9%2029.9%201.5%27%2F%3E%3Cpath%20d%3D%27M218%20-8Q152.7%2061.4%2082%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271.5%27%20stroke-opacity%3D%270.354%27%20stroke-dasharray%3D%2788.7%201.2%2044.4%200.9%27%2F%3E%3Cpath%20d%3D%27M224%20-8Q152.7%2058.3%2088%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%273.1%27%20stroke-opacity%3D%270.479%27%20stroke-dasharray%3D%2750.5%202.4%2025.3%201.9%27%2F%3E%3Cpath%20d%3D%27M230%20-8Q160%2059%2094%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271.7%27%20stroke-opacity%3D%270.285%27%20stroke-dasharray%3D%2772.3%202.3%2036.2%201.8%27%2F%3E%3Cpath%20d%3D%27M236%20-8Q164.3%2058.1%20100%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272.3%27%20stroke-opacity%3D%270.6970000000000001%27%20stroke-dasharray%3D%2760.7%201.6%2030.3%201.3%27%2F%3E%3Cpath%20d%3D%27M242%20-8Q177.4%2061.7%20106%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271.8%27%20stroke-opacity%3D%270.5770000000000001%27%20stroke-dasharray%3D%2759.9%201.4%2030%201.1%27%2F%3E%3Cpath%20d%3D%27M248%20-8Q180.5%2060.3%20112%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272.1%27%20stroke-opacity%3D%270.649%27%20stroke-dasharray%3D%2757.6%202.5%2028.8%202%27%2F%3E%3Cpath%20d%3D%27M254%20-8Q188%2061%20118%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272.7%27%20stroke-opacity%3D%270.401%27%20stroke-dasharray%3D%2761.1%201.3%2030.6%201%27%2F%3E%3C%2Fsvg%3E");--grain-deep:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27120%27%20height%3D%27120%27%20viewBox%3D%270%200%20120%20120%27%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M2%20-8Q-66.8%2059.6%20-134%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271%27%20stroke-opacity%3D%270.081%27%20stroke-dasharray%3D%2744.6%201.4%2022.3%201.1%27%2F%3E%3Cpath%20d%3D%27M8%20-8Q-57.7%2061.2%20-128%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272.3%27%20stroke-opacity%3D%270.22%27%20stroke-dasharray%3D%2761.8%203.1%2030.9%202.5%27%2F%3E%3Cpath%20d%3D%27M14%20-8Q-52.6%2060.7%20-122%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272.3%27%20stroke-opacity%3D%270.22399999999999998%27%20stroke-dasharray%3D%2768.6%201.7%2034.3%201.4%27%2F%3E%3Cpath%20d%3D%27M20%20-8Q-48%2060%20-116%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271.6%27%20stroke-opacity%3D%270.16899999999999998%27%20stroke-dasharray%3D%2768.4%202.7%2034.2%202.2%27%2F%3E%3Cpath%20d%3D%27M26%20-8Q-40%2061%20-110%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271.9%27%20stroke-opacity%3D%270.19399999999999998%27%20stroke-dasharray%3D%2784.2%203.1%2042.1%202.5%27%2F%3E%3Cpath%20d%3D%27M32%20-8Q-36.1%2059.9%20-104%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272.4%27%20stroke-opacity%3D%270.159%27%20stroke-dasharray%3D%2787.9%203.4%2043.9%202.7%27%2F%3E%3Cpath%20d%3D%27M38%20-8Q-31.4%2059.3%20-98%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271.5%27%20stroke-opacity%3D%270.094%27%20stroke-dasharray%3D%2784.1%202.7%2042.1%202.2%27%2F%3E%3Cpath%20d%3D%27M44%20-8Q-21.5%2061.3%20-92%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272%27%20stroke-opacity%3D%270.252%27%20stroke-dasharray%3D%2750.4%201.4%2025.2%201.1%27%2F%3E%3Cpath%20d%3D%27M50%20-8Q-14.3%2061.8%20-86%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272.1%27%20stroke-opacity%3D%270.099%27%20stroke-dasharray%3D%2780%202.5%2040%202%27%2F%3E%3Cpath%20d%3D%27M56%20-8Q-12.5%2059.7%20-80%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272%27%20stroke-opacity%3D%270.17600000000000002%27%20stroke-dasharray%3D%2783.6%202.3%2041.8%201.8%27%2F%3E%3Cpath%20d%3D%27M62%20-8Q-4.4%2060.8%20-74%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272.2%27%20stroke-opacity%3D%270.129%27%20stroke-dasharray%3D%2761.7%201.8%2030.9%201.5%27%2F%3E%3Cpath%20d%3D%27M68%20-8Q-2.4%2058.8%20-68%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271.3%27%20stroke-opacity%3D%270.18600000000000003%27%20stroke-dasharray%3D%2784.9%203%2042.5%202.4%27%2F%3E%3Cpath%20d%3D%27M74%20-8Q9.3%2061.7%20-62%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271.5%27%20stroke-opacity%3D%270.203%27%20stroke-dasharray%3D%2745.8%201.6%2022.9%201.3%27%2F%3E%3Cpath%20d%3D%27M80%20-8Q8.8%2058.4%20-56%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272.3%27%20stroke-opacity%3D%270.08%27%20stroke-dasharray%3D%2759.9%200.8%2029.9%200.6%27%2F%3E%3Cpath%20d%3D%27M86%20-8Q15.1%2058.6%20-50%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272%27%20stroke-opacity%3D%270.242%27%20stroke-dasharray%3D%2750.6%203.4%2025.3%202.7%27%2F%3E%3Cpath%20d%3D%27M92%20-8Q20.6%2058.3%20-44%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272%27%20stroke-opacity%3D%270.11199999999999999%27%20stroke-dasharray%3D%2771.3%200.8%2035.7%200.6%27%2F%3E%3Cpath%20d%3D%27M98%20-8Q32.2%2061.1%20-38%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272.1%27%20stroke-opacity%3D%270.18600000000000003%27%20stroke-dasharray%3D%2746.4%201.7%2023.2%201.3%27%2F%3E%3Cpath%20d%3D%27M104%20-8Q36.4%2060.2%20-32%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272%27%20stroke-opacity%3D%270.252%27%20stroke-dasharray%3D%2769.4%202.9%2034.7%202.3%27%2F%3E%3Cpath%20d%3D%27M110%20-8Q42.9%2060.4%20-26%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272%27%20stroke-opacity%3D%270.212%27%20stroke-dasharray%3D%2745%200.9%2022.5%200.7%27%2F%3E%3Cpath%20d%3D%27M116%20-8Q48.7%2060.4%20-20%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271.9%27%20stroke-opacity%3D%270.12%27%20stroke-dasharray%3D%2752.5%201.4%2026.3%201.1%27%2F%3E%3Cpath%20d%3D%27M122%20-8Q53.2%2059.6%20-14%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271%27%20stroke-opacity%3D%270.081%27%20stroke-dasharray%3D%2744.6%201.4%2022.3%201.1%27%2F%3E%3Cpath%20d%3D%27M128%20-8Q62.3%2061.2%20-8%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272.3%27%20stroke-opacity%3D%270.22%27%20stroke-dasharray%3D%2761.8%203.1%2030.9%202.5%27%2F%3E%3Cpath%20d%3D%27M134%20-8Q67.4%2060.7%20-2%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272.3%27%20stroke-opacity%3D%270.22399999999999998%27%20stroke-dasharray%3D%2768.6%201.7%2034.3%201.4%27%2F%3E%3Cpath%20d%3D%27M140%20-8Q72%2060%204%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271.6%27%20stroke-opacity%3D%270.16899999999999998%27%20stroke-dasharray%3D%2768.4%202.7%2034.2%202.2%27%2F%3E%3Cpath%20d%3D%27M146%20-8Q80%2061%2010%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271.9%27%20stroke-opacity%3D%270.19399999999999998%27%20stroke-dasharray%3D%2784.2%203.1%2042.1%202.5%27%2F%3E%3Cpath%20d%3D%27M152%20-8Q83.9%2059.9%2016%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272.4%27%20stroke-opacity%3D%270.159%27%20stroke-dasharray%3D%2787.9%203.4%2043.9%202.7%27%2F%3E%3Cpath%20d%3D%27M158%20-8Q88.6%2059.3%2022%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271.5%27%20stroke-opacity%3D%270.094%27%20stroke-dasharray%3D%2784.1%202.7%2042.1%202.2%27%2F%3E%3Cpath%20d%3D%27M164%20-8Q98.5%2061.3%2028%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272%27%20stroke-opacity%3D%270.252%27%20stroke-dasharray%3D%2750.4%201.4%2025.2%201.1%27%2F%3E%3Cpath%20d%3D%27M170%20-8Q105.7%2061.8%2034%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272.1%27%20stroke-opacity%3D%270.099%27%20stroke-dasharray%3D%2780%202.5%2040%202%27%2F%3E%3Cpath%20d%3D%27M176%20-8Q107.5%2059.7%2040%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272%27%20stroke-opacity%3D%270.17600000000000002%27%20stroke-dasharray%3D%2783.6%202.3%2041.8%201.8%27%2F%3E%3Cpath%20d%3D%27M182%20-8Q115.6%2060.8%2046%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272.2%27%20stroke-opacity%3D%270.129%27%20stroke-dasharray%3D%2761.7%201.8%2030.9%201.5%27%2F%3E%3Cpath%20d%3D%27M188%20-8Q117.6%2058.8%2052%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271.3%27%20stroke-opacity%3D%270.18600000000000003%27%20stroke-dasharray%3D%2784.9%203%2042.5%202.4%27%2F%3E%3Cpath%20d%3D%27M194%20-8Q129.3%2061.7%2058%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271.5%27%20stroke-opacity%3D%270.203%27%20stroke-dasharray%3D%2745.8%201.6%2022.9%201.3%27%2F%3E%3Cpath%20d%3D%27M200%20-8Q128.8%2058.4%2064%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272.3%27%20stroke-opacity%3D%270.08%27%20stroke-dasharray%3D%2759.9%200.8%2029.9%200.6%27%2F%3E%3Cpath%20d%3D%27M206%20-8Q135.1%2058.6%2070%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272%27%20stroke-opacity%3D%270.242%27%20stroke-dasharray%3D%2750.6%203.4%2025.3%202.7%27%2F%3E%3Cpath%20d%3D%27M212%20-8Q140.6%2058.3%2076%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272%27%20stroke-opacity%3D%270.11199999999999999%27%20stroke-dasharray%3D%2771.3%200.8%2035.7%200.6%27%2F%3E%3Cpath%20d%3D%27M218%20-8Q152.2%2061.1%2082%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272.1%27%20stroke-opacity%3D%270.18600000000000003%27%20stroke-dasharray%3D%2746.4%201.7%2023.2%201.3%27%2F%3E%3Cpath%20d%3D%27M224%20-8Q156.4%2060.2%2088%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272%27%20stroke-opacity%3D%270.252%27%20stroke-dasharray%3D%2769.4%202.9%2034.7%202.3%27%2F%3E%3Cpath%20d%3D%27M230%20-8Q162.9%2060.4%2094%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272%27%20stroke-opacity%3D%270.212%27%20stroke-dasharray%3D%2745%200.9%2022.5%200.7%27%2F%3E%3Cpath%20d%3D%27M236%20-8Q168.7%2060.4%20100%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271.9%27%20stroke-opacity%3D%270.12%27%20stroke-dasharray%3D%2752.5%201.4%2026.3%201.1%27%2F%3E%3Cpath%20d%3D%27M242%20-8Q173.2%2059.6%20106%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271%27%20stroke-opacity%3D%270.081%27%20stroke-dasharray%3D%2744.6%201.4%2022.3%201.1%27%2F%3E%3Cpath%20d%3D%27M248%20-8Q182.3%2061.2%20112%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272.3%27%20stroke-opacity%3D%270.22%27%20stroke-dasharray%3D%2761.8%203.1%2030.9%202.5%27%2F%3E%3Cpath%20d%3D%27M254%20-8Q187.4%2060.7%20118%20128%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272.3%27%20stroke-opacity%3D%270.22399999999999998%27%20stroke-dasharray%3D%2768.6%201.7%2034.3%201.4%27%2F%3E%3C%2Fsvg%3E");--sea:#1673ad;--sea-dark:#0f5a8a;--sea-soft:#d5eefa;--sketch:16px 21px 15px 20px/20px 15px 21px 16px;
   --ink:#123a5c;--ink-2:#2c5474;--mute:#54778f;--line:#c3e1f2;--line-2:#9fcde8;--soft:#e2f3fc;--field:#e4f4fd;--bg:#f4fbff;--surface:#fffef9;--r:14px}
 body{background:#cfeafa url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27240%27%20height%3D%27240%27%20viewBox%3D%270%200%20240%20240%27%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M0%20-8Q-129.9%20119.1%20-256%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273%27%20stroke-opacity%3D%270.39899999999999997%27%20stroke-dasharray%3D%2750.5%202.8%2025.3%202.2%27%2F%3E%3Cpath%20d%3D%27M8%20-8Q-117.8%20121.1%20-248%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.6%27%20stroke-opacity%3D%270.24600000000000002%27%20stroke-dasharray%3D%2777.8%202.2%2038.9%201.8%27%2F%3E%3Cpath%20d%3D%27M16%20-8Q-109.2%20121.4%20-240%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.1%27%20stroke-opacity%3D%270.325%27%20stroke-dasharray%3D%2752.1%201.8%2026.1%201.4%27%2F%3E%3Cpath%20d%3D%27M24%20-8Q-107.9%20118%20-232%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.1%27%20stroke-opacity%3D%270.341%27%20stroke-dasharray%3D%2774.2%202%2037.1%201.6%27%2F%3E%3Cpath%20d%3D%27M32%20-8Q-99.3%20118.3%20-224%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.8%27%20stroke-opacity%3D%270.37%27%20stroke-dasharray%3D%2765.7%203.3%2032.8%202.6%27%2F%3E%3Cpath%20d%3D%27M40%20-8Q-87.3%20120.3%20-216%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.1%27%20stroke-opacity%3D%270.327%27%20stroke-dasharray%3D%2785.6%203.2%2042.8%202.6%27%2F%3E%3Cpath%20d%3D%27M48%20-8Q-77%20121.5%20-208%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.1%27%20stroke-opacity%3D%270.247%27%20stroke-dasharray%3D%2756.6%201.2%2028.3%200.9%27%2F%3E%3Cpath%20d%3D%27M56%20-8Q-73.8%20119.1%20-200%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273.9%27%20stroke-opacity%3D%270.271%27%20stroke-dasharray%3D%2786.9%202.3%2043.4%201.8%27%2F%3E%3Cpath%20d%3D%27M64%20-8Q-67.9%20118.1%20-192%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.2%27%20stroke-opacity%3D%270.38799999999999996%27%20stroke-dasharray%3D%2753.7%202.3%2026.8%201.8%27%2F%3E%3Cpath%20d%3D%27M72%20-8Q-58.7%20118.6%20-184%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.5%27%20stroke-opacity%3D%270.27%27%20stroke-dasharray%3D%2785.4%200.9%2042.7%200.7%27%2F%3E%3Cpath%20d%3D%27M80%20-8Q-46.6%20120.7%20-176%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.1%27%20stroke-opacity%3D%270.249%27%20stroke-dasharray%3D%2786.2%202.2%2043.1%201.7%27%2F%3E%3Cpath%20d%3D%27M88%20-8Q-41.9%20119%20-168%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273.5%27%20stroke-opacity%3D%270.265%27%20stroke-dasharray%3D%2758.2%201.9%2029.1%201.5%27%2F%3E%3Cpath%20d%3D%27M96%20-8Q-31%20120.5%20-160%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274%27%20stroke-opacity%3D%270.298%27%20stroke-dasharray%3D%2751.7%203.2%2025.8%202.6%27%2F%3E%3Cpath%20d%3D%27M104%20-8Q-22.8%20120.6%20-152%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.4%27%20stroke-opacity%3D%270.384%27%20stroke-dasharray%3D%2771.7%202.2%2035.9%201.7%27%2F%3E%3Cpath%20d%3D%27M112%20-8Q-12.1%20121.9%20-144%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.5%27%20stroke-opacity%3D%270.33899999999999997%27%20stroke-dasharray%3D%2759.8%202.7%2029.9%202.2%27%2F%3E%3Cpath%20d%3D%27M120%20-8Q-9.3%20119.3%20-136%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273.8%27%20stroke-opacity%3D%270.313%27%20stroke-dasharray%3D%2756.5%201.8%2028.3%201.5%27%2F%3E%3Cpath%20d%3D%27M128%20-8Q-3.4%20118.3%20-128%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.4%27%20stroke-opacity%3D%270.38799999999999996%27%20stroke-dasharray%3D%2781%201%2040.5%200.8%27%2F%3E%3Cpath%20d%3D%27M136%20-8Q4.3%20118.1%20-120%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.2%27%20stroke-opacity%3D%270.2%27%20stroke-dasharray%3D%2789.8%201.4%2044.9%201.1%27%2F%3E%3Cpath%20d%3D%27M144%20-8Q15.6%20119.8%20-112%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.9%27%20stroke-opacity%3D%270.198%27%20stroke-dasharray%3D%2769.6%201.1%2034.8%200.9%27%2F%3E%3Cpath%20d%3D%27M152%20-8Q27.4%20121.7%20-104%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.8%27%20stroke-opacity%3D%270.39%27%20stroke-dasharray%3D%2784.3%203.2%2042.1%202.6%27%2F%3E%3Cpath%20d%3D%27M160%20-8Q27.7%20117.8%20-96%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.3%27%20stroke-opacity%3D%270.23199999999999998%27%20stroke-dasharray%3D%2752.4%201%2026.2%200.8%27%2F%3E%3Cpath%20d%3D%27M168%20-8Q37.6%20118.8%20-88%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273%27%20stroke-opacity%3D%270.32%27%20stroke-dasharray%3D%2777.1%202.1%2038.5%201.7%27%2F%3E%3Cpath%20d%3D%27M176%20-8Q51.4%20121.7%20-80%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.1%27%20stroke-opacity%3D%270.222%27%20stroke-dasharray%3D%2751.8%201.8%2025.9%201.4%27%2F%3E%3Cpath%20d%3D%27M184%20-8Q55.9%20120%20-72%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.7%27%20stroke-opacity%3D%270.191%27%20stroke-dasharray%3D%2740.1%203.3%2020.1%202.6%27%2F%3E%3Cpath%20d%3D%27M192%20-8Q59.8%20117.9%20-64%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.9%27%20stroke-opacity%3D%270.4%27%20stroke-dasharray%3D%2785%201.3%2042.5%201%27%2F%3E%3Cpath%20d%3D%27M200%20-8Q73.6%20120.8%20-56%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.9%27%20stroke-opacity%3D%270.307%27%20stroke-dasharray%3D%2753.3%201.4%2026.7%201.1%27%2F%3E%3Cpath%20d%3D%27M208%20-8Q76.1%20118%20-48%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273.6%27%20stroke-opacity%3D%270.307%27%20stroke-dasharray%3D%2778.5%202.7%2039.2%202.1%27%2F%3E%3Cpath%20d%3D%27M216%20-8Q83.9%20117.9%20-40%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.1%27%20stroke-opacity%3D%270.29%27%20stroke-dasharray%3D%2745.5%203.3%2022.8%202.6%27%2F%3E%3Cpath%20d%3D%27M224%20-8Q99.5%20121.7%20-32%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273.4%27%20stroke-opacity%3D%270.33899999999999997%27%20stroke-dasharray%3D%2741.9%203.2%2020.9%202.5%27%2F%3E%3Cpath%20d%3D%27M232%20-8Q108%20122%20-24%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.6%27%20stroke-opacity%3D%270.418%27%20stroke-dasharray%3D%2778.2%201.9%2039.1%201.5%27%2F%3E%3Cpath%20d%3D%27M240%20-8Q110.1%20119.1%20-16%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273%27%20stroke-opacity%3D%270.39899999999999997%27%20stroke-dasharray%3D%2750.5%202.8%2025.3%202.2%27%2F%3E%3Cpath%20d%3D%27M248%20-8Q122.2%20121.1%20-8%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.6%27%20stroke-opacity%3D%270.24600000000000002%27%20stroke-dasharray%3D%2777.8%202.2%2038.9%201.8%27%2F%3E%3Cpath%20d%3D%27M256%20-8Q130.8%20121.4%200%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.1%27%20stroke-opacity%3D%270.325%27%20stroke-dasharray%3D%2752.1%201.8%2026.1%201.4%27%2F%3E%3Cpath%20d%3D%27M264%20-8Q132.1%20118%208%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.1%27%20stroke-opacity%3D%270.341%27%20stroke-dasharray%3D%2774.2%202%2037.1%201.6%27%2F%3E%3Cpath%20d%3D%27M272%20-8Q140.7%20118.3%2016%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.8%27%20stroke-opacity%3D%270.37%27%20stroke-dasharray%3D%2765.7%203.3%2032.8%202.6%27%2F%3E%3Cpath%20d%3D%27M280%20-8Q152.7%20120.3%2024%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.1%27%20stroke-opacity%3D%270.327%27%20stroke-dasharray%3D%2785.6%203.2%2042.8%202.6%27%2F%3E%3Cpath%20d%3D%27M288%20-8Q163%20121.5%2032%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.1%27%20stroke-opacity%3D%270.247%27%20stroke-dasharray%3D%2756.6%201.2%2028.3%200.9%27%2F%3E%3Cpath%20d%3D%27M296%20-8Q166.2%20119.1%2040%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273.9%27%20stroke-opacity%3D%270.271%27%20stroke-dasharray%3D%2786.9%202.3%2043.4%201.8%27%2F%3E%3Cpath%20d%3D%27M304%20-8Q172.1%20118.1%2048%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.2%27%20stroke-opacity%3D%270.38799999999999996%27%20stroke-dasharray%3D%2753.7%202.3%2026.8%201.8%27%2F%3E%3Cpath%20d%3D%27M312%20-8Q181.3%20118.6%2056%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.5%27%20stroke-opacity%3D%270.27%27%20stroke-dasharray%3D%2785.4%200.9%2042.7%200.7%27%2F%3E%3Cpath%20d%3D%27M320%20-8Q193.4%20120.7%2064%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.1%27%20stroke-opacity%3D%270.249%27%20stroke-dasharray%3D%2786.2%202.2%2043.1%201.7%27%2F%3E%3Cpath%20d%3D%27M328%20-8Q198.1%20119%2072%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273.5%27%20stroke-opacity%3D%270.265%27%20stroke-dasharray%3D%2758.2%201.9%2029.1%201.5%27%2F%3E%3Cpath%20d%3D%27M336%20-8Q209%20120.5%2080%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274%27%20stroke-opacity%3D%270.298%27%20stroke-dasharray%3D%2751.7%203.2%2025.8%202.6%27%2F%3E%3Cpath%20d%3D%27M344%20-8Q217.2%20120.6%2088%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.4%27%20stroke-opacity%3D%270.384%27%20stroke-dasharray%3D%2771.7%202.2%2035.9%201.7%27%2F%3E%3Cpath%20d%3D%27M352%20-8Q227.9%20121.9%2096%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.5%27%20stroke-opacity%3D%270.33899999999999997%27%20stroke-dasharray%3D%2759.8%202.7%2029.9%202.2%27%2F%3E%3Cpath%20d%3D%27M360%20-8Q230.7%20119.3%20104%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273.8%27%20stroke-opacity%3D%270.313%27%20stroke-dasharray%3D%2756.5%201.8%2028.3%201.5%27%2F%3E%3Cpath%20d%3D%27M368%20-8Q236.6%20118.3%20112%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.4%27%20stroke-opacity%3D%270.38799999999999996%27%20stroke-dasharray%3D%2781%201%2040.5%200.8%27%2F%3E%3Cpath%20d%3D%27M376%20-8Q244.3%20118.1%20120%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.2%27%20stroke-opacity%3D%270.2%27%20stroke-dasharray%3D%2789.8%201.4%2044.9%201.1%27%2F%3E%3Cpath%20d%3D%27M384%20-8Q255.6%20119.8%20128%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.9%27%20stroke-opacity%3D%270.198%27%20stroke-dasharray%3D%2769.6%201.1%2034.8%200.9%27%2F%3E%3Cpath%20d%3D%27M392%20-8Q267.4%20121.7%20136%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.8%27%20stroke-opacity%3D%270.39%27%20stroke-dasharray%3D%2784.3%203.2%2042.1%202.6%27%2F%3E%3Cpath%20d%3D%27M400%20-8Q267.7%20117.8%20144%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.3%27%20stroke-opacity%3D%270.23199999999999998%27%20stroke-dasharray%3D%2752.4%201%2026.2%200.8%27%2F%3E%3Cpath%20d%3D%27M408%20-8Q277.6%20118.8%20152%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273%27%20stroke-opacity%3D%270.32%27%20stroke-dasharray%3D%2777.1%202.1%2038.5%201.7%27%2F%3E%3Cpath%20d%3D%27M416%20-8Q291.4%20121.7%20160%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.1%27%20stroke-opacity%3D%270.222%27%20stroke-dasharray%3D%2751.8%201.8%2025.9%201.4%27%2F%3E%3Cpath%20d%3D%27M424%20-8Q295.9%20120%20168%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.7%27%20stroke-opacity%3D%270.191%27%20stroke-dasharray%3D%2740.1%203.3%2020.1%202.6%27%2F%3E%3Cpath%20d%3D%27M432%20-8Q299.8%20117.9%20176%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.9%27%20stroke-opacity%3D%270.4%27%20stroke-dasharray%3D%2785%201.3%2042.5%201%27%2F%3E%3Cpath%20d%3D%27M440%20-8Q313.6%20120.8%20184%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.9%27%20stroke-opacity%3D%270.307%27%20stroke-dasharray%3D%2753.3%201.4%2026.7%201.1%27%2F%3E%3Cpath%20d%3D%27M448%20-8Q316.1%20118%20192%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273.6%27%20stroke-opacity%3D%270.307%27%20stroke-dasharray%3D%2778.5%202.7%2039.2%202.1%27%2F%3E%3Cpath%20d%3D%27M456%20-8Q323.9%20117.9%20200%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.1%27%20stroke-opacity%3D%270.29%27%20stroke-dasharray%3D%2745.5%203.3%2022.8%202.6%27%2F%3E%3Cpath%20d%3D%27M464%20-8Q339.5%20121.7%20208%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273.4%27%20stroke-opacity%3D%270.33899999999999997%27%20stroke-dasharray%3D%2741.9%203.2%2020.9%202.5%27%2F%3E%3Cpath%20d%3D%27M472%20-8Q348%20122%20216%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.6%27%20stroke-opacity%3D%270.418%27%20stroke-dasharray%3D%2778.2%201.9%2039.1%201.5%27%2F%3E%3Cpath%20d%3D%27M480%20-8Q350.1%20119.1%20224%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273%27%20stroke-opacity%3D%270.39899999999999997%27%20stroke-dasharray%3D%2750.5%202.8%2025.3%202.2%27%2F%3E%3Cpath%20d%3D%27M488%20-8Q362.2%20121.1%20232%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.6%27%20stroke-opacity%3D%270.24600000000000002%27%20stroke-dasharray%3D%2777.8%202.2%2038.9%201.8%27%2F%3E%3Cpath%20d%3D%27M496%20-8Q370.8%20121.4%20240%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.1%27%20stroke-opacity%3D%270.325%27%20stroke-dasharray%3D%2752.1%201.8%2026.1%201.4%27%2F%3E%3Cg%20stroke-opacity%3D%27.55%27%3E%3Cg%20transform%3D%27translate(34%2056)%20scale(1%201)%27%20stroke%3D%27%231f7fbd%27%20stroke-width%3D%272.4%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M0%200c8-11%2024-11%2032%200c-8%2011-24%2011-32%200z%27%2F%3E%3Cpath%20d%3D%27M31%200l11-9v18z%27%2F%3E%3Ccircle%20cx%3D%279%27%20cy%3D%27-2%27%20r%3D%271.6%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate(204%20170)%20scale(-0.75%200.75)%27%20stroke%3D%27%231f8f93%27%20stroke-width%3D%272.4%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M0%200c8-11%2024-11%2032%200c-8%2011-24%2011-32%200z%27%2F%3E%3Cpath%20d%3D%27M31%200l11-9v18z%27%2F%3E%3Ccircle%20cx%3D%279%27%20cy%3D%27-2%27%20r%3D%271.6%27%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2792%27%20cy%3D%2740%27%20r%3D%275%27%20stroke%3D%27%233d9fd6%27%20stroke-width%3D%271.8%27%20stroke-opacity%3D%27.6%27%2F%3E%3Ccircle%20cx%3D%27104%27%20cy%3D%2726%27%20r%3D%273%27%20stroke%3D%27%233d9fd6%27%20stroke-width%3D%271.8%27%20stroke-opacity%3D%27.6%27%2F%3E%3Ccircle%20cx%3D%27150%27%20cy%3D%27196%27%20r%3D%276%27%20stroke%3D%27%233d9fd6%27%20stroke-width%3D%271.8%27%20stroke-opacity%3D%27.6%27%2F%3E%3Ccircle%20cx%3D%27138%27%20cy%3D%27212%27%20r%3D%273%27%20stroke%3D%27%233d9fd6%27%20stroke-width%3D%271.8%27%20stroke-opacity%3D%27.6%27%2F%3E%3Cpath%20d%3D%27M14%20150q10-9%2020%200t20%200t20%200%27%20stroke%3D%27%232a8cc8%27%20stroke-width%3D%272.4%27%20stroke-opacity%3D%27.45%27%2F%3E%3Cg%20transform%3D%27translate(130%20-52)%27%3E%3Cpath%20d%3D%27M14%20150q10-9%2020%200t20%200t20%200%27%20stroke%3D%27%232a8cc8%27%20stroke-width%3D%272.4%27%20stroke-opacity%3D%27.45%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");font-family:Nunito,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 .ux{--ux-surface:#fffef9;--ux-surface-2:#e4f4fd;--ux-surface-3:#c3e1f2;--ux-ink:#123a5c;--ux-ink-2:#2c5474;--ux-ink-3:#54778f;--ux-line:rgba(22,115,173,.2);--ux-line-2:rgba(22,115,173,.4);--ux-accent:#1673ad;--ux-grad:#1673ad;--ux-shadow-strong:rgba(15,90,138,.25)}
-.head,.sec h2,.cap,.lock h2,#pinChange .cap{font-family:"Patrick Hand",Nunito,sans-serif;font-size:21px;font-weight:400;letter-spacing:.01em}
+.head,.sec h2,.cap{font-family:"Patrick Hand",Nunito,sans-serif;font-size:21px;font-weight:400;letter-spacing:.01em}
 main{padding-top:4px}
 .panel{background:var(--surface);border:2.5px solid #5aaede;border-radius:30px 36px 28px 34px/34px 28px 36px 30px;box-shadow:5px 6px 0 rgba(90,174,222,.35)}
-.side .mark,.lock .logo{background:var(--sea) var(--grain-deep);border:2px solid var(--sea-dark);border-radius:var(--sketch)}
+.side .mark{background:var(--sea) var(--grain-deep);border:2px solid var(--sea-dark);border-radius:var(--sketch)}
 .nav{color:#7fb2d0}
 .nav:hover,.nav.add{background:var(--sea-soft)}
 .nav[aria-current="page"],.nav.add:hover{color:var(--sea-dark)}
@@ -452,28 +380,14 @@ dialog{background:var(--surface);border:2.5px solid #5aaede}
 .dh{background:var(--surface)}
 dialog::backdrop{background:rgba(12,58,90,.6)}
 .toast{background:var(--surface)}
-#pin{background:#cfeafa url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27240%27%20height%3D%27240%27%20viewBox%3D%270%200%20240%20240%27%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M0%20-8Q-129.9%20119.1%20-256%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273%27%20stroke-opacity%3D%270.39899999999999997%27%20stroke-dasharray%3D%2750.5%202.8%2025.3%202.2%27%2F%3E%3Cpath%20d%3D%27M8%20-8Q-117.8%20121.1%20-248%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.6%27%20stroke-opacity%3D%270.24600000000000002%27%20stroke-dasharray%3D%2777.8%202.2%2038.9%201.8%27%2F%3E%3Cpath%20d%3D%27M16%20-8Q-109.2%20121.4%20-240%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.1%27%20stroke-opacity%3D%270.325%27%20stroke-dasharray%3D%2752.1%201.8%2026.1%201.4%27%2F%3E%3Cpath%20d%3D%27M24%20-8Q-107.9%20118%20-232%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.1%27%20stroke-opacity%3D%270.341%27%20stroke-dasharray%3D%2774.2%202%2037.1%201.6%27%2F%3E%3Cpath%20d%3D%27M32%20-8Q-99.3%20118.3%20-224%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.8%27%20stroke-opacity%3D%270.37%27%20stroke-dasharray%3D%2765.7%203.3%2032.8%202.6%27%2F%3E%3Cpath%20d%3D%27M40%20-8Q-87.3%20120.3%20-216%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.1%27%20stroke-opacity%3D%270.327%27%20stroke-dasharray%3D%2785.6%203.2%2042.8%202.6%27%2F%3E%3Cpath%20d%3D%27M48%20-8Q-77%20121.5%20-208%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.1%27%20stroke-opacity%3D%270.247%27%20stroke-dasharray%3D%2756.6%201.2%2028.3%200.9%27%2F%3E%3Cpath%20d%3D%27M56%20-8Q-73.8%20119.1%20-200%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273.9%27%20stroke-opacity%3D%270.271%27%20stroke-dasharray%3D%2786.9%202.3%2043.4%201.8%27%2F%3E%3Cpath%20d%3D%27M64%20-8Q-67.9%20118.1%20-192%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.2%27%20stroke-opacity%3D%270.38799999999999996%27%20stroke-dasharray%3D%2753.7%202.3%2026.8%201.8%27%2F%3E%3Cpath%20d%3D%27M72%20-8Q-58.7%20118.6%20-184%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.5%27%20stroke-opacity%3D%270.27%27%20stroke-dasharray%3D%2785.4%200.9%2042.7%200.7%27%2F%3E%3Cpath%20d%3D%27M80%20-8Q-46.6%20120.7%20-176%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.1%27%20stroke-opacity%3D%270.249%27%20stroke-dasharray%3D%2786.2%202.2%2043.1%201.7%27%2F%3E%3Cpath%20d%3D%27M88%20-8Q-41.9%20119%20-168%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273.5%27%20stroke-opacity%3D%270.265%27%20stroke-dasharray%3D%2758.2%201.9%2029.1%201.5%27%2F%3E%3Cpath%20d%3D%27M96%20-8Q-31%20120.5%20-160%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274%27%20stroke-opacity%3D%270.298%27%20stroke-dasharray%3D%2751.7%203.2%2025.8%202.6%27%2F%3E%3Cpath%20d%3D%27M104%20-8Q-22.8%20120.6%20-152%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.4%27%20stroke-opacity%3D%270.384%27%20stroke-dasharray%3D%2771.7%202.2%2035.9%201.7%27%2F%3E%3Cpath%20d%3D%27M112%20-8Q-12.1%20121.9%20-144%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.5%27%20stroke-opacity%3D%270.33899999999999997%27%20stroke-dasharray%3D%2759.8%202.7%2029.9%202.2%27%2F%3E%3Cpath%20d%3D%27M120%20-8Q-9.3%20119.3%20-136%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273.8%27%20stroke-opacity%3D%270.313%27%20stroke-dasharray%3D%2756.5%201.8%2028.3%201.5%27%2F%3E%3Cpath%20d%3D%27M128%20-8Q-3.4%20118.3%20-128%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.4%27%20stroke-opacity%3D%270.38799999999999996%27%20stroke-dasharray%3D%2781%201%2040.5%200.8%27%2F%3E%3Cpath%20d%3D%27M136%20-8Q4.3%20118.1%20-120%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.2%27%20stroke-opacity%3D%270.2%27%20stroke-dasharray%3D%2789.8%201.4%2044.9%201.1%27%2F%3E%3Cpath%20d%3D%27M144%20-8Q15.6%20119.8%20-112%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.9%27%20stroke-opacity%3D%270.198%27%20stroke-dasharray%3D%2769.6%201.1%2034.8%200.9%27%2F%3E%3Cpath%20d%3D%27M152%20-8Q27.4%20121.7%20-104%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.8%27%20stroke-opacity%3D%270.39%27%20stroke-dasharray%3D%2784.3%203.2%2042.1%202.6%27%2F%3E%3Cpath%20d%3D%27M160%20-8Q27.7%20117.8%20-96%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.3%27%20stroke-opacity%3D%270.23199999999999998%27%20stroke-dasharray%3D%2752.4%201%2026.2%200.8%27%2F%3E%3Cpath%20d%3D%27M168%20-8Q37.6%20118.8%20-88%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273%27%20stroke-opacity%3D%270.32%27%20stroke-dasharray%3D%2777.1%202.1%2038.5%201.7%27%2F%3E%3Cpath%20d%3D%27M176%20-8Q51.4%20121.7%20-80%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.1%27%20stroke-opacity%3D%270.222%27%20stroke-dasharray%3D%2751.8%201.8%2025.9%201.4%27%2F%3E%3Cpath%20d%3D%27M184%20-8Q55.9%20120%20-72%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.7%27%20stroke-opacity%3D%270.191%27%20stroke-dasharray%3D%2740.1%203.3%2020.1%202.6%27%2F%3E%3Cpath%20d%3D%27M192%20-8Q59.8%20117.9%20-64%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.9%27%20stroke-opacity%3D%270.4%27%20stroke-dasharray%3D%2785%201.3%2042.5%201%27%2F%3E%3Cpath%20d%3D%27M200%20-8Q73.6%20120.8%20-56%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.9%27%20stroke-opacity%3D%270.307%27%20stroke-dasharray%3D%2753.3%201.4%2026.7%201.1%27%2F%3E%3Cpath%20d%3D%27M208%20-8Q76.1%20118%20-48%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273.6%27%20stroke-opacity%3D%270.307%27%20stroke-dasharray%3D%2778.5%202.7%2039.2%202.1%27%2F%3E%3Cpath%20d%3D%27M216%20-8Q83.9%20117.9%20-40%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.1%27%20stroke-opacity%3D%270.29%27%20stroke-dasharray%3D%2745.5%203.3%2022.8%202.6%27%2F%3E%3Cpath%20d%3D%27M224%20-8Q99.5%20121.7%20-32%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273.4%27%20stroke-opacity%3D%270.33899999999999997%27%20stroke-dasharray%3D%2741.9%203.2%2020.9%202.5%27%2F%3E%3Cpath%20d%3D%27M232%20-8Q108%20122%20-24%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.6%27%20stroke-opacity%3D%270.418%27%20stroke-dasharray%3D%2778.2%201.9%2039.1%201.5%27%2F%3E%3Cpath%20d%3D%27M240%20-8Q110.1%20119.1%20-16%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273%27%20stroke-opacity%3D%270.39899999999999997%27%20stroke-dasharray%3D%2750.5%202.8%2025.3%202.2%27%2F%3E%3Cpath%20d%3D%27M248%20-8Q122.2%20121.1%20-8%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.6%27%20stroke-opacity%3D%270.24600000000000002%27%20stroke-dasharray%3D%2777.8%202.2%2038.9%201.8%27%2F%3E%3Cpath%20d%3D%27M256%20-8Q130.8%20121.4%200%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.1%27%20stroke-opacity%3D%270.325%27%20stroke-dasharray%3D%2752.1%201.8%2026.1%201.4%27%2F%3E%3Cpath%20d%3D%27M264%20-8Q132.1%20118%208%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.1%27%20stroke-opacity%3D%270.341%27%20stroke-dasharray%3D%2774.2%202%2037.1%201.6%27%2F%3E%3Cpath%20d%3D%27M272%20-8Q140.7%20118.3%2016%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.8%27%20stroke-opacity%3D%270.37%27%20stroke-dasharray%3D%2765.7%203.3%2032.8%202.6%27%2F%3E%3Cpath%20d%3D%27M280%20-8Q152.7%20120.3%2024%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.1%27%20stroke-opacity%3D%270.327%27%20stroke-dasharray%3D%2785.6%203.2%2042.8%202.6%27%2F%3E%3Cpath%20d%3D%27M288%20-8Q163%20121.5%2032%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.1%27%20stroke-opacity%3D%270.247%27%20stroke-dasharray%3D%2756.6%201.2%2028.3%200.9%27%2F%3E%3Cpath%20d%3D%27M296%20-8Q166.2%20119.1%2040%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273.9%27%20stroke-opacity%3D%270.271%27%20stroke-dasharray%3D%2786.9%202.3%2043.4%201.8%27%2F%3E%3Cpath%20d%3D%27M304%20-8Q172.1%20118.1%2048%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.2%27%20stroke-opacity%3D%270.38799999999999996%27%20stroke-dasharray%3D%2753.7%202.3%2026.8%201.8%27%2F%3E%3Cpath%20d%3D%27M312%20-8Q181.3%20118.6%2056%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.5%27%20stroke-opacity%3D%270.27%27%20stroke-dasharray%3D%2785.4%200.9%2042.7%200.7%27%2F%3E%3Cpath%20d%3D%27M320%20-8Q193.4%20120.7%2064%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.1%27%20stroke-opacity%3D%270.249%27%20stroke-dasharray%3D%2786.2%202.2%2043.1%201.7%27%2F%3E%3Cpath%20d%3D%27M328%20-8Q198.1%20119%2072%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273.5%27%20stroke-opacity%3D%270.265%27%20stroke-dasharray%3D%2758.2%201.9%2029.1%201.5%27%2F%3E%3Cpath%20d%3D%27M336%20-8Q209%20120.5%2080%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274%27%20stroke-opacity%3D%270.298%27%20stroke-dasharray%3D%2751.7%203.2%2025.8%202.6%27%2F%3E%3Cpath%20d%3D%27M344%20-8Q217.2%20120.6%2088%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.4%27%20stroke-opacity%3D%270.384%27%20stroke-dasharray%3D%2771.7%202.2%2035.9%201.7%27%2F%3E%3Cpath%20d%3D%27M352%20-8Q227.9%20121.9%2096%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.5%27%20stroke-opacity%3D%270.33899999999999997%27%20stroke-dasharray%3D%2759.8%202.7%2029.9%202.2%27%2F%3E%3Cpath%20d%3D%27M360%20-8Q230.7%20119.3%20104%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273.8%27%20stroke-opacity%3D%270.313%27%20stroke-dasharray%3D%2756.5%201.8%2028.3%201.5%27%2F%3E%3Cpath%20d%3D%27M368%20-8Q236.6%20118.3%20112%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.4%27%20stroke-opacity%3D%270.38799999999999996%27%20stroke-dasharray%3D%2781%201%2040.5%200.8%27%2F%3E%3Cpath%20d%3D%27M376%20-8Q244.3%20118.1%20120%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.2%27%20stroke-opacity%3D%270.2%27%20stroke-dasharray%3D%2789.8%201.4%2044.9%201.1%27%2F%3E%3Cpath%20d%3D%27M384%20-8Q255.6%20119.8%20128%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.9%27%20stroke-opacity%3D%270.198%27%20stroke-dasharray%3D%2769.6%201.1%2034.8%200.9%27%2F%3E%3Cpath%20d%3D%27M392%20-8Q267.4%20121.7%20136%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.8%27%20stroke-opacity%3D%270.39%27%20stroke-dasharray%3D%2784.3%203.2%2042.1%202.6%27%2F%3E%3Cpath%20d%3D%27M400%20-8Q267.7%20117.8%20144%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.3%27%20stroke-opacity%3D%270.23199999999999998%27%20stroke-dasharray%3D%2752.4%201%2026.2%200.8%27%2F%3E%3Cpath%20d%3D%27M408%20-8Q277.6%20118.8%20152%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273%27%20stroke-opacity%3D%270.32%27%20stroke-dasharray%3D%2777.1%202.1%2038.5%201.7%27%2F%3E%3Cpath%20d%3D%27M416%20-8Q291.4%20121.7%20160%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.1%27%20stroke-opacity%3D%270.222%27%20stroke-dasharray%3D%2751.8%201.8%2025.9%201.4%27%2F%3E%3Cpath%20d%3D%27M424%20-8Q295.9%20120%20168%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.7%27%20stroke-opacity%3D%270.191%27%20stroke-dasharray%3D%2740.1%203.3%2020.1%202.6%27%2F%3E%3Cpath%20d%3D%27M432%20-8Q299.8%20117.9%20176%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.9%27%20stroke-opacity%3D%270.4%27%20stroke-dasharray%3D%2785%201.3%2042.5%201%27%2F%3E%3Cpath%20d%3D%27M440%20-8Q313.6%20120.8%20184%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.9%27%20stroke-opacity%3D%270.307%27%20stroke-dasharray%3D%2753.3%201.4%2026.7%201.1%27%2F%3E%3Cpath%20d%3D%27M448%20-8Q316.1%20118%20192%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273.6%27%20stroke-opacity%3D%270.307%27%20stroke-dasharray%3D%2778.5%202.7%2039.2%202.1%27%2F%3E%3Cpath%20d%3D%27M456%20-8Q323.9%20117.9%20200%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.1%27%20stroke-opacity%3D%270.29%27%20stroke-dasharray%3D%2745.5%203.3%2022.8%202.6%27%2F%3E%3Cpath%20d%3D%27M464%20-8Q339.5%20121.7%20208%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273.4%27%20stroke-opacity%3D%270.33899999999999997%27%20stroke-dasharray%3D%2741.9%203.2%2020.9%202.5%27%2F%3E%3Cpath%20d%3D%27M472%20-8Q348%20122%20216%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.6%27%20stroke-opacity%3D%270.418%27%20stroke-dasharray%3D%2778.2%201.9%2039.1%201.5%27%2F%3E%3Cpath%20d%3D%27M480%20-8Q350.1%20119.1%20224%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273%27%20stroke-opacity%3D%270.39899999999999997%27%20stroke-dasharray%3D%2750.5%202.8%2025.3%202.2%27%2F%3E%3Cpath%20d%3D%27M488%20-8Q362.2%20121.1%20232%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.6%27%20stroke-opacity%3D%270.24600000000000002%27%20stroke-dasharray%3D%2777.8%202.2%2038.9%201.8%27%2F%3E%3Cpath%20d%3D%27M496%20-8Q370.8%20121.4%20240%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.1%27%20stroke-opacity%3D%270.325%27%20stroke-dasharray%3D%2752.1%201.8%2026.1%201.4%27%2F%3E%3Cg%20stroke-opacity%3D%27.55%27%3E%3Cg%20transform%3D%27translate(34%2056)%20scale(1%201)%27%20stroke%3D%27%231f7fbd%27%20stroke-width%3D%272.4%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M0%200c8-11%2024-11%2032%200c-8%2011-24%2011-32%200z%27%2F%3E%3Cpath%20d%3D%27M31%200l11-9v18z%27%2F%3E%3Ccircle%20cx%3D%279%27%20cy%3D%27-2%27%20r%3D%271.6%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate(204%20170)%20scale(-0.75%200.75)%27%20stroke%3D%27%231f8f93%27%20stroke-width%3D%272.4%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M0%200c8-11%2024-11%2032%200c-8%2011-24%2011-32%200z%27%2F%3E%3Cpath%20d%3D%27M31%200l11-9v18z%27%2F%3E%3Ccircle%20cx%3D%279%27%20cy%3D%27-2%27%20r%3D%271.6%27%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2792%27%20cy%3D%2740%27%20r%3D%275%27%20stroke%3D%27%233d9fd6%27%20stroke-width%3D%271.8%27%20stroke-opacity%3D%27.6%27%2F%3E%3Ccircle%20cx%3D%27104%27%20cy%3D%2726%27%20r%3D%273%27%20stroke%3D%27%233d9fd6%27%20stroke-width%3D%271.8%27%20stroke-opacity%3D%27.6%27%2F%3E%3Ccircle%20cx%3D%27150%27%20cy%3D%27196%27%20r%3D%276%27%20stroke%3D%27%233d9fd6%27%20stroke-width%3D%271.8%27%20stroke-opacity%3D%27.6%27%2F%3E%3Ccircle%20cx%3D%27138%27%20cy%3D%27212%27%20r%3D%273%27%20stroke%3D%27%233d9fd6%27%20stroke-width%3D%271.8%27%20stroke-opacity%3D%27.6%27%2F%3E%3Cpath%20d%3D%27M14%20150q10-9%2020%200t20%200t20%200%27%20stroke%3D%27%232a8cc8%27%20stroke-width%3D%272.4%27%20stroke-opacity%3D%27.45%27%2F%3E%3Cg%20transform%3D%27translate(130%20-52)%27%3E%3Cpath%20d%3D%27M14%20150q10-9%2020%200t20%200t20%200%27%20stroke%3D%27%232a8cc8%27%20stroke-width%3D%272.4%27%20stroke-opacity%3D%27.45%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");color:var(--ink);border:0}
-#pin::backdrop{background:#cfeafa}
-.lock{width:min(320px,calc(100% - 20px));padding:22px 10px;background:var(--surface);border:2.5px solid #5aaede;border-radius:30px 36px 28px 34px/34px 28px 36px 30px;box-shadow:5px 6px 0 rgba(90,174,222,.35)}
-.lock .hint{color:var(--mute)}
-.lock .logo svg{stroke:#fff}
 .head{text-shadow:0 0 6px #fff,0 0 3px #fff}
 @media (min-width:761px){.side{background:var(--surface);border-right:2.5px solid #5aaede}}
-.dots i{background:var(--field);box-shadow:inset 0 0 0 2px var(--line-2)}
-.dots i.on{background:var(--sea);box-shadow:0 0 0 2px var(--sea-dark)}
-.pad{grid-template-columns:repeat(3,72px);grid-auto-rows:72px;gap:12px 20px}
-.pad button{color:var(--ink);background:#a9dcf5 var(--grain);border:2px solid #4ea3d3;border-radius:50% 46% 52% 48%/48% 52% 46% 50%}
-.pad button:hover{background-color:#93d1f1}
-.pad button:active{background:var(--sea) var(--grain-deep);color:#fff}
-.pad button:focus-visible{outline-color:var(--sea)}
-.pad .del,.pad .del:hover{background:none;border-color:transparent}
 @media (max-width:760px){
   body{background:#cfeafa url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27240%27%20height%3D%27240%27%20viewBox%3D%270%200%20240%20240%27%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M0%20-8Q-129.9%20119.1%20-256%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273%27%20stroke-opacity%3D%270.39899999999999997%27%20stroke-dasharray%3D%2750.5%202.8%2025.3%202.2%27%2F%3E%3Cpath%20d%3D%27M8%20-8Q-117.8%20121.1%20-248%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.6%27%20stroke-opacity%3D%270.24600000000000002%27%20stroke-dasharray%3D%2777.8%202.2%2038.9%201.8%27%2F%3E%3Cpath%20d%3D%27M16%20-8Q-109.2%20121.4%20-240%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.1%27%20stroke-opacity%3D%270.325%27%20stroke-dasharray%3D%2752.1%201.8%2026.1%201.4%27%2F%3E%3Cpath%20d%3D%27M24%20-8Q-107.9%20118%20-232%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.1%27%20stroke-opacity%3D%270.341%27%20stroke-dasharray%3D%2774.2%202%2037.1%201.6%27%2F%3E%3Cpath%20d%3D%27M32%20-8Q-99.3%20118.3%20-224%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.8%27%20stroke-opacity%3D%270.37%27%20stroke-dasharray%3D%2765.7%203.3%2032.8%202.6%27%2F%3E%3Cpath%20d%3D%27M40%20-8Q-87.3%20120.3%20-216%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.1%27%20stroke-opacity%3D%270.327%27%20stroke-dasharray%3D%2785.6%203.2%2042.8%202.6%27%2F%3E%3Cpath%20d%3D%27M48%20-8Q-77%20121.5%20-208%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.1%27%20stroke-opacity%3D%270.247%27%20stroke-dasharray%3D%2756.6%201.2%2028.3%200.9%27%2F%3E%3Cpath%20d%3D%27M56%20-8Q-73.8%20119.1%20-200%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273.9%27%20stroke-opacity%3D%270.271%27%20stroke-dasharray%3D%2786.9%202.3%2043.4%201.8%27%2F%3E%3Cpath%20d%3D%27M64%20-8Q-67.9%20118.1%20-192%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.2%27%20stroke-opacity%3D%270.38799999999999996%27%20stroke-dasharray%3D%2753.7%202.3%2026.8%201.8%27%2F%3E%3Cpath%20d%3D%27M72%20-8Q-58.7%20118.6%20-184%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.5%27%20stroke-opacity%3D%270.27%27%20stroke-dasharray%3D%2785.4%200.9%2042.7%200.7%27%2F%3E%3Cpath%20d%3D%27M80%20-8Q-46.6%20120.7%20-176%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.1%27%20stroke-opacity%3D%270.249%27%20stroke-dasharray%3D%2786.2%202.2%2043.1%201.7%27%2F%3E%3Cpath%20d%3D%27M88%20-8Q-41.9%20119%20-168%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273.5%27%20stroke-opacity%3D%270.265%27%20stroke-dasharray%3D%2758.2%201.9%2029.1%201.5%27%2F%3E%3Cpath%20d%3D%27M96%20-8Q-31%20120.5%20-160%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274%27%20stroke-opacity%3D%270.298%27%20stroke-dasharray%3D%2751.7%203.2%2025.8%202.6%27%2F%3E%3Cpath%20d%3D%27M104%20-8Q-22.8%20120.6%20-152%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.4%27%20stroke-opacity%3D%270.384%27%20stroke-dasharray%3D%2771.7%202.2%2035.9%201.7%27%2F%3E%3Cpath%20d%3D%27M112%20-8Q-12.1%20121.9%20-144%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.5%27%20stroke-opacity%3D%270.33899999999999997%27%20stroke-dasharray%3D%2759.8%202.7%2029.9%202.2%27%2F%3E%3Cpath%20d%3D%27M120%20-8Q-9.3%20119.3%20-136%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273.8%27%20stroke-opacity%3D%270.313%27%20stroke-dasharray%3D%2756.5%201.8%2028.3%201.5%27%2F%3E%3Cpath%20d%3D%27M128%20-8Q-3.4%20118.3%20-128%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.4%27%20stroke-opacity%3D%270.38799999999999996%27%20stroke-dasharray%3D%2781%201%2040.5%200.8%27%2F%3E%3Cpath%20d%3D%27M136%20-8Q4.3%20118.1%20-120%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.2%27%20stroke-opacity%3D%270.2%27%20stroke-dasharray%3D%2789.8%201.4%2044.9%201.1%27%2F%3E%3Cpath%20d%3D%27M144%20-8Q15.6%20119.8%20-112%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.9%27%20stroke-opacity%3D%270.198%27%20stroke-dasharray%3D%2769.6%201.1%2034.8%200.9%27%2F%3E%3Cpath%20d%3D%27M152%20-8Q27.4%20121.7%20-104%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.8%27%20stroke-opacity%3D%270.39%27%20stroke-dasharray%3D%2784.3%203.2%2042.1%202.6%27%2F%3E%3Cpath%20d%3D%27M160%20-8Q27.7%20117.8%20-96%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.3%27%20stroke-opacity%3D%270.23199999999999998%27%20stroke-dasharray%3D%2752.4%201%2026.2%200.8%27%2F%3E%3Cpath%20d%3D%27M168%20-8Q37.6%20118.8%20-88%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273%27%20stroke-opacity%3D%270.32%27%20stroke-dasharray%3D%2777.1%202.1%2038.5%201.7%27%2F%3E%3Cpath%20d%3D%27M176%20-8Q51.4%20121.7%20-80%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.1%27%20stroke-opacity%3D%270.222%27%20stroke-dasharray%3D%2751.8%201.8%2025.9%201.4%27%2F%3E%3Cpath%20d%3D%27M184%20-8Q55.9%20120%20-72%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.7%27%20stroke-opacity%3D%270.191%27%20stroke-dasharray%3D%2740.1%203.3%2020.1%202.6%27%2F%3E%3Cpath%20d%3D%27M192%20-8Q59.8%20117.9%20-64%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.9%27%20stroke-opacity%3D%270.4%27%20stroke-dasharray%3D%2785%201.3%2042.5%201%27%2F%3E%3Cpath%20d%3D%27M200%20-8Q73.6%20120.8%20-56%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.9%27%20stroke-opacity%3D%270.307%27%20stroke-dasharray%3D%2753.3%201.4%2026.7%201.1%27%2F%3E%3Cpath%20d%3D%27M208%20-8Q76.1%20118%20-48%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273.6%27%20stroke-opacity%3D%270.307%27%20stroke-dasharray%3D%2778.5%202.7%2039.2%202.1%27%2F%3E%3Cpath%20d%3D%27M216%20-8Q83.9%20117.9%20-40%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.1%27%20stroke-opacity%3D%270.29%27%20stroke-dasharray%3D%2745.5%203.3%2022.8%202.6%27%2F%3E%3Cpath%20d%3D%27M224%20-8Q99.5%20121.7%20-32%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273.4%27%20stroke-opacity%3D%270.33899999999999997%27%20stroke-dasharray%3D%2741.9%203.2%2020.9%202.5%27%2F%3E%3Cpath%20d%3D%27M232%20-8Q108%20122%20-24%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.6%27%20stroke-opacity%3D%270.418%27%20stroke-dasharray%3D%2778.2%201.9%2039.1%201.5%27%2F%3E%3Cpath%20d%3D%27M240%20-8Q110.1%20119.1%20-16%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273%27%20stroke-opacity%3D%270.39899999999999997%27%20stroke-dasharray%3D%2750.5%202.8%2025.3%202.2%27%2F%3E%3Cpath%20d%3D%27M248%20-8Q122.2%20121.1%20-8%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.6%27%20stroke-opacity%3D%270.24600000000000002%27%20stroke-dasharray%3D%2777.8%202.2%2038.9%201.8%27%2F%3E%3Cpath%20d%3D%27M256%20-8Q130.8%20121.4%200%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.1%27%20stroke-opacity%3D%270.325%27%20stroke-dasharray%3D%2752.1%201.8%2026.1%201.4%27%2F%3E%3Cpath%20d%3D%27M264%20-8Q132.1%20118%208%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.1%27%20stroke-opacity%3D%270.341%27%20stroke-dasharray%3D%2774.2%202%2037.1%201.6%27%2F%3E%3Cpath%20d%3D%27M272%20-8Q140.7%20118.3%2016%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.8%27%20stroke-opacity%3D%270.37%27%20stroke-dasharray%3D%2765.7%203.3%2032.8%202.6%27%2F%3E%3Cpath%20d%3D%27M280%20-8Q152.7%20120.3%2024%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.1%27%20stroke-opacity%3D%270.327%27%20stroke-dasharray%3D%2785.6%203.2%2042.8%202.6%27%2F%3E%3Cpath%20d%3D%27M288%20-8Q163%20121.5%2032%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.1%27%20stroke-opacity%3D%270.247%27%20stroke-dasharray%3D%2756.6%201.2%2028.3%200.9%27%2F%3E%3Cpath%20d%3D%27M296%20-8Q166.2%20119.1%2040%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273.9%27%20stroke-opacity%3D%270.271%27%20stroke-dasharray%3D%2786.9%202.3%2043.4%201.8%27%2F%3E%3Cpath%20d%3D%27M304%20-8Q172.1%20118.1%2048%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.2%27%20stroke-opacity%3D%270.38799999999999996%27%20stroke-dasharray%3D%2753.7%202.3%2026.8%201.8%27%2F%3E%3Cpath%20d%3D%27M312%20-8Q181.3%20118.6%2056%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.5%27%20stroke-opacity%3D%270.27%27%20stroke-dasharray%3D%2785.4%200.9%2042.7%200.7%27%2F%3E%3Cpath%20d%3D%27M320%20-8Q193.4%20120.7%2064%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.1%27%20stroke-opacity%3D%270.249%27%20stroke-dasharray%3D%2786.2%202.2%2043.1%201.7%27%2F%3E%3Cpath%20d%3D%27M328%20-8Q198.1%20119%2072%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273.5%27%20stroke-opacity%3D%270.265%27%20stroke-dasharray%3D%2758.2%201.9%2029.1%201.5%27%2F%3E%3Cpath%20d%3D%27M336%20-8Q209%20120.5%2080%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274%27%20stroke-opacity%3D%270.298%27%20stroke-dasharray%3D%2751.7%203.2%2025.8%202.6%27%2F%3E%3Cpath%20d%3D%27M344%20-8Q217.2%20120.6%2088%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.4%27%20stroke-opacity%3D%270.384%27%20stroke-dasharray%3D%2771.7%202.2%2035.9%201.7%27%2F%3E%3Cpath%20d%3D%27M352%20-8Q227.9%20121.9%2096%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.5%27%20stroke-opacity%3D%270.33899999999999997%27%20stroke-dasharray%3D%2759.8%202.7%2029.9%202.2%27%2F%3E%3Cpath%20d%3D%27M360%20-8Q230.7%20119.3%20104%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273.8%27%20stroke-opacity%3D%270.313%27%20stroke-dasharray%3D%2756.5%201.8%2028.3%201.5%27%2F%3E%3Cpath%20d%3D%27M368%20-8Q236.6%20118.3%20112%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.4%27%20stroke-opacity%3D%270.38799999999999996%27%20stroke-dasharray%3D%2781%201%2040.5%200.8%27%2F%3E%3Cpath%20d%3D%27M376%20-8Q244.3%20118.1%20120%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.2%27%20stroke-opacity%3D%270.2%27%20stroke-dasharray%3D%2789.8%201.4%2044.9%201.1%27%2F%3E%3Cpath%20d%3D%27M384%20-8Q255.6%20119.8%20128%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.9%27%20stroke-opacity%3D%270.198%27%20stroke-dasharray%3D%2769.6%201.1%2034.8%200.9%27%2F%3E%3Cpath%20d%3D%27M392%20-8Q267.4%20121.7%20136%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.8%27%20stroke-opacity%3D%270.39%27%20stroke-dasharray%3D%2784.3%203.2%2042.1%202.6%27%2F%3E%3Cpath%20d%3D%27M400%20-8Q267.7%20117.8%20144%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.3%27%20stroke-opacity%3D%270.23199999999999998%27%20stroke-dasharray%3D%2752.4%201%2026.2%200.8%27%2F%3E%3Cpath%20d%3D%27M408%20-8Q277.6%20118.8%20152%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273%27%20stroke-opacity%3D%270.32%27%20stroke-dasharray%3D%2777.1%202.1%2038.5%201.7%27%2F%3E%3Cpath%20d%3D%27M416%20-8Q291.4%20121.7%20160%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.1%27%20stroke-opacity%3D%270.222%27%20stroke-dasharray%3D%2751.8%201.8%2025.9%201.4%27%2F%3E%3Cpath%20d%3D%27M424%20-8Q295.9%20120%20168%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.7%27%20stroke-opacity%3D%270.191%27%20stroke-dasharray%3D%2740.1%203.3%2020.1%202.6%27%2F%3E%3Cpath%20d%3D%27M432%20-8Q299.8%20117.9%20176%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.9%27%20stroke-opacity%3D%270.4%27%20stroke-dasharray%3D%2785%201.3%2042.5%201%27%2F%3E%3Cpath%20d%3D%27M440%20-8Q313.6%20120.8%20184%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.9%27%20stroke-opacity%3D%270.307%27%20stroke-dasharray%3D%2753.3%201.4%2026.7%201.1%27%2F%3E%3Cpath%20d%3D%27M448%20-8Q316.1%20118%20192%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273.6%27%20stroke-opacity%3D%270.307%27%20stroke-dasharray%3D%2778.5%202.7%2039.2%202.1%27%2F%3E%3Cpath%20d%3D%27M456%20-8Q323.9%20117.9%20200%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.1%27%20stroke-opacity%3D%270.29%27%20stroke-dasharray%3D%2745.5%203.3%2022.8%202.6%27%2F%3E%3Cpath%20d%3D%27M464%20-8Q339.5%20121.7%20208%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273.4%27%20stroke-opacity%3D%270.33899999999999997%27%20stroke-dasharray%3D%2741.9%203.2%2020.9%202.5%27%2F%3E%3Cpath%20d%3D%27M472%20-8Q348%20122%20216%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.6%27%20stroke-opacity%3D%270.418%27%20stroke-dasharray%3D%2778.2%201.9%2039.1%201.5%27%2F%3E%3Cpath%20d%3D%27M480%20-8Q350.1%20119.1%20224%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%273%27%20stroke-opacity%3D%270.39899999999999997%27%20stroke-dasharray%3D%2750.5%202.8%2025.3%202.2%27%2F%3E%3Cpath%20d%3D%27M488%20-8Q362.2%20121.1%20232%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%274.6%27%20stroke-opacity%3D%270.24600000000000002%27%20stroke-dasharray%3D%2777.8%202.2%2038.9%201.8%27%2F%3E%3Cpath%20d%3D%27M496%20-8Q370.8%20121.4%20240%20248%27%20stroke%3D%27%235fb6e4%27%20stroke-width%3D%275.1%27%20stroke-opacity%3D%270.325%27%20stroke-dasharray%3D%2752.1%201.8%2026.1%201.4%27%2F%3E%3Cg%20stroke-opacity%3D%27.55%27%3E%3Cg%20transform%3D%27translate(34%2056)%20scale(1%201)%27%20stroke%3D%27%231f7fbd%27%20stroke-width%3D%272.4%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M0%200c8-11%2024-11%2032%200c-8%2011-24%2011-32%200z%27%2F%3E%3Cpath%20d%3D%27M31%200l11-9v18z%27%2F%3E%3Ccircle%20cx%3D%279%27%20cy%3D%27-2%27%20r%3D%271.6%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate(204%20170)%20scale(-0.75%200.75)%27%20stroke%3D%27%231f8f93%27%20stroke-width%3D%272.4%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M0%200c8-11%2024-11%2032%200c-8%2011-24%2011-32%200z%27%2F%3E%3Cpath%20d%3D%27M31%200l11-9v18z%27%2F%3E%3Ccircle%20cx%3D%279%27%20cy%3D%27-2%27%20r%3D%271.6%27%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2792%27%20cy%3D%2740%27%20r%3D%275%27%20stroke%3D%27%233d9fd6%27%20stroke-width%3D%271.8%27%20stroke-opacity%3D%27.6%27%2F%3E%3Ccircle%20cx%3D%27104%27%20cy%3D%2726%27%20r%3D%273%27%20stroke%3D%27%233d9fd6%27%20stroke-width%3D%271.8%27%20stroke-opacity%3D%27.6%27%2F%3E%3Ccircle%20cx%3D%27150%27%20cy%3D%27196%27%20r%3D%276%27%20stroke%3D%27%233d9fd6%27%20stroke-width%3D%271.8%27%20stroke-opacity%3D%27.6%27%2F%3E%3Ccircle%20cx%3D%27138%27%20cy%3D%27212%27%20r%3D%273%27%20stroke%3D%27%233d9fd6%27%20stroke-width%3D%271.8%27%20stroke-opacity%3D%27.6%27%2F%3E%3Cpath%20d%3D%27M14%20150q10-9%2020%200t20%200t20%200%27%20stroke%3D%27%232a8cc8%27%20stroke-width%3D%272.4%27%20stroke-opacity%3D%27.45%27%2F%3E%3Cg%20transform%3D%27translate(130%20-52)%27%3E%3Cpath%20d%3D%27M14%20150q10-9%2020%200t20%200t20%200%27%20stroke%3D%27%232a8cc8%27%20stroke-width%3D%272.4%27%20stroke-opacity%3D%27.45%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
   main{padding:8px 8px calc(78px + env(safe-area-inset-bottom))}
   .panel{border:2.5px solid #5aaede;border-radius:24px 28px 22px 26px/26px 22px 28px 24px;box-shadow:none}
   .side{background:var(--surface);border-top:2.5px solid #5aaede}
 }
-@media (max-height:700px){.pad{grid-template-columns:repeat(3,62px);grid-auto-rows:62px;gap:9px 20px}.lock .logo{display:none}.dots{margin-top:14px}}
 .side{background:var(--surface)}
 .mid{gap:8px}
 .nav{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:68px;height:60px;color:var(--ink-2);border:2px solid transparent;border-radius:var(--sketch)}
@@ -485,6 +399,8 @@ dialog::backdrop{background:rgba(12,58,90,.6)}
 .nav[aria-current="page"],.nav[aria-current="page"]:hover{background:var(--sea) var(--grain-deep);border-color:var(--sea-dark);color:#fff}
 .nav i{right:12px;top:2px;border:2px solid #fff;line-height:14px;height:18px;min-width:18px}
 @media (max-width:760px){.side{padding:6px 6px calc(6px + env(safe-area-inset-bottom))}.mid{gap:4px;justify-content:space-between}.nav{max-width:72px;min-width:0;height:54px}main{padding-bottom:calc(88px + env(safe-area-inset-bottom))}.toasts{bottom:96px}}
+.rows li.ok .due{color:var(--k)}
+.rows li.month{gap:8px;padding-top:18px;font-family:"Patrick Hand",Nunito,sans-serif;font-size:19px;font-weight:400;background:none}
 </style>
 </head>
 <body>
@@ -494,7 +410,7 @@ dialog::backdrop{background:rgba(12,58,90,.6)}
     <button class="nav" type="button" data-view="home" aria-label="Trang chủ"><svg viewBox="0 0 24 24"><path d="M3.5 10.5 12 3.5l8.500 7V20a1 1 0 0 1-1 1H15v-6H9v6H4.500a1 1 0 0 1-1-1z"/></svg></button>
     <button class="nav" type="button" data-view="alerts" aria-label="Cần nhắc"><svg viewBox="0 0 24 24"><path d="M6 16V10a6 6 0 0 1 12 0v6l1.500 2h-15zM10 21h4"/></svg><i id="badge" hidden></i></button>
     <button class="nav add" type="button" data-add aria-label="Thêm thành viên"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
-    <button class="nav" type="button" data-view="history" aria-label="Thu chi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3 2"/></svg></button>
+    <button class="nav" type="button" data-view="calendar" aria-label="Lịch"><svg viewBox="0 0 24 24"><rect x="3.500" y="5" width="17" height="15.500" rx="3"/><path d="M3.500 10h17M8 3v4M16 3v4"/></svg></button>
     <button class="nav" type="button" data-view="settings" aria-label="Cài đặt"><svg viewBox="0 0 24 24"><path d="M4 8h16M4 16h11"/></svg></button>
 
 
@@ -522,7 +438,8 @@ dialog::backdrop{background:rgba(12,58,90,.6)}
 
   <section id="v-alerts" class="narrow" hidden><ul class="rows" id="alerts"></ul></section>
 
-  <section id="v-history" class="narrow" hidden><div id="charts"></div><div id="profit"></div><ul class="rows" id="history"></ul></section>
+
+  <section id="v-calendar" class="narrow" hidden><ul class="rows" id="calendar"></ul></section>
 
   <section id="v-settings" class="narrow" hidden>
     <form id="cfgForm" autocomplete="off">
@@ -537,16 +454,7 @@ dialog::backdrop{background:rgba(12,58,90,.6)}
       </div>
       <div class="err" id="cfgErr" role="alert"></div>
       <button class="btn main wide" type="submit" id="cfgSave">Lưu cài đặt</button>
-      <button class="btn wide" type="button" id="logout" style="margin-top:10px">Khoá web</button>
       <a class="btn wide sheetlink" data-sheet target="_blank" rel="noopener">Mở Google Trang tính</a>
-    </form>
-    <form id="pinChange" autocomplete="off">
-      <h2 class="cap">Đổi mã PIN</h2>
-      <label class="fld">Mã hiện tại<input id="pOld" type="password" inputmode="numeric" maxlength="6" autocomplete="off" required></label>
-      <label class="fld">Mã mới (6 số)<input id="pNew" type="password" inputmode="numeric" maxlength="6" autocomplete="off" required></label>
-      <label class="fld">Nhập lại mã mới<input id="pAgain" type="password" inputmode="numeric" maxlength="6" autocomplete="off" required></label>
-      <div class="err" id="pErr" role="alert"></div>
-      <button class="btn main wide" type="submit" id="pSave">Đổi mã PIN</button>
     </form>
   </section>
   </div>
@@ -597,23 +505,6 @@ dialog::backdrop{background:rgba(12,58,90,.6)}
   </form>
 </dialog>
 
-<dialog id="pin" aria-labelledby="pinTitle">
-  <div class="lock" tabindex="-1" autofocus>
-    <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.500z"/></svg></div>
-    <h2 id="pinTitle">Quản lý Youtube Premium</h2>
-    <p class="hint">Nhập mã PIN 6 số</p>
-    <div class="dots" id="pinDots" role="img" aria-label="Đã nhập 0 trên 6 số"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <p id="pinErr" role="alert"></p>
-    <div class="pad" id="pinPad">
-      <button type="button">1</button><button type="button">2</button><button type="button">3</button>
-      <button type="button">4</button><button type="button">5</button><button type="button">6</button>
-      <button type="button">7</button><button type="button">8</button><button type="button">9</button>
-      <button type="button" class="zero">0</button>
-      <button type="button" class="del" aria-label="Xoá số vừa nhập"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.500h10a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-6-6.500Z"/><path d="m11.500 9.500 5 5m0-5-5 5"/></svg></button>
-    </div>
-  </div>
-</dialog>
-
 <dialog id="ask" role="alertdialog" aria-labelledby="askTitle" aria-describedby="askText">
   <div class="msg">
   <div class="ic" aria-hidden="true"><svg viewBox="0 0 32 32"><defs><clipPath id="clip"><rect x="-10" y="-30" width="52" height="40.500"/></clipPath></defs>
@@ -643,70 +534,9 @@ dialog::backdrop{background:rgba(12,58,90,.6)}
   };
 
   var API = 'https://script.google.com/macros/s/AKfycbzL4U4MAM15X5ubzhKWz1P0nhAQdPuOTAXE84oGflwswTqTUTEJSTbTlZiaLyNqI9zHzw/exec';
-  var pin = '', pinWait = null;
-  try { localStorage.removeItem('ytpPin'); } catch (e) {}
-  function savePin(v) { pin = v; }
-  var typed = '';
-  function paintDots() {
-    var dots = $('pinDots').children;
-    for (var i = 0; i < dots.length; i++) dots[i].classList.toggle('on', i < typed.length);
-    $('pinDots').setAttribute('aria-label', 'Đã nhập ' + typed.length + ' trên 6 số');
-  }
-  function lockState(message, busy) {
-    $('pinErr').textContent = message;
-    $('pinErr').classList.toggle('wait', !!busy);
-    $('pinPad').classList.toggle('busy', !!busy);
-  }
-  function askPin(message) {
-    if (!pinWait) pinWait = { promise: null, done: null };
-    if (!pinWait.promise) pinWait.promise = new Promise(function (resolve) {
-      pinWait.done = resolve;
-      typed = '';
-      paintDots();
-      lockState(message, false);
-      $('pinDots').classList.remove('bad');
-      if (!$('pin').open) { $('pin').showModal(); }
-      else if (message) { void $('pinDots').offsetWidth; $('pinDots').classList.add('bad'); }
-    });
-    return pinWait.promise;
-  }
-  function enter(digit) {
-    if (!pinWait || !pinWait.done || typed.length >= 6) return;
-    if (!typed) { $('pinDots').classList.remove('bad'); lockState('', false); }
-    typed += digit;
-    paintDots();
-    if (typed.length < 6) return;
-    var done = pinWait.done;
-    pinWait = null;
-    savePin(typed);
-    lockState('Đang kiểm tra…', true);
-    done();
-  }
-  function erase() { if (pinWait && typed) { typed = typed.slice(0, -1); paintDots(); } }
-  function unlock() { if ($('pin').open && !pinWait) $('pin').close(); }
   function call(fn) {
     var args = Array.prototype.slice.call(arguments, 1);
-    var again = function () { return call.apply(null, [fn].concat(args)); };
-    if (!pin) return askPin('').then(again);
-    return send(fn, args).then(function (result) {
-      unlock();
-      return result;
-    }, function (err) {
-      if (/PIN/.test(err.message)) {
-        savePin('');
-        return askPin(err.message.replace(/^Error: /, '')).then(again);
-      }
-      if (!data) {
-        savePin('');
-        return askPin(err.message).then(again);
-      }
-      unlock();
-      throw err;
-    });
-  }
-  function send(fn, args) {
-    if (API.indexOf('https://') !== 0) return Promise.reject(new Error('Chưa điền link /exec vào index.html.'));
-    return fetch(API, { method: 'POST', body: JSON.stringify({ pin: pin, fn: fn, args: args }) })
+    return fetch(API, { method: 'POST', body: JSON.stringify({ fn: fn, args: args }) })
       .then(function (r) { return r.json(); })
       .catch(function () { throw new Error('Không kết nối được máy chủ. Thử lại.'); })
       .then(function (res) {
@@ -868,20 +698,39 @@ dialog::backdrop{background:rgba(12,58,90,.6)}
     }).join('') : '<li class="empty">Không ai sắp hết hạn.</li>';
   }
 
+  function renderCalendar() {
+    var list = data.members.filter(function (m) { return m.expiry && m.daysLeft !== null; })
+      .sort(function (a, b) { return a.expiry.localeCompare(b.expiry); });
+    var groups = [];
+    list.forEach(function (m) {
+      var title = m.daysLeft < 0 ? 'Quá hạn' : 'Tháng ' + Number(m.expiry.slice(5, 7)) + '/' + m.expiry.slice(0, 4);
+      var last = groups[groups.length - 1];
+      if (!last || last.title !== title) groups.push(last = { title: title, items: [] });
+      last.items.push(m);
+    });
+    $('calendar').innerHTML = groups.map(function (g) {
+      return '<li class="month"><span>' + g.title + '</span><span>' + g.items.length + ' người · ' + dong(sum(g.items, 'money')) + '</span></li>' +
+        g.items.map(function (m) {
+          return '<li class="' + state(m) + '" data-row="' + m.row + '">' + avatar(m) +
+            '<div class="who"><strong>' + esc(m.name) + '</strong><div class="due">' + fmtDate(m.expiry) + ' · ' + stateText(m).toLowerCase() + '</div>' +
+            '<div class="sub">' + esc(m.fam) + ' · ' + (m.months || '—') + ' tháng · ' + dong(m.money) + (m.qty > 1 ? ' · ' + m.qty + ' slot' : '') + '</div></div>' +
+            '<div class="btns"><button class="btn" type="button" data-act="remind">Nhắc</button><button class="btn main" type="button" data-act="renew">Gia hạn</button></div></li>';
+        }).join('');
+    }).join('') || '<li class="empty">Chưa có ngày hết hạn nào.</li>';
+  }
+
   function render() {
     if (!data) return;
-    renderTabs(); renderStats(); renderBoard(); renderAlerts();
-    if (!$('v-history').hidden) renderProfit();
+    renderTabs(); renderStats(); renderBoard(); renderAlerts(); renderCalendar();
   }
 
   function show(v) {
-    ['home', 'alerts', 'history', 'settings'].forEach(function (n) { $('v-' + n).hidden = n !== v; });
-    $('title').textContent = { home: 'Quản lý Youtube Premium', alerts: 'Cần nhắc', history: 'Thu chi', settings: 'Cài đặt' }[v];
+    ['home', 'alerts', 'calendar', 'settings'].forEach(function (n) { $('v-' + n).hidden = n !== v; });
+    $('title').textContent = { home: 'Quản lý Youtube Premium', alerts: 'Cần nhắc', calendar: 'Lịch hết hạn', settings: 'Cài đặt' }[v];
     all('.nav[data-view]').forEach(function (b) {
       if (b.dataset.view === v) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
     });
     if (v === 'settings') fillSettings();
-    if (v === 'history') loadHistory();
     if (v === 'home') moveLine();
     window.scrollTo(0, 0);
   }
@@ -1171,227 +1020,7 @@ dialog::backdrop{background:rgba(12,58,90,.6)}
       .then(function () { busy = false; $('rOk').disabled = false; });
   });
 
-  ['board', 'alerts'].forEach(function (id) { $(id).addEventListener('click', onAct); });
-
-  var payments = [];
-  function signed(n) { return '<span class="' + (n < 0 ? 'minus' : 'plus') + '">' + (n < 0 ? '−' : '') + dong(Math.abs(n)) + '</span>'; }
-  function famCost(f) { return data.costs[f] || 0; }
-  function monthlyCost() { return data.fams.reduce(function (s, f) { return s + famCost(f); }, 0); }
-  function renderProfit() {
-    var cost = monthlyCost();
-    var emptyCost = 0, totalGot = 0, totalSpent = 0;
-    var blocks = data.fams.map(function (f) {
-      var all = data.members.filter(function (m) { return m.fam === f; });
-      var live = all.filter(function (m) { return running(m) && m.months; });
-      var seats = Math.max(SEATS, sum(all, 'qty')), slot = famCost(f) / seats;
-      var got = 0, spent = 0;
-      var rows = live.map(function (m) {
-        var c = Math.round(slot * m.qty * m.months);
-        got += m.money; spent += c;
-        return '<tr><td>' + esc(m.name) + '<small>' + m.months + ' tháng · ' + m.qty + ' slot</small></td><td>' + dong(m.money) + '</td><td>' + dong(c) + '</td><td>' + signed(m.money - c) + '</td></tr>';
-      }).join('');
-      var free = seats - sum(live, 'qty');
-      emptyCost += Math.round(slot * free);
-      totalGot += got; totalSpent += spent;
-      return '<h2 class="cap">' + esc(f) + '</h2><p class="note flat">1 slot tốn ' + dong(slot) + '/tháng' +
-        (free ? ' · ' + free + ' slot trống hoặc quá hạn: bạn đang chịu ' + dong(slot * free) + '/tháng' : ' · đủ người') + '</p>' +
-        '<table class="fams"><thead><tr><th>Gói</th><th>Đã thu</th><th>Chi</th><th>Lãi</th></tr></thead><tbody>' + rows +
-        '<tr><td><b>Cộng</b></td><td>' + dong(got) + '</td><td>' + dong(spent) + '</td><td>' + signed(got - spent) + '</td></tr></tbody></table>';
-    }).join('');
-
-    $('profit').innerHTML = '<h2 class="cap">Các gói đang chạy</h2><dl class="money">' +
-      '<div><dt>Đã thu</dt><dd>' + dong(totalGot) + '</dd></div>' +
-      '<div><dt>Chi cho các gói</dt><dd>' + dong(totalSpent) + '</dd></div>' +
-      '<div><dt>Lãi các gói</dt><dd>' + signed(totalGot - totalSpent) + '</dd></div></dl>' +
-      '<p class="note">Chi YouTube mỗi tháng (đã gồm thuế): <b>' + dong(cost) + '</b> cho ' + data.fams.length + ' fam.' +
-      (emptyCost ? ' Trong đó slot chưa có người đóng: <b>' + dong(emptyCost) + '</b>/tháng, chưa tính vào lãi các gói.' : '') + '</p>' + blocks;
-  }
-
-  function mountDonut(root, D) {
-  var svg = root.querySelector('svg'), center = root.querySelector('.u097-c'), cs = center.querySelector('small'), cb = center.querySelector('b'), cp = center.querySelector('span'), lg = root.querySelector('.u097-lg');
-  var rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var R = 80, C = 2 * Math.PI * R, GAP = 3;
-  var on = D.map(function () { return true; }), fr = D.map(function () { return 0; }), act = -1, tw = 0, shownTotal = 0, cnt = 0;
-  var segs = D.map(function (d, i) {
-    var c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-    c.setAttribute('class', 'u097-sg'); c.setAttribute('cx', 108); c.setAttribute('cy', 108); c.setAttribute('r', R);
-    c.style.stroke = d[2];
-    c.addEventListener('pointerenter', function () { focus(i); });
-    c.addEventListener('click', function () { toggle(i); });
-    svg.appendChild(c);
-    return c;
-  });
-  var items = D.map(function (d, i) {
-    var b = document.createElement('button');
-    b.type = 'button'; b.className = 'u097-it'; b.style.setProperty('--c', d[2]); b.setAttribute('aria-pressed', 'true');
-    b.innerHTML = '<i aria-hidden="true"></i><span></span><small></small>';
-    b.querySelector('span').textContent = d[0];
-    b.querySelector('small').textContent = Math.round(d[1] / 1000) + 'k';
-    b.setAttribute('aria-label', d[0] + ' ' + dong(d[1]) + ', đang tính');
-    b.addEventListener('pointerenter', function () { focus(i); });
-    b.addEventListener('focus', function () { focus(i); });
-    b.addEventListener('click', function () { toggle(i); });
-    lg.appendChild(b);
-    return b;
-  });
-  svg.addEventListener('pointerleave', function () { focus(-1); });
-  lg.addEventListener('pointerleave', function () { if (!lg.contains(document.activeElement)) focus(-1); });
-  lg.addEventListener('focusout', function (e) { if (!lg.contains(e.relatedTarget)) focus(-1); });
-  function total() { return D.reduce(function (s, d, i) { return s + (on[i] ? d[1] : 0); }, 0); }
-  function won(v) { return dong(v); }
-  function paint() {
-    var acc = 0;
-    segs.forEach(function (c, i) {
-      var len = fr[i] * C, vis = Math.max(0, len - GAP);
-      c.setAttribute('stroke-dasharray', vis.toFixed(2) + ' ' + C.toFixed(2));
-      c.setAttribute('stroke-dashoffset', (-acc - GAP / 2).toFixed(2));
-      var mid = (acc + len / 2) / C * Math.PI * 2;
-      c.style.transform = i === act && on[i] ? 'translate(' + (Math.cos(mid) * 7).toFixed(2) + 'px,' + (Math.sin(mid) * 7).toFixed(2) + 'px)' : '';
-      acc += len;
-    });
-  }
-  function morph(stagger) {
-    cancelAnimationFrame(tw);
-    var t = total(), to = D.map(function (d, i) { return on[i] ? d[1] / t : 0; }), from = fr.slice(), t0 = performance.now(), dur = rm ? 1 : stagger ? 1100 : 600;
-    (function f(n) {
-      if (!root.isConnected) return;
-      var k = Math.min(1, (n - t0) / dur);
-      fr = from.map(function (v, i) {
-        var kk = stagger ? Math.max(0, Math.min(1, (k - i * 0.1) / 0.6)) : k;
-        var e = kk < .5 ? 4 * kk * kk * kk : 1 - Math.pow(-2 * kk + 2, 3) / 2;
-        return v + (to[i] - v) * e;
-      });
-      paint();
-      if (k < 1) tw = requestAnimationFrame(f);
-    })(t0);
-  }
-  function rollTotal(to) {
-    var from = shownTotal, t0 = performance.now(), dur = rm ? 1 : 600, my = ++cnt;
-    (function f(n) {
-      if (!root.isConnected || my !== cnt || act >= 0) return;
-      var k = Math.min(1, (n - t0) / dur), e = 1 - Math.pow(1 - k, 3);
-      shownTotal = from + (to - from) * e; cb.textContent = won(shownTotal);
-      if (k < 1) requestAnimationFrame(f);
-    })(t0);
-  }
-  function label() {
-    center.classList.remove('sw'); void center.offsetWidth; center.classList.add('sw');
-    if (act >= 0 && on[act]) {
-      cs.textContent = D[act][0]; cb.textContent = won(D[act][1]);
-      cp.textContent = Math.round(D[act][1] / total() * 100) + '% tổng';
-    } else {
-      var n = on.filter(Boolean).length;
-      cs.textContent = n === D.length ? 'Mỗi tháng' : n + ' fam đang tính';
-      cb.textContent = won(shownTotal); cp.textContent = n === D.length ? D.length + ' fam' : 'trên ' + won(D.reduce(function (s, d) { return s + d[1]; }, 0));
-      rollTotal(total());
-    }
-  }
-  function focus(i) {
-    if (i === act) return;
-    act = i;
-    root.classList.toggle('has', i >= 0 && on[i]);
-    segs.forEach(function (c, k) { c.classList.toggle('on', k === i && on[k]); });
-    items.forEach(function (b, k) { b.classList.toggle('on', k === i); });
-    paint(); label();
-  }
-  function toggle(i) {
-    if (on[i] && on.filter(Boolean).length === 1) { items[i].animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-5px)' }, { transform: 'translateX(4px)' }, { transform: 'none' }], { duration: 300 }); return; }
-    on[i] = !on[i];
-    items[i].setAttribute('aria-pressed', String(on[i]));
-    items[i].setAttribute('aria-label', D[i][0] + ' ' + dong(D[i][1]) + ', ' + (on[i] ? 'đang tính' : 'đã bỏ'));
-    morph(false);
-    act = -2; focus(on[i] ? i : -1);
-  }
-  shownTotal = 0; label();
-  morph(!rm);
-  }
-  function renderCharts() {
-    var fams = data.fams.map(function (f, i) {
-      var sumFam = data.members.reduce(function (s, m) { return m.fam === f && m.months && !(m.daysLeft < 0) ? s + m.money / m.months : s; }, 0);
-      return [f, Math.round(sumFam), ['#0f5a8a', '#7fc6ea', '#2a9d96', '#bfe3f6', '#1673ad'][i % 5]];
-    }).filter(function (x) { return x[1] > 0; });
-    $('charts').innerHTML = '<div class="charts">' +
-      (fams.length ? '<div class="ux u097"><div class="u097-h"><small>Thu đều mỗi tháng</small><b>Fam nào mang về nhiều?</b></div><div class="u097-dn"><svg viewBox="0 0 216 216" aria-hidden="true"><circle class="u097-trk" cx="108" cy="108" r="80"/></svg>' +
-        '<div class="u097-c" aria-live="polite"><small></small><b></b><span></span></div></div><div class="u097-lg" role="group" aria-label="Fam"></div></div>' : '') + '</div>';
-    if (fams.length) mountDonut($('charts').querySelector('.u097'), fams);
-  }
-  function renderHistory() {
-    renderCharts();
-    var totals = {};
-    payments.forEach(function (p) { var k = p.date.slice(0, 7); totals[k] = (totals[k] || 0) + p.money; });
-    var month = '';
-    $('history').innerHTML = payments.length ? payments.map(function (p, i) {
-      var k = p.date.slice(0, 7), head = '';
-      if (k !== month) {
-        month = k;
-        head = '<li class="month"><span>Tháng ' + k.slice(5) + '/' + k.slice(0, 4) + '</span><span>Thu ' + dong(totals[k]) + '</span></li>';
-      }
-      return head + '<li><span class="ava" style="--a:' + color(p.name) + '" aria-hidden="true">' + first(p.name) + '</span>' +
-        '<div class="who"><strong>' + esc(p.name) + '</strong><div class="sub">' + esc(p.type) + ' ' + p.months + ' tháng · ' + fmtDate(p.date) + ' · ' + esc(p.fam) + '</div>' +
-        (p.oldExpiry ? '<div class="sub">Hạn ' + fmtDate(p.oldExpiry) + ' → ' + fmtDate(p.newExpiry) + '</div>' : '') + '</div>' +
-        '<div class="pay">' + dong(p.money) + (p.canUndo ? '<button class="btn" type="button" data-undo="' + i + '">Hoàn tác</button>' : '') + '</div></li>';
-    }).join('') : '<li class="empty">Chưa có khoản thu nào.</li>';
-  }
-  function loadHistory() {
-    if (!data) return;
-    renderProfit();
-    $('history').innerHTML = '<li class="empty">Đang tải…</li>';
-    call('getHistory').then(function (list) { payments = list; renderHistory(); })
-      .catch(function (err) { $('history').innerHTML = '<li class="empty">Lỗi: ' + esc(err.message) + '</li>'; });
-  }
-  $('history').addEventListener('click', function (e) {
-    var b = e.target.closest('[data-undo]');
-    if (!b) return;
-    var p = payments[Number(b.dataset.undo)];
-    var text = 'Xoá khoản thu ' + dong(p.money) + (p.type === 'Gia hạn'
-      ? ' và trả hạn về ' + fmtDate(p.oldExpiry) + '.'
-      : '. Thành viên vẫn giữ nguyên.');
-    ask('Hoàn tác cho ' + p.name + '?', text, 'Hoàn tác', true).then(function (yes) {
-      if (!yes || busy) return;
-      busy = true;
-      call('undoPayment', p.row, p.at).then(function (d) { apply(d); toast('Đã hoàn tác'); })
-        .catch(function (err) { toast(err.message, true); })
-        .then(function () { busy = false; loadHistory(); });
-    });
-  });
-
-  $('pin').addEventListener('cancel', function (e) { e.preventDefault(); });
-  $('pin').addEventListener('close', function () { if (pinWait) $('pin').showModal(); });
-  $('pinPad').addEventListener('click', function (e) {
-    var b = e.target.closest('button');
-    if (!b) return;
-    if (b.classList.contains('del')) erase(); else enter(b.textContent);
-  });
-  $('pin').addEventListener('keydown', function (e) {
-    if (/^[0-9]$/.test(e.key)) { e.preventDefault(); enter(e.key); }
-    else if (e.key === 'Backspace') { e.preventDefault(); erase(); }
-  });
-  $('logout').addEventListener('click', function () {
-    savePin('');
-    data = null;
-    $('board').innerHTML = '';
-    ['fams', 'alerts', 'history', 'profit', 'charts'].forEach(function (id) { $(id).innerHTML = ''; });
-    all('.stats .num').forEach(function (n) { n.innerHTML = ''; n.dataset.shape = ''; });
-    $('badge').hidden = true;
-    show('home');
-    call('getData').then(apply);
-  });
-  $('pinChange').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var form = e.target, old = $('pOld').value, next = $('pNew').value, btn = $('pSave');
-    function fail(message) { $('pErr').textContent = message; }
-    if (!/^\d{6}$/.test(next)) return fail('Mã mới phải gồm đúng 6 chữ số.');
-    if (next !== $('pAgain').value) return fail('Hai lần nhập mã mới không giống nhau.');
-    fail('');
-    btn.disabled = true;
-    call('changePin', old, next).then(function () {
-      savePin(next);
-      form.reset();
-      toast('Đã đổi mã PIN');
-    }, function (err) {
-      fail(err.message.replace(/^Error: /, ''));
-    }).then(function () { btn.disabled = false; });
-  });
+  ['board', 'alerts', 'calendar'].forEach(function (id) { $(id).addEventListener('click', onAct); });
 
   function addFam(old, price, cost) {
     var row = document.createElement('div');
